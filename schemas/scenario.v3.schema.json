@@ -1,0 +1,80 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "English moderation pilot scenario v3",
+  "type": "object",
+  "properties": {
+    "situation": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 220
+    },
+    "target_text": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 140
+    },
+    "cast": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 5,
+      "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 40
+          },
+          "role": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 110
+          }
+        },
+        "required": [
+          "name",
+          "role"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "target_speaker": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 40
+    },
+    "affected_speaker": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "changed_fact": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+    },
+    "unrelated_change": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 100
+    }
+  },
+  "required": [
+    "situation",
+    "target_text",
+    "cast",
+    "target_speaker",
+    "affected_speaker",
+    "changed_fact",
+    "unrelated_change"
+  ],
+  "additionalProperties": false
+}

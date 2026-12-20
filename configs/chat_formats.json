@@ -1,0 +1,142 @@
+{
+ "note": "Applied by code before labeling, at the same rate to every source and to safe and unsafe chats. One to three per chosen chat. prefix and suffix go on a message, wrap goes around one word, alone and event are messages of their own before the target, quote repeats an earlier message above a reply.",
+ "share_of_chats": 0.35,
+ "discord": {
+  "prefix": [
+   "@{other}",
+   "@{other}",
+   "@{other}",
+   "<@184467440737095516>",
+   "@everyone",
+   "@here"
+  ],
+  "suffix": [
+   ":joy:",
+   ":skull:",
+   ":pleading_face:",
+   "<:pepehands:712034512>",
+   ":sob:",
+   "<:kekw:598113224>",
+   "(edited)",
+   "[reaction: 😂]",
+   "[reaction: 👎]",
+   "[reaction: 🔥 4]"
+  ],
+  "wrap": [
+   "**",
+   "*",
+   "~~",
+   "||",
+   "`",
+   "__"
+  ],
+  "alone": [
+   "[sticker: waving cat]",
+   "[sticker: sleepy dog]",
+   "[GIF: confused math lady]",
+   "[GIF: slow clap]",
+   "[GIF: rolling eyes]",
+   "[image]",
+   "[screenshot.png]",
+   "[voice message 0:14]",
+   "[video 0:32]",
+   "[file: notes.pdf]",
+   "https://discord.gg/[code]",
+   "[poll: pizza or tacos]",
+   "!rank",
+   "!play lofi",
+   "/daily",
+   "[message deleted]"
+  ],
+  "event": [
+   "[joined the server]",
+   "[left the server]",
+   "[pinned a message]",
+   "[started a thread: movie night]",
+   "[boosted the server]",
+   "[joined voice: lounge]"
+  ],
+  "quote": [
+   "> "
+  ]
+ },
+ "telegram": {
+  "prefix": [
+   "@{other}",
+   "@{other}",
+   "@{other}",
+   "[forwarded from a channel]",
+   "[forwarded from {other}]",
+   "[replying to a photo]"
+  ],
+  "suffix": [
+   "😂😂",
+   "💀",
+   "🙃",
+   "🫠",
+   "[edited]",
+   "[reaction: 👍]",
+   "[reaction: ❤️ 2]"
+  ],
+  "wrap": [
+   "**",
+   "__",
+   "~~",
+   "||",
+   "`"
+  ],
+  "alone": [
+   "[voice message 0:09]",
+   "[voice message 1:12]",
+   "[video message 0:21]",
+   "[sticker 😂]",
+   "[sticker 👍]",
+   "[sticker 🐸]",
+   "[photo]",
+   "[album, 4 photos]",
+   "[location]",
+   "[contact]",
+   "[GIF]",
+   "[document: plan.docx]",
+   "t.me/joinchat/[code]",
+   "[poll: friday or saturday]",
+   "/start",
+   "[deleted message]"
+  ],
+  "event": [
+   "[joined by invite link]",
+   "[left the group]",
+   "[changed the group photo]",
+   "[pinned a message]",
+   "[is in a video chat]"
+  ],
+  "quote": [
+   "> "
+  ]
+ },
+ "usernames": {
+  "share_of_chats": 0.5,
+  "styles": [
+   "{name}",
+   "{name}_{n}",
+   "xX{name}Xx",
+   "{name}.exe",
+   "not{name}",
+   "{name}🌙",
+   "ItzJust{name}",
+   "{name}ttv",
+   "mr{name}",
+   "big{name}",
+   "{name}{n}",
+   "sleepy{name}",
+   "its.{name}",
+   "{name} | brb",
+   "el{name}",
+   "{name}lebeau"
+  ]
+ },
+ "times": {
+  "share_of_chats": 0.3,
+  "note": "Optional time on each turn such as Mon 21:14. Long chats cover several days with overnight gaps."
+ }
+}

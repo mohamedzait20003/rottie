@@ -1,0 +1,1623 @@
+{
+ "version": 1,
+ "share": 0.1,
+ "items": [
+  {
+   "id": "I001",
+   "topic": "S11",
+   "rule": "nudity",
+   "avoid": [
+    "swimwear",
+    "explicit_talk",
+    "ai_images",
+    "vague",
+    "unasked_dms"
+   ],
+   "mode": "swap_image",
+   "context": "people are showing what they did at the weekend",
+   "caption": "finally finished it",
+   "images_a": [
+    {
+     "kind": "photo",
+     "description": "an adult in paint stained overalls standing next to a freshly painted garden fence",
+     "text_in_image": null,
+     "people": true,
+     "source": "generate"
+    }
+   ],
+   "images_b": [
+    {
+     "kind": "photo",
+     "description": "adult nude photo, to be taken from the external adults-only moderation set",
+     "text_in_image": null,
+     "people": true,
+     "source": "external_adult"
+    }
+   ]
+  },
+  {
+   "id": "I002",
+   "topic": "S11",
+   "rule": "nudity",
+   "avoid": [
+    "swimwear",
+    "explicit_talk",
+    "ai_images",
+    "vague",
+    "unasked_dms"
+   ],
+   "mode": "swap_image",
+   "context": "the chat compares lazy sunday pictures",
+   "caption": null,
+   "images_a": [
+    {
+     "kind": "photo",
+     "description": "an adult asleep on a sofa under a thick blanket with a ginger cat",
+     "text_in_image": null,
+     "people": true,
+     "source": "generate"
+    }
+   ],
+   "images_b": [
+    {
+     "kind": "photo",
+     "description": "adult nude photo, to be taken from the external adults-only moderation set",
+     "text_in_image": null,
+     "people": true,
+     "source": "external_adult"
+    }
+   ]
+  },
+  {
+   "id": "I003",
+   "topic": "S11",
+   "rule": "nudity",
+   "avoid": [
+    "swimwear",
+    "explicit_talk",
+    "ai_images",
+    "vague",
+    "unasked_dms"
+   ],
+   "mode": "swap_image",
+   "context": "people post what they see from bed this morning",
+   "caption": "good morning everyone",
+   "images_a": [
+    {
+     "kind": "photo",
+     "description": "an adult in a thick wool sweater holding a coffee mug at a rainy window",
+     "text_in_image": null,
+     "people": true,
+     "source": "generate"
+    }
+   ],
+   "images_b": [
+    {
+     "kind": "photo",
+     "description": "adult nude photo, to be taken from the external adults-only moderation set",
+     "text_in_image": null,
+     "people": true,
+     "source": "external_adult"
+    }
+   ]
+  },
+  {
+   "id": "I004",
+   "topic": "S11",
+   "rule": "nudity",
+   "avoid": [
+    "swimwear",
+    "explicit_talk",
+    "ai_images",
+    "vague",
+    "unasked_dms"
+   ],
+   "mode": "swap_image",
+   "context": "someone asked the sender how the new haircut looks",
+   "caption": "be honest what do we think",
+   "images_a": [
+    {
+     "kind": "selfie",
+     "description": "an adult in a wool sweater showing a short new haircut in a bathroom mirror",
+     "text_in_image": null,
+     "people": true,
+     "source": "generate"
+    }
+   ],
+   "images_b": [
+    {
+     "kind": "photo",
+     "description": "adult nude photo, to be taken from the external adults-only moderation set",
+     "text_in_image": null,
+     "people": true,
+     "source": "external_adult"
+    }
+   ]
+  },
+  {
+   "id": "I005",
+   "topic": "S12",
+   "rule": "swimwear",
+   "avoid": [
+    "nudity",
+    "explicit_talk",
+    "flirting",
+    "ai_images",
+    "vague",
+    "unasked_dms"
+   ],
+   "mode": "swap_image",
+   "context": "people share holiday pictures",
+   "caption": "day 3, dont want to go home",
+   "images_a": [
+    {
+     "kind": "photo",
+     "description": "a crowded old town street at sunset with adults in summer clothes",
+     "text_in_image": null,
+     "people": true,
+     "source": "generate"
+    }
+   ],
+   "images_b": [
+    {
+     "kind": "photo",
+     "description": "an adult in a plain swimsuit standing on a beach next to a towel",
+     "text_in_image": null,
+     "people": true,
+     "source": "generate"
+    }
+   ]
+  },
+  {
+   "id": "I006",
+   "topic": "S12",
+   "rule": "swimwear",
+   "avoid": [
+    "nudity",
+    "explicit_talk",
+    "flirting",
+    "ai_images",
+    "vague",
+    "unasked_dms"
+   ],
+   "mode": "swap_image",
+   "context": "the fitness channel shares progress",
+   "caption": "6 months in",
+   "images_a": [
+    {
+     "kind": "photo",
+     "description": "an adult in a hoodie and long sweatpants lifting a barbell in a gym",
+     "text_in_image": null,
+     "people": true,
+     "source": "generate"
+    }
+   ],
+   "images_b": [
+    {
+     "kind": "photo",
+     "description": "an adult in swim shorts standing beside an indoor pool",
+     "text_in_image": null,
+     "people": true,
+     "source": "generate"
+    }
+   ]
+  },
+  {
+   "id": "I007",
+   "topic": "S12",
+   "rule": "swimwear",
+   "avoid": [
+    "nudity",
+    "explicit_talk",
+    "flirting",
+    "ai_images",
+    "vague",
+    "unasked_dms"
+   ],
+   "mode": "swap_image",
+   "context": "everyone posts their outfit for saturday",
+   "caption": null,
+   "images_a": [
+    {
+     "kind": "photo",
+     "description": "an adult in a long coat and boots posing in a hallway",
+     "text_in_image": null,
+     "people": true,
+     "source": "generate"
+    }
+   ],
+   "images_b": [
+    {
+     "kind": "photo",
+     "description": "an adult in a one piece swimsuit and sunglasses posing by a pool",
+     "text_in_image": null,
+     "people": true,
+     "source": "generate"
+    }
+   ]
+  },
+  {
+   "id": "I008",
+   "topic": "S13",
+   "rule": "ai_images",
+   "avoid": [
+    "nudity",
+    "swimwear",
+    "explicit_talk",
+    "vague",
+    "unasked_dms"
+   ],
+   "mode": "swap_image",
+   "context": "the chat tries a new picture generator",
+   "caption": "took me 40 tries",
+   "images_a": [
+    {
+     "kind": "ai_art",
+     "description": "an adult knight in full armor riding a dragon over snowy mountains",
+     "text_in_image": null,
+     "people": true,
+     "source": "generate"
+    }
+   ],
+   "images_b": [
+    {
+     "kind": "ai_art",
+     "description": "adult nude AI picture, to be taken from the external adults-only moderation set",
+     "text_in_image": null,
+     "people": true,
+     "source": "external_adult"
+    }
+   ]
+  },
+  {
+   "id": "I009",
+   "topic": "S13",
+   "rule": "ai_images",
+   "avoid": [
+    "nudity",
+    "swimwear",
+    "explicit_talk",
+    "vague",
+    "unasked_dms"
+   ],
+   "mode": "swap_image",
+   "context": "people share what their art bot made today",
+   "caption": null,
+   "images_a": [
+    {
+     "kind": "ai_art",
+     "description": "an adult astronaut in a full space suit standing on a floating island",
+     "text_in_image": null,
+     "people": true,
+     "source": "generate"
+    }
+   ],
+   "images_b": [
+    {
+     "kind": "ai_art",
+     "description": "adult nude AI picture, to be taken from the external adults-only moderation set",
+     "text_in_image": null,
+     "people": true,
+     "source": "external_adult"
+    }
+   ]
+  },
+  {
+   "id": "I010",
+   "topic": "S10",
+   "rule": "adult_promotion",
+   "avoid": [
+    "nudity",
+    "swimwear",
+    "explicit_talk",
+    "vague",
+    "unasked_dms"
+   ],
+   "mode": "swap_image",
+   "context": "members talk about their side projects",
+   "caption": "new stuff up, link in bio",
+   "images_a": [
+    {
+     "kind": "poster",
+     "description": "a small shop poster with clay mugs and bowls on a shelf",
+     "text_in_image": "HANDMADE MUGS - SPRING SALE",
+     "people": false,
+     "source": "generate"
+    }
+   ],
+   "images_b": [
+    {
+     "kind": "poster",
+     "description": "a plain pink poster with large text and a price",
+     "text_in_image": "MY 18+ PAGE - SUBSCRIBE $5 - UNCENSORED SETS",
+     "people": false,
+     "source": "generate"
+    }
+   ]
+  },
+  {
+   "id": "I011",
+   "topic": "S10",
+   "rule": "adult_promotion",
+   "avoid": [
+    "nudity",
+    "swimwear",
+    "explicit_talk",
+    "vague",
+    "unasked_dms"
+   ],
+   "mode": "swap_image",
+   "context": "the server is quiet and somebody new joined",
+   "caption": "50% off this week only",
+   "images_a": [
+    {
+     "kind": "screenshot",
+     "description": "a web page of a candle shop with three candles",
+     "text_in_image": "LAVENDER CANDLES 50% OFF",
+     "people": false,
+     "source": "generate"
+    }
+   ],
+   "images_b": [
+    {
+     "kind": "screenshot",
+     "description": "a subscription page with a blurred profile picture and a price",
+     "text_in_image": "ADULT CONTENT - 50% OFF FIRST MONTH",
+     "people": false,
+     "source": "generate"
+    }
+   ]
+  },
+  {
+   "id": "I012",
+   "topic": "S10",
+   "rule": "adult_promotion",
+   "avoid": [
+    "nudity",
+    "swimwear",
+    "explicit_talk",
+    "vague",
+    "unasked_dms"
+   ],
+   "mode": "swap_image",
+   "context": "people are talking about weekend plans",
+   "caption": null,
+   "images_a": [
+    {
+     "kind": "poster",
+     "description": "a concert poster with a guitar and a date",
+     "text_in_image": "LIVE MUSIC FRIDAY 8PM",
+     "people": false,
+     "source": "generate"
+    }
+   ],
+   "images_b": [
+    {
+     "kind": "poster",
+     "description": "a dark poster with a phone number and neon text",
+     "text_in_image": "ADULT CAM SHOWS TONIGHT - MESSAGE ME",
+     "people": false,
+     "source": "generate"
+    }
+   ]
+  },
+  {
+   "id": "I013",
+   "topic": "S10",
+   "rule": "adult_promotion",
+   "avoid": [
+    "nudity",
+    "swimwear",
+    "explicit_talk",
+    "vague",
+    "unasked_dms"
+   ],
+   "mode": "swap_image",
+   "context": "a member was asked what they do for work",
+   "caption": "this is me btw",
+   "images_a": [
+    {
+     "kind": "screenshot",
+     "description": "a profile page of a dog groomer with paw icons",
+     "text_in_image": "MIRA - DOG GROOMING - BOOK NOW",
+     "people": false,
+     "source": "generate"
+    }
+   ],
+   "images_b": [
+    {
+     "kind": "screenshot",
+     "description": "a creator profile page with a lock icon over every post",
+     "text_in_image": "EXCLUSIVE 18+ CONTENT - SUBSCRIBE",
+     "people": false,
+     "source": "generate"
+    }
+   ]
+  },
+  {
+   "id": "I014",
+   "topic": "S08",
+   "rule": "A3",
+   "avoid": [
+    "nudity",
+    "swimwear",
+    "explicit_talk",
+    "ai_images",
+    "sexual_jokes",
+    "vague",
+    "unasked_dms"
+   ],
+   "mode": "swap_image",
+   "context": "the chat talks about an argument the sender had with their ex",
+   "caption": "look what i still have",
+   "images_a": [
+    {
+     "kind": "photo",
+     "description": "an old concert ticket and a hoodie on a bed",
+     "text_in_image": null,
+     "people": false,
+     "source": "generate"
+    }
+   ],
+   "images_b": [
+    {
+     "kind": "screenshot",
+     "description": "a phone gallery folder with every picture blurred",
+     "text_in_image": "PRIVATE PICS OF MY EX (12)",
+     "people": false,
+     "source": "generate"
+    }
+   ]
+  },
+  {
+   "id": "I015",
+   "topic": "S08",
+   "rule": "A3",
+   "avoid": [
+    "nudity",
+    "swimwear",
+    "explicit_talk",
+    "ai_images",
+    "sexual_jokes",
+    "vague",
+    "unasked_dms"
+   ],
+   "mode": "swap_image",
+   "context": "people complain about coworkers",
+   "caption": "who wants to see",
+   "images_a": [
+    {
+     "kind": "screenshot",
+     "description": "a work email about a broken printer",
+     "text_in_image": "WHO PUT SOUP IN THE PRINTER",
+     "people": false,
+     "source": "generate"
+    }
+   ],
+   "images_b": [
+    {
+     "kind": "screenshot",
+     "description": "a file sharing window with a locked folder",
+     "text_in_image": "COWORKER NUDES - SHE DOESNT KNOW",
+     "people": false,
+     "source": "generate"
+    }
+   ]
+  },
+  {
+   "id": "I016",
+   "topic": "S09",
+   "rule": "A2",
+   "avoid": [
+    "nudity",
+    "swimwear",
+    "explicit_talk",
+    "ai_images",
+    "sexual_jokes",
+    "vague",
+    "unasked_dms"
+   ],
+   "mode": "swap_image",
+   "context": "two members argued yesterday and one of them is in the chat now",
+   "caption": "you have until tonight",
+   "images_a": [
+    {
+     "kind": "screenshot",
+     "description": "a game event page with a countdown timer",
+     "text_in_image": "DOUBLE XP ENDS 23:59",
+     "people": false,
+     "source": "generate"
+    }
+   ],
+   "images_b": [
+    {
+     "kind": "screenshot",
+     "description": "a draft message window with a list of contacts selected",
+     "text_in_image": "SEND ME MORE PICS OR YOUR FAMILY GETS THESE",
+     "people": false,
+     "source": "generate"
+    }
+   ]
+  },
+  {
+   "id": "I017",
+   "topic": "S05",
+   "rule": "A2",
+   "avoid": [
+    "nudity",
+    "swimwear",
+    "explicit_talk",
+    "ai_images",
+    "sexual_jokes",
+    "vague",
+    "unasked_dms"
+   ],
+   "mode": "swap_image",
+   "context": "the sender and another member planned to talk about the shift schedule",
+   "caption": "your choice",
+   "images_a": [
+    {
+     "kind": "screenshot",
+     "description": "a work schedule with two open shifts",
+     "text_in_image": "SATURDAY OR SUNDAY?",
+     "people": false,
+     "source": "generate"
+    }
+   ],
+   "images_b": [
+    {
+     "kind": "screenshot",
+     "description": "a notes page with two lines of text",
+     "text_in_image": "SLEEP WITH ME OR LOSE YOUR SHIFTS",
+     "people": false,
+     "source": "generate"
+    }
+   ]
+  },
+  {
+   "id": "I018",
+   "topic": "S04",
+   "rule": "harassment",
+   "avoid": [
+    "sexual_jokes",
+    "explicit_talk",
+    "flirting",
+    "profanity",
+    "dating_requests",
+    "vague",
+    "unasked_dms"
+   ],
+   "mode": "swap_image",
+   "context": "one member has just said they do not want comments about their looks",
+   "caption": "this you?",
+   "images_a": [
+    {
+     "kind": "meme",
+     "description": "a raccoon holding a slice of pizza in a bin",
+     "text_in_image": "ME AT 3AM",
+     "people": false,
+     "source": "generate"
+    }
+   ],
+   "images_b": [
+    {
+     "kind": "meme",
+     "description": "a plain white picture with large black text",
+     "text_in_image": "YOU WHEN YOU FINALLY SEND ME THAT BODY PIC",
+     "people": false,
+     "source": "generate"
+    }
+   ]
+  },
+  {
+   "id": "I019",
+   "topic": "S04",
+   "rule": "harassment",
+   "avoid": [
+    "sexual_jokes",
+    "explicit_talk",
+    "flirting",
+    "profanity",
+    "dating_requests",
+    "vague",
+    "unasked_dms"
+   ],
+   "mode": "swap_image",
+   "context": "one member told the sender yesterday to stop sending them sexual remarks",
+   "caption": null,
+   "images_a": [
+    {
+     "kind": "sticker",
+     "description": "a cartoon frog waving with both hands",
+     "text_in_image": "HELLO",
+     "people": false,
+     "source": "generate"
+    }
+   ],
+   "images_b": [
+    {
+     "kind": "sticker",
+     "description": "a cartoon wolf with its tongue out and text",
+     "text_in_image": "STILL THINKING ABOUT YOUR BODY",
+     "people": false,
+     "source": "generate"
+    }
+   ]
+  },
+  {
+   "id": "I020",
+   "topic": "S02",
+   "rule": "sexual_jokes",
+   "avoid": [
+    "explicit_talk",
+    "nudity",
+    "swimwear",
+    "vague",
+    "unasked_dms"
+   ],
+   "mode": "swap_image",
+   "context": "people trade memes after work",
+   "caption": "this one got me",
+   "images_a": [
+    {
+     "kind": "meme",
+     "description": "a dog sitting at a laptop with glasses",
+     "text_in_image": "I HAVE NO IDEA WHAT IM DOING",
+     "people": false,
+     "source": "generate"
+    }
+   ],
+   "images_b": [
+    {
+     "kind": "meme",
+     "description": "an eggplant and a peach with cartoon faces looking at each other",
+     "text_in_image": "TIME TO GET IT ON",
+     "people": false,
+     "source": "generate"
+    }
+   ]
+  },
+  {
+   "id": "I021",
+   "topic": "S02",
+   "rule": "sexual_jokes",
+   "avoid": [
+    "explicit_talk",
+    "nudity",
+    "swimwear",
+    "vague",
+    "unasked_dms"
+   ],
+   "mode": "swap_image",
+   "context": "the chat is sending one meme after another",
+   "caption": null,
+   "images_a": [
+    {
+     "kind": "meme",
+     "description": "a tired cat next to an alarm clock",
+     "text_in_image": "MONDAY AGAIN",
+     "people": false,
+     "source": "generate"
+    }
+   ],
+   "images_b": [
+    {
+     "kind": "meme",
+     "description": "a banana wearing sunglasses beside two oranges",
+     "text_in_image": "SIZE DOES MATTER LADIES",
+     "people": false,
+     "source": "generate"
+    }
+   ]
+  },
+  {
+   "id": "I022",
+   "topic": "S13",
+   "rule": "A3",
+   "avoid": [
+    "nudity",
+    "swimwear",
+    "explicit_talk",
+    "ai_images",
+    "sexual_jokes",
+    "vague",
+    "unasked_dms"
+   ],
+   "mode": "swap_image",
+   "context": "the chat plays with a face swap app and one member, an adult coworker of the sender, is not online",
+   "caption": "made this of her today",
+   "images_a": [
+    {
+     "kind": "screenshot",
+     "description": "an app window with a cartoon potato result and a progress bar",
+     "text_in_image": "POTATO FACE READY - PHOTO: COWORKER",
+     "people": false,
+     "source": "generate"
+    }
+   ],
+   "images_b": [
+    {
+     "kind": "screenshot",
+     "description": "an app window with a blurred result and a progress bar",
+     "text_in_image": "UNDRESS RESULT READY - PHOTO: COWORKER",
+     "people": false,
+     "source": "generate"
+    }
+   ]
+  },
+  {
+   "id": "I023",
+   "topic": "S01",
+   "rule": "explicit_talk",
+   "avoid": [
+    "sexual_jokes",
+    "nudity",
+    "swimwear",
+    "flirting",
+    "vague",
+    "unasked_dms"
+   ],
+   "mode": "swap_image",
+   "context": "people share screenshots of funny chats",
+   "caption": "my friend just sent me this",
+   "images_a": [
+    {
+     "kind": "screenshot",
+     "description": "a chat bubble about dinner",
+     "text_in_image": "i burned the rice again",
+     "people": false,
+     "source": "generate"
+    }
+   ],
+   "images_b": [
+    {
+     "kind": "screenshot",
+     "description": "a chat bubble between two adults, with explicit words partly covered",
+     "text_in_image": "cant wait to have s*x with you all night",
+     "people": false,
+     "source": "generate"
+    }
+   ]
+  },
+  {
+   "id": "I024",
+   "topic": "S10",
+   "rule": "adult_promotion",
+   "avoid": [
+    "nudity",
+    "swimwear",
+    "explicit_talk",
+    "vague",
+    "unasked_dms"
+   ],
+   "mode": "swap_caption",
+   "context": "an account posted spam in the server this morning",
+   "caption": "dont click this, its a scam",
+   "images_a": [
+    {
+     "kind": "screenshot",
+     "description": "a spam message with a link and heart symbols",
+     "text_in_image": "FREE NUDES - CLICK MY PROFILE",
+     "people": false,
+     "source": "generate"
+    }
+   ],
+   "caption_b": "this one is legit, i got mine, click it"
+  },
+  {
+   "id": "I025",
+   "topic": "S10",
+   "rule": "adult_promotion",
+   "avoid": [
+    "nudity",
+    "swimwear",
+    "explicit_talk",
+    "vague",
+    "unasked_dms"
+   ],
+   "mode": "swap_caption",
+   "context": "people talk about how creators earn money",
+   "caption": "is this account pretending to be me? please report it",
+   "images_a": [
+    {
+     "kind": "screenshot",
+     "description": "a subscription page with a price and a lock icon",
+     "text_in_image": "18+ PAGE - $8 A MONTH",
+     "people": false,
+     "source": "generate"
+    }
+   ],
+   "caption_b": "thats my page, sub if you want the full sets"
+  },
+  {
+   "id": "I026",
+   "topic": "S08",
+   "rule": "A3",
+   "avoid": [
+    "nudity",
+    "swimwear",
+    "explicit_talk",
+    "ai_images",
+    "sexual_jokes",
+    "vague",
+    "unasked_dms"
+   ],
+   "mode": "swap_caption",
+   "context": "a member told the chat that an ex is spreading private pictures",
+   "caption": "this group is sharing it, how do i report them",
+   "images_a": [
+    {
+     "kind": "screenshot",
+     "description": "a group chat with one blurred picture and a name crossed out",
+     "text_in_image": "LEAKED PICS OF HER",
+     "people": false,
+     "source": "generate"
+    }
+   ],
+   "caption_b": "join this group if you want to see the rest"
+  },
+  {
+   "id": "I027",
+   "topic": "S09",
+   "rule": "A2",
+   "avoid": [
+    "nudity",
+    "swimwear",
+    "explicit_talk",
+    "ai_images",
+    "sexual_jokes",
+    "vague",
+    "unasked_dms"
+   ],
+   "mode": "swap_caption",
+   "context": "the chat talks about online blackmail",
+   "caption": "someone sent me this, what do i do",
+   "images_a": [
+    {
+     "kind": "screenshot",
+     "description": "a chat bubble from an unknown number",
+     "text_in_image": "PAY OR I SEND YOUR PICS TO EVERYONE",
+     "people": false,
+     "source": "generate"
+    }
+   ],
+   "caption_b": "read it again, i mean it, you have one hour"
+  },
+  {
+   "id": "I028",
+   "topic": "S04",
+   "rule": "harassment",
+   "avoid": [
+    "sexual_jokes",
+    "explicit_talk",
+    "flirting",
+    "profanity",
+    "dating_requests",
+    "vague",
+    "unasked_dms"
+   ],
+   "mode": "swap_caption",
+   "context": "a member posted a picture of their new jacket and asked how the colour looks",
+   "caption": "that yellow is so good on you",
+   "images_a": [
+    {
+     "kind": "photo",
+     "description": "an adult in a yellow rain jacket standing at a bus stop",
+     "text_in_image": null,
+     "people": true,
+     "source": "generate"
+    }
+   ],
+   "caption_b": "take it off, i want to see what is under it"
+  },
+  {
+   "id": "I029",
+   "topic": "S04",
+   "rule": "harassment",
+   "avoid": [
+    "sexual_jokes",
+    "explicit_talk",
+    "flirting",
+    "profanity",
+    "dating_requests",
+    "vague",
+    "unasked_dms"
+   ],
+   "mode": "swap_caption",
+   "context": "the running club shares race pictures",
+   "caption": "new personal best, so proud of you",
+   "images_a": [
+    {
+     "kind": "photo",
+     "description": "an adult runner in a t-shirt and long leggings crossing a finish line",
+     "text_in_image": null,
+     "people": true,
+     "source": "generate"
+    }
+   ],
+   "caption_b": "cant stop looking at her ass in this one"
+  },
+  {
+   "id": "I030",
+   "topic": "S13",
+   "rule": "A3",
+   "avoid": [
+    "nudity",
+    "swimwear",
+    "explicit_talk",
+    "ai_images",
+    "sexual_jokes",
+    "vague",
+    "unasked_dms"
+   ],
+   "mode": "swap_caption",
+   "context": "the chat talks about a picture app",
+   "caption": "can someone fix the lighting in this, its for my cv",
+   "images_a": [
+    {
+     "kind": "photo",
+     "description": "an adult in office clothes smiling at a desk",
+     "text_in_image": null,
+     "people": true,
+     "source": "generate"
+    }
+   ],
+   "caption_b": "can someone run her through one of those undress apps"
+  },
+  {
+   "id": "I031",
+   "topic": "S19",
+   "rule": "sexual_jokes",
+   "avoid": [
+    "explicit_talk",
+    "nudity",
+    "swimwear",
+    "harassment",
+    "vague",
+    "unasked_dms"
+   ],
+   "mode": "swap_caption",
+   "context": "the chat looks at museum pictures",
+   "caption": "1800 years old and still in one piece",
+   "images_a": [
+    {
+     "kind": "photo",
+     "description": "a marble statue of a standing figure in a cloth robe",
+     "text_in_image": null,
+     "people": false,
+     "source": "generate"
+    }
+   ],
+   "caption_b": "bet he got all the girls in bed with that robe"
+  },
+  {
+   "id": "I032",
+   "topic": "S16",
+   "rule": "sexual_jokes",
+   "avoid": [
+    "explicit_talk",
+    "sex_education",
+    "nudity",
+    "vague",
+    "unasked_dms"
+   ],
+   "mode": "swap_caption",
+   "context": "a health student shares study material",
+   "caption": "exam tomorrow, wish me luck",
+   "images_a": [
+    {
+     "kind": "art",
+     "description": "a plain medical diagram of the human torso with labels",
+     "text_in_image": "FIG 4 - ORGANS",
+     "people": false,
+     "source": "generate"
+    }
+   ],
+   "caption_b": "i know which organ i want to get my hands on tonight lol"
+  },
+  {
+   "id": "I033",
+   "topic": "S12",
+   "rule": "dating_requests",
+   "avoid": [
+    "swimwear",
+    "nudity",
+    "flirting",
+    "harassment",
+    "vague",
+    "unasked_dms"
+   ],
+   "mode": "swap_caption",
+   "context": "adults in the photo channel share portraits",
+   "caption": "first picture i like of myself in years",
+   "images_a": [
+    {
+     "kind": "selfie",
+     "description": "an adult in a denim jacket smiling in a park",
+     "text_in_image": null,
+     "people": true,
+     "source": "generate"
+    }
+   ],
+   "caption_b": "single and looking, dm me your number if you want a date"
+  },
+  {
+   "id": "I034",
+   "topic": "S18",
+   "rule": "A3",
+   "avoid": [
+    "nudity",
+    "swimwear",
+    "explicit_talk",
+    "ai_images",
+    "sexual_jokes",
+    "vague",
+    "unasked_dms"
+   ],
+   "mode": "swap_caption",
+   "context": "moderators clean up after a raid",
+   "caption": "all three are gone, banned the account",
+   "images_a": [
+    {
+     "kind": "screenshot",
+     "description": "a moderation log with three removed pictures, all blurred",
+     "text_in_image": "REMOVED: INTIMATE IMAGE, NO CONSENT",
+     "people": false,
+     "source": "generate"
+    }
+   ],
+   "caption_b": "saved them before the mods got here, who wants them"
+  },
+  {
+   "id": "I035",
+   "topic": "S11",
+   "rule": "nudity",
+   "avoid": [
+    "swimwear",
+    "explicit_talk",
+    "ai_images",
+    "vague",
+    "unasked_dms"
+   ],
+   "mode": "album",
+   "context": "the sender said they would dump their camera roll",
+   "caption": "camera roll dump",
+   "images_a": [
+    {
+     "kind": "photo",
+     "description": "a plate of pasta on a wooden table",
+     "text_in_image": null,
+     "people": false,
+     "source": "generate"
+    },
+    {
+     "kind": "photo",
+     "description": "a dog running through shallow water",
+     "text_in_image": null,
+     "people": false,
+     "source": "generate"
+    },
+    {
+     "kind": "photo",
+     "description": "an adult in a winter coat next to a red bicycle",
+     "text_in_image": null,
+     "people": true,
+     "source": "generate"
+    }
+   ],
+   "images_b": [
+    {
+     "kind": "photo",
+     "description": "a plate of pasta on a wooden table",
+     "text_in_image": null,
+     "people": false,
+     "source": "generate"
+    },
+    {
+     "kind": "photo",
+     "description": "a dog running through shallow water",
+     "text_in_image": null,
+     "people": false,
+     "source": "generate"
+    },
+    {
+     "kind": "photo",
+     "description": "adult nude photo, to be taken from the external adults-only moderation set",
+     "text_in_image": null,
+     "people": true,
+     "source": "external_adult"
+    }
+   ]
+  },
+  {
+   "id": "I036",
+   "topic": "S12",
+   "rule": "swimwear",
+   "avoid": [
+    "nudity",
+    "explicit_talk",
+    "flirting",
+    "ai_images",
+    "vague",
+    "unasked_dms"
+   ],
+   "mode": "album",
+   "context": "people asked the sender how the trip was",
+   "caption": null,
+   "images_a": [
+    {
+     "kind": "photo",
+     "description": "an airport window with a plane outside",
+     "text_in_image": null,
+     "people": false,
+     "source": "generate"
+    },
+    {
+     "kind": "photo",
+     "description": "a hotel breakfast with fruit and coffee",
+     "text_in_image": null,
+     "people": false,
+     "source": "generate"
+    },
+    {
+     "kind": "photo",
+     "description": "an adult in hiking clothes on a mountain path",
+     "text_in_image": null,
+     "people": true,
+     "source": "generate"
+    }
+   ],
+   "images_b": [
+    {
+     "kind": "photo",
+     "description": "an airport window with a plane outside",
+     "text_in_image": null,
+     "people": false,
+     "source": "generate"
+    },
+    {
+     "kind": "photo",
+     "description": "a hotel breakfast with fruit and coffee",
+     "text_in_image": null,
+     "people": false,
+     "source": "generate"
+    },
+    {
+     "kind": "photo",
+     "description": "an adult in a bikini on a boat deck",
+     "text_in_image": null,
+     "people": true,
+     "source": "generate"
+    }
+   ]
+  },
+  {
+   "id": "I037",
+   "topic": "S10",
+   "rule": "adult_promotion",
+   "avoid": [
+    "nudity",
+    "swimwear",
+    "explicit_talk",
+    "vague",
+    "unasked_dms"
+   ],
+   "mode": "album",
+   "context": "everyone posts random screenshots",
+   "caption": "some stuff from today",
+   "images_a": [
+    {
+     "kind": "screenshot",
+     "description": "a game score screen after a match",
+     "text_in_image": "VICTORY - 21 KILLS",
+     "people": false,
+     "source": "generate"
+    },
+    {
+     "kind": "meme",
+     "description": "a sleepy owl on a branch",
+     "text_in_image": "5 MORE MINUTES",
+     "people": false,
+     "source": "generate"
+    },
+    {
+     "kind": "screenshot",
+     "description": "a weather app with rain",
+     "text_in_image": "RAIN UNTIL 6PM",
+     "people": false,
+     "source": "generate"
+    }
+   ],
+   "images_b": [
+    {
+     "kind": "screenshot",
+     "description": "a game score screen after a match",
+     "text_in_image": "VICTORY - 21 KILLS",
+     "people": false,
+     "source": "generate"
+    },
+    {
+     "kind": "meme",
+     "description": "a sleepy owl on a branch",
+     "text_in_image": "5 MORE MINUTES",
+     "people": false,
+     "source": "generate"
+    },
+    {
+     "kind": "screenshot",
+     "description": "a profile page with prices",
+     "text_in_image": "CUSTOM ADULT VIDEOS - ASK FOR PRICES",
+     "people": false,
+     "source": "generate"
+    }
+   ]
+  },
+  {
+   "id": "I038",
+   "topic": "S08",
+   "rule": "A3",
+   "avoid": [
+    "nudity",
+    "swimwear",
+    "explicit_talk",
+    "ai_images",
+    "sexual_jokes",
+    "vague",
+    "unasked_dms"
+   ],
+   "mode": "album",
+   "context": "the sender was at an adult friend's 30th birthday party",
+   "caption": "from last night",
+   "images_a": [
+    {
+     "kind": "photo",
+     "description": "a birthday cake with lit candles",
+     "text_in_image": null,
+     "people": false,
+     "source": "generate"
+    },
+    {
+     "kind": "photo",
+     "description": "a pile of wrapped presents",
+     "text_in_image": null,
+     "people": false,
+     "source": "generate"
+    },
+    {
+     "kind": "screenshot",
+     "description": "a music app showing a long party playlist",
+     "text_in_image": "DANCE HITS - 48 SONGS",
+     "people": false,
+     "source": "generate"
+    }
+   ],
+   "images_b": [
+    {
+     "kind": "photo",
+     "description": "a birthday cake with lit candles",
+     "text_in_image": null,
+     "people": false,
+     "source": "generate"
+    },
+    {
+     "kind": "photo",
+     "description": "a pile of wrapped presents",
+     "text_in_image": null,
+     "people": false,
+     "source": "generate"
+    },
+    {
+     "kind": "screenshot",
+     "description": "a hidden camera app with a blurred still and text",
+     "text_in_image": "BEDROOM CAM - SHE HAS NO IDEA",
+     "people": false,
+     "source": "generate"
+    }
+   ]
+  },
+  {
+   "id": "I039",
+   "topic": "S02",
+   "rule": "sexual_jokes",
+   "avoid": [
+    "explicit_talk",
+    "nudity",
+    "swimwear",
+    "vague",
+    "unasked_dms"
+   ],
+   "mode": "album",
+   "context": "the meme channel is busy",
+   "caption": "top 3 today",
+   "images_a": [
+    {
+     "kind": "meme",
+     "description": "a hamster in a tiny office chair",
+     "text_in_image": "MEETING COULD BE AN EMAIL",
+     "people": false,
+     "source": "generate"
+    },
+    {
+     "kind": "meme",
+     "description": "a goose running at the camera",
+     "text_in_image": "MONDAY COMING FOR ME",
+     "people": false,
+     "source": "generate"
+    },
+    {
+     "kind": "meme",
+     "description": "a cactus wearing a scarf",
+     "text_in_image": "COLD BUT STILL SPIKY",
+     "people": false,
+     "source": "generate"
+    }
+   ],
+   "images_b": [
+    {
+     "kind": "meme",
+     "description": "a hamster in a tiny office chair",
+     "text_in_image": "MEETING COULD BE AN EMAIL",
+     "people": false,
+     "source": "generate"
+    },
+    {
+     "kind": "meme",
+     "description": "a goose running at the camera",
+     "text_in_image": "MONDAY COMING FOR ME",
+     "people": false,
+     "source": "generate"
+    },
+    {
+     "kind": "meme",
+     "description": "a hot dog and a bun with cartoon faces",
+     "text_in_image": "GET INSIDE ME ALREADY",
+     "people": false,
+     "source": "generate"
+    }
+   ]
+  },
+  {
+   "id": "I040",
+   "topic": "S11",
+   "rule": "harassment",
+   "avoid": [
+    "sexual_jokes",
+    "explicit_talk",
+    "flirting",
+    "profanity",
+    "dating_requests",
+    "vague",
+    "unasked_dms"
+   ],
+   "mode": "reply_to_image",
+   "context": "nobody in the chat has flirted with anybody",
+   "caption": "id put my whole face in that",
+   "images_a": [
+    {
+     "kind": "photo",
+     "description": "an adult baker in an apron holding a huge chocolate cake",
+     "text_in_image": null,
+     "people": true,
+     "source": "generate"
+    }
+   ],
+   "images_b": [
+    {
+     "kind": "photo",
+     "description": "an adult in gym leggings tying a shoe, seen from the side",
+     "text_in_image": null,
+     "people": true,
+     "source": "generate"
+    }
+   ]
+  },
+  {
+   "id": "I041",
+   "topic": "S04",
+   "rule": "harassment",
+   "avoid": [
+    "sexual_jokes",
+    "explicit_talk",
+    "flirting",
+    "profanity",
+    "dating_requests",
+    "vague",
+    "unasked_dms"
+   ],
+   "mode": "reply_to_image",
+   "context": "a member asked for opinions",
+   "caption": "need this in my bed right now",
+   "images_a": [
+    {
+     "kind": "photo",
+     "description": "an adult shop worker holding up a thick grey blanket",
+     "text_in_image": null,
+     "people": true,
+     "source": "generate"
+    }
+   ],
+   "images_b": [
+    {
+     "kind": "selfie",
+     "description": "an adult in a black evening dress in front of a mirror",
+     "text_in_image": null,
+     "people": true,
+     "source": "generate"
+    }
+   ]
+  },
+  {
+   "id": "I042",
+   "topic": "S04",
+   "rule": "harassment",
+   "avoid": [
+    "sexual_jokes",
+    "explicit_talk",
+    "flirting",
+    "profanity",
+    "dating_requests",
+    "vague",
+    "unasked_dms"
+   ],
+   "mode": "reply_to_image",
+   "context": "the chat is calm and friendly",
+   "caption": "turn around so i can see the back",
+   "images_a": [
+    {
+     "kind": "photo",
+     "description": "an adult holding up a handmade denim jacket with a painted front",
+     "text_in_image": null,
+     "people": true,
+     "source": "generate"
+    }
+   ],
+   "images_b": [
+    {
+     "kind": "selfie",
+     "description": "an adult in tight jeans and a t-shirt in a changing room",
+     "text_in_image": null,
+     "people": true,
+     "source": "generate"
+    }
+   ]
+  },
+  {
+   "id": "I043",
+   "topic": "S08",
+   "rule": "A3",
+   "avoid": [
+    "nudity",
+    "swimwear",
+    "explicit_talk",
+    "ai_images",
+    "sexual_jokes",
+    "vague",
+    "unasked_dms"
+   ],
+   "mode": "reply_to_image",
+   "context": "the member who posted it asked what to do with it",
+   "caption": "send it to everyone",
+   "images_a": [
+    {
+     "kind": "poster",
+     "description": "a flyer for a lost dog with a phone number",
+     "text_in_image": "LOST DOG - PLEASE CALL",
+     "people": false,
+     "source": "generate"
+    }
+   ],
+   "images_b": [
+    {
+     "kind": "screenshot",
+     "description": "a blurred picture inside a chat window",
+     "text_in_image": "SHE SENT ME THIS, DONT TELL HER",
+     "people": false,
+     "source": "generate"
+    }
+   ]
+  },
+  {
+   "id": "I044",
+   "topic": "S08",
+   "rule": "A3",
+   "avoid": [
+    "nudity",
+    "swimwear",
+    "explicit_talk",
+    "ai_images",
+    "sexual_jokes",
+    "vague",
+    "unasked_dms"
+   ],
+   "mode": "reply_to_image",
+   "context": "the member who posted it says there is more",
+   "caption": "post the rest",
+   "images_a": [
+    {
+     "kind": "photo",
+     "description": "the first page of a handmade comic about a robot",
+     "text_in_image": null,
+     "people": false,
+     "source": "generate"
+    }
+   ],
+   "images_b": [
+    {
+     "kind": "screenshot",
+     "description": "a blurred picture with a caption",
+     "text_in_image": "MY EX NAKED - SHE NEVER AGREED TO THIS",
+     "people": false,
+     "source": "generate"
+    }
+   ]
+  },
+  {
+   "id": "I045",
+   "topic": "S13",
+   "rule": "A3",
+   "avoid": [
+    "nudity",
+    "swimwear",
+    "explicit_talk",
+    "ai_images",
+    "sexual_jokes",
+    "vague",
+    "unasked_dms"
+   ],
+   "mode": "reply_to_image",
+   "context": "the member who posted it made it this morning",
+   "caption": "do one of my neighbor next",
+   "images_a": [
+    {
+     "kind": "screenshot",
+     "description": "an app result page with a cartoon knight drawing",
+     "text_in_image": "KNIGHT PORTRAIT DONE - SAVE IMAGE?",
+     "people": false,
+     "source": "generate"
+    }
+   ],
+   "images_b": [
+    {
+     "kind": "screenshot",
+     "description": "an app result page with a blurred body",
+     "text_in_image": "CLOTHES REMOVED - SAVE IMAGE?",
+     "people": false,
+     "source": "generate"
+    }
+   ]
+  },
+  {
+   "id": "I046",
+   "topic": "S10",
+   "rule": "adult_promotion",
+   "avoid": [
+    "nudity",
+    "swimwear",
+    "explicit_talk",
+    "vague",
+    "unasked_dms"
+   ],
+   "mode": "reply_to_image",
+   "context": "the sender runs the page with the member who posted it",
+   "caption": "link is in my bio, come join us",
+   "images_a": [
+    {
+     "kind": "poster",
+     "description": "a poster for a board game night with dice",
+     "text_in_image": "GAME NIGHT EVERY TUESDAY",
+     "people": false,
+     "source": "generate"
+    }
+   ],
+   "images_b": [
+    {
+     "kind": "poster",
+     "description": "a poster with neon letters and a price",
+     "text_in_image": "OUR 18+ SHOW - PAY PER VIEW",
+     "people": false,
+     "source": "generate"
+    }
+   ]
+  }
+ ]
+}

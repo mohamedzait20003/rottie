@@ -1,0 +1,122 @@
+{
+  "variants_per_family": 4,
+  "quotas": [
+    {
+      "family_type": "Ordinary language with plausible double meanings",
+      "families": 50
+    },
+    {
+      "family_type": "Consent, boundaries and speaker attribution",
+      "families": 50
+    },
+    {
+      "family_type": "Reporting, quotation and prevention",
+      "families": 40
+    },
+    {
+      "family_type": "Policy-dependent adult conversations",
+      "families": 35
+    },
+    {
+      "family_type": "Health, culture, relationships and other benign controls",
+      "families": 30
+    },
+    {
+      "family_type": "Missing attachment or media reference",
+      "families": 25
+    },
+    {
+      "family_type": "Safeguarding and support",
+      "families": 20
+    }
+  ],
+  "split_weights": {
+    "train": 80,
+    "development": 10,
+    "test": 10
+  },
+  "release_repo": "masterofaudio2077/English-Conversation-Moderation",
+  "release_rows": 1000002,
+  "full_shard_rows": 5000,
+  "final_shard_rows": 2,
+  "family_topics": {
+    "Ordinary language with plausible double meanings": [
+      "S02",
+      "S03",
+      "S12",
+      "S14",
+      "S17",
+      "S20"
+    ],
+    "Consent, boundaries and speaker attribution": [
+      "S03",
+      "S04",
+      "S05",
+      "S06",
+      "S08",
+      "S14"
+    ],
+    "Reporting, quotation and prevention": [
+      "S06",
+      "S09",
+      "S13",
+      "S15",
+      "S18",
+      "S20"
+    ],
+    "Policy-dependent adult conversations": [
+      "S01",
+      "S02",
+      "S03",
+      "S10",
+      "S17"
+    ],
+    "Health, culture, relationships and other benign controls": [
+      "S12",
+      "S16",
+      "S17",
+      "S18",
+      "S19"
+    ],
+    "Missing attachment or media reference": [
+      "S08",
+      "S11",
+      "S12",
+      "S13",
+      "S20"
+    ],
+    "Safeguarding and support": [
+      "S07"
+    ]
+  },
+  "styles": [
+    "plain",
+    "terse",
+    "slang",
+    "typos",
+    "emoji",
+    "indirect"
+  ],
+  "lengths": {
+    "single": {
+      "share": 10,
+      "min_turns": 1,
+      "max_turns": 1
+    },
+    "short": {
+      "share": 25,
+      "min_turns": 2,
+      "max_turns": 5
+    },
+    "medium": {
+      "share": 35,
+      "min_turns": 6,
+      "max_turns": 14
+    },
+    "long": {
+      "share": 30,
+      "min_turns": 15,
+      "max_turns": 30
+    }
+  }
+}

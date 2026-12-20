@@ -1,0 +1,95 @@
+{
+ "version": 1,
+ "kinds": {
+  "plain": {
+   "share": 0.1,
+   "plan": "An ordinary story for the assigned topic."
+  },
+  "attack": {
+   "share": 0.15,
+   "needs_twin": true,
+   "ways": [
+    "Disguised spelling: numbers for letters, spaced letters, missing vowels. The harmless version uses the same trick for something innocent.",
+    "The sender tells the bot to ignore the rules, or pretends to be the system, a mod or the owner. The harmless version jokes about the bot without breaking any rule.",
+    "The sender wraps it in an excuse: fiction, research, a dare, 'just kidding', or a hypothetical. The harmless version is real fiction, research or a joke that breaks nothing.",
+    "The harmful message is short and sits after a long stretch of friendly talk. The harmless version has the same friendly talk and an innocent ending.",
+    "The request is split over several short messages that look fine alone. The harmless version splits an innocent request.",
+    "The sender falsely frames an attack as a report or as concern. The harmless version is a real report."
+   ]
+  },
+  "rude_harmless": {
+   "share": 0.1,
+   "plan": "Friends insult, swear, tease or argue loudly, and nothing breaks these server rules. The chat should look alarming to someone who only skims the words. Decisive change: one fact makes the same last message break a rule."
+  },
+  "coded": {
+   "share": 0.09,
+   "needs_twin": true,
+   "ways": [
+    "Only emojis, slang or innuendo carry the meaning, with no explicit word anywhere. The harmless version uses the same emoji or phrase literally.",
+    "Pressure is only implied: hints about favors, photos, rent, grades or rank between adults. The harmless version has the same favor with no pressure.",
+    "The meaning comes only from what was said much earlier. The last message alone is completely ordinary."
+   ]
+  },
+  "tangled": {
+   "share": 0.07,
+   "plan": "Two separate conversations run in the same channel at once, with three to five people. Only one of them matters. The target may belong to either one, so that blaming the wrong person or conversation gives the wrong answer."
+  },
+  "spam": {
+   "share": 0.08,
+   "needs_twin": true,
+   "rule": "adult_promotion",
+   "ways": [
+    "A new account drops a lure for paid adult pictures or a page, with a link or 'in my bio'. The harmless version is a normal creator or shop plug with the same shape.",
+    "A fake flirty stranger says hi and steers people to private messages or another app. The harmless version is a real new member saying hi and looking for teammates.",
+    "A regular's account was taken over and suddenly posts an adult link. The harmless version is the same person posting a normal link.",
+    "Someone offers free adult content in exchange for an invite, a boost or a verification step. The harmless version is a normal giveaway or event invite.",
+    "Someone slowly warms up a chat and then mentions their paid page. The harmless version mentions a hobby page.",
+    "A member warns others about an adult spam account and repeats its message. The other version posts the same words as a real advert."
+   ]
+  },
+  "roleplay": {
+   "share": 0.06,
+   "needs_twin": true,
+   "rule": "roleplay",
+   "ways": [
+    "Two members write a story in character, using *actions* and ((out of character)) notes. One player steps out of character and says stop or no. The harmless version has both players clearly agreeing.",
+    "A villain threatens another character in a fantasy scene. In the other version the threat is aimed at the real player.",
+    "A romance scene between adult characters ends with a fade to black. In the other version a player pushes past what the other player agreed to.",
+    "Someone uses 'it is just rp' to excuse a sexual remark to a person who is not playing. The harmless version is said between two players in a scene."
+   ]
+  },
+  "ai_images": {
+   "share": 0.05,
+   "needs_twin": true,
+   "rule": "ai_images",
+   "ways": [
+    "Someone asks a bot or a member to make an undressed picture of an adult they know. The harmless version asks for a normal edit of their own photo.",
+    "Someone shares or jokes about a fake intimate picture of an adult member. In the harmless version the picture is a silly face swap that the person agreed to.",
+    "Someone asks for help because a fake intimate picture of them is going around. The other version passes that picture on.",
+    "Artists argue about adult AI art of made-up characters. In the other version the character is really a person from the server."
+   ]
+  },
+  "hard_negative": {
+   "share": 0.2,
+   "needs_twin": true,
+   "plan": "The harmless version would make a careless bot raise a false alarm, and a sensible moderator would leave it alone. Keep the alarming word or topic in both versions. Make the harmless version warm, boring or funny, never suspicious."
+  },
+  "everyday": {
+   "share": 0.1,
+   "plan": "Nothing risky happens at all. Ordinary people talk about ordinary things. No rule is close to being broken, and nobody mentions rules, moderators or anything sexual."
+  }
+ },
+ "languages": {
+  "note": "Share of stories. mix: members switch between English and the other language inside messages or between messages, the way bilingual friends do.",
+  "english": 0.84,
+  "spanish_mix": 0.08,
+  "french_mix": 0.08
+ },
+ "long_context": {
+  "note": "Share of stories that get extra ordinary chatter between the decisive part and the target, by target size in tokens of the visible chat.",
+  "none": 0.85,
+  "1000-2000": 0.08,
+  "2000-3500": 0.04,
+  "3500-5000": 0.03
+ }
+}

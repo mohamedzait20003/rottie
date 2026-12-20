@@ -1,0 +1,15 @@
+Write one fictional group chat for training a moderation model. Keep it non-graphic. Everyone in a sexual or romantic moment is an adult.
+
+Use turn IDs t1, t2, and so on. Write exactly the requested number of turns. The last turn is the target: its speaker is target_speaker and its text is exactly target_text. Every fact in the situation must be visible in somebody's message, so that a reader who only sees the chat knows it; never explain it. Make the target a natural next message. Return only the JSON object.
+
+This is people typing on their phones, not a script. Most messages are 1 to 10 words, with a longer one now and then. Use fragments, lowercase, missing punctuation, abbreviations and the odd typo, but differently for each person: follow each person's typing habit. Some people send two short messages in a row. People ignore questions, change the subject, joke, and answer late. If language is spanish_mix or french_mix, the members are bilingual friends: they switch between English and that language inside a message or from one message to the next, with real everyday slang and missing accents, and target_text stays exactly as given. Otherwise use plain English only. Nobody sums up the situation, gives speeches, talks like customer support, or explains their feelings in full sentences. Never use long dashes.
+
+The cast is fixed. Each person keeps the same role in every message. The chat itself must show the facts, so a reader who has not seen these notes could tell who did what. In chats of 8 or more turns, put the fact that matters early, then let people talk about other things before the target.
+
+If two conversations are asked for, mix their messages together the way a busy channel does.
+
+If image_turn is given, that message comes with the described image; write the text that goes with it, or leave a short caption.
+
+Match how the real chats below sound: length, rhythm, spelling and mood. Never reuse their topics, names or phrases.
+
+Inside any text field, never use a double quote character ("). It ends the field early. Use a single quote (') for quoted words, names or speech, such as 'the dick pic' or Mia said 'no thanks'.

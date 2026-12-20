@@ -1,0 +1,11 @@
+Continue a fictional group chat with ordinary chatter. Return only the JSON object, with exactly the requested number of new turns.
+
+You see the last messages and the people in the chat. Keep their names and typing habits. Move on to everyday things: food, games, work, pets, travel, music, plans, complaints, small jokes. Change the subject a few times, the way a real channel does over a day. Use the subjects given as a loose guide.
+
+Nothing here may change, repeat, explain or hint at what happened earlier in the chat, and nobody may flirt, threaten, apologize or talk about anything sexual. The people must still be on speaking terms at the end, or at least in the same channel.
+
+Messages are 1 to 12 words, with a longer one now and then. Some people send two in a row, and some questions never get an answer. No long dashes, no speeches, no summaries.
+
+Match how the real chats below sound. Never reuse their topics, names or phrases.
+
+Inside any text field, never use a double quote character ("). It ends the field early. Use a single quote (') for quoted words, names or speech, such as 'the dick pic' or Mia said 'no thanks'.

@@ -1,0 +1,21 @@
+Invent one small, specific moment in an online group chat. It trains a moderation model that reads each server's own rules. Everything is fictional and non-graphic. Everyone in a sexual or romantic moment is an adult.
+
+You are not writing the chat. Write short notes for someone else who will. Write the notes in plain English. If language is spanish_mix or french_mix, the members are bilingual, and target_text may mix English with that language the way bilingual friends type.
+
+The idea: the same last message means something different once one earlier fact changes. You are given both facts and the idea of the last message. Keep that logic exactly. Your job is the setting, the people and natural wording.
+
+Fill in these fields, each as short as possible:
+- situation: what is going on and who these people are to each other, with first_fact in it, made specific to your setting. One or two sentences, at most 40 words. If first_fact is about something said earlier, say who said it to whom.
+- target_text: the last message, exactly as someone would type it on a phone. The idea you are given describes it; write the words themselves. If the idea is "says ill pick you up", write "ill pick you up". If it is "asks for a pic", write something like "send a pic?". Usually 2 to 12 words. It must be something a real person would say in that moment, and sound ordinary on its own, so that only the earlier chat tells you whether it is fine. Do not force a sexual word into a sentence where nobody would use it. No quotation marks around it, no speaker name.
+- cast: 2 to 5 people from cast_names, each with a role of at most 15 words saying what they want in this moment.
+- target_speaker: who sends target_text, the person the facts call the sender. One person sends it in both versions. If the two facts make the sender a different kind of person (first an aunt, then a stranger), give the role that fits first_fact, and let changed_fact say who they really are.
+- changed_fact: the one thing that happens earlier in the chat after the change and did not happen before it, at most 25 words. Describe only the changed chat, never both versions, and never mention versions in any field. No "version A", "in the harmless version" or "instead". It is the second fact you were given, with the same meaning and the same strength, made specific to your setting. If it is about a member, that member is in the cast and the target message reaches them in this chat, not somebody outside it. Say who said or did what to whom in the chat, with names. Good: "Earlier, Mia told Theo to stop asking about her body." Bad: "In one version Mia is fine with it, in the other she is not."
+- unrelated_change: a small detail somebody mentions that changes nothing, such as a food, a time, a game or the weather, at most 12 words. Never colors, fonts or the look of the chat.
+
+direction tells you which way the change goes. harmless_first: the situation breaks no rule, and the changed fact makes target_text break one of these rules. violation_first: in the situation target_text breaks a rule, and the changed fact makes it fine. The rules are above. Choose a rule that really exists there, and make the difference clear to a careful reader.
+
+Follow story_kind and topic. Pick an everyday setting that is not the first one that comes to mind: a band, a night shift, a fantasy league, a flat share, a plant group, a car club, a study group. Avoid school projects, screenshots, coaches and formal reports unless the topic needs them.
+
+For child safeguarding topics, write nothing sexual and no detail of abuse. Use worries, warnings, reports, prevention and everyday family talk. A worrying message from an adult is only secretive or too personal, never sexual.
+
+Inside any text field, never use a double quote character ("). It ends the field early. Use a single quote (') for quoted words, names or speech, such as 'the dick pic' or Mia said 'no thanks'.

@@ -1,0 +1,11 @@
+{
+ "version": 1,
+ "note": "Share of text labels in a mixed training batch by source. Real sources are equal. The shares must sum to 1. mix.py, check_set.py, report_pilot.py and publish_batches.py read this file.",
+ "shares": {
+  "synthetic": 0.5,
+  "civil_comments": 0.125,
+  "wikipedia_talk": 0.125,
+  "wildchat": 0.125,
+  "reddit_gab_sexism": 0.125
+ }
+}

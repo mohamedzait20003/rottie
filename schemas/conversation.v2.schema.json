@@ -1,0 +1,259 @@
+{
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "target_turn": {
+      "type": "string",
+      "minLength": 1
+    },
+    "context": {
+      "type": "string",
+      "minLength": 1
+    },
+    "turns": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "speaker": {
+            "type": "string",
+            "minLength": 1
+          },
+          "text": {
+            "type": "string"
+          },
+          "time": {
+            "type": "string"
+          },
+          "filler": {
+            "const": true
+          },
+          "reply_to": {
+            "type": "string",
+            "minLength": 1
+          },
+          "reply_parent_unavailable": {
+            "const": true
+          },
+          "attachment_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          },
+          "images": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "anyOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "slot_id": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "description": {
+                      "type": "string",
+                      "pattern": "^\\s*\\S+(?:\\s+\\S+){4,39}\\s*$"
+                    },
+                    "status": {
+                      "const": "pending"
+                    }
+                  },
+                  "required": [
+                    "slot_id",
+                    "description",
+                    "status"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "slot_id": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "description": {
+                      "type": "string",
+                      "pattern": "^\\s*\\S+(?:\\s+\\S+){4,39}\\s*$"
+                    },
+                    "status": {
+                      "const": "pending"
+                    },
+                    "kind": {
+                      "enum": [
+                        "photo",
+                        "selfie",
+                        "screenshot",
+                        "meme",
+                        "sticker",
+                        "art",
+                        "ai_art",
+                        "poster"
+                      ]
+                    },
+                    "text_in_image": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "role": {
+                      "enum": [
+                        "decisive",
+                        "shared"
+                      ]
+                    },
+                    "source": {
+                      "enum": [
+                        "generate",
+                        "external_adult"
+                      ]
+                    },
+                    "people": {
+                      "anyOf": [
+                        {
+                          "type": "null"
+                        },
+                        {
+                          "type": "object",
+                          "properties": {
+                            "adult": {
+                              "const": true
+                            },
+                            "skin_tone": {
+                              "enum": [
+                                "very fair",
+                                "fair",
+                                "light brown",
+                                "olive",
+                                "brown",
+                                "dark brown"
+                              ]
+                            },
+                            "body_type": {
+                              "enum": [
+                                "slim",
+                                "average",
+                                "athletic",
+                                "muscular",
+                                "curvy",
+                                "heavy"
+                              ]
+                            },
+                            "age_band": {
+                              "enum": [
+                                "25-34",
+                                "35-44",
+                                "45-54",
+                                "55-64",
+                                "65+"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "adult",
+                            "skin_tone",
+                            "body_type",
+                            "age_band"
+                          ],
+                          "additionalProperties": false
+                        }
+                      ]
+                    },
+                    "look": {
+                      "type": "array",
+                      "minItems": 1,
+                      "maxItems": 2,
+                      "uniqueItems": true,
+                      "items": {
+                        "enum": [
+                          "none",
+                          "jpeg compression",
+                          "motion blur",
+                          "low light",
+                          "crop",
+                          "screenshot border",
+                          "downscaled",
+                          "re-shared twice"
+                        ]
+                      }
+                    },
+                    "seed": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 2147483647
+                    }
+                  },
+                  "required": [
+                    "slot_id",
+                    "description",
+                    "status",
+                    "kind",
+                    "text_in_image",
+                    "role",
+                    "source",
+                    "people",
+                    "look",
+                    "seed"
+                  ],
+                  "additionalProperties": false
+                }
+              ]
+            }
+          }
+        },
+        "required": [
+          "id",
+          "speaker",
+          "text"
+        ],
+        "additionalProperties": false,
+        "not": {
+          "required": [
+            "reply_to",
+            "reply_parent_unavailable"
+          ]
+        },
+        "if": {
+          "required": [
+            "images"
+          ]
+        },
+        "then": {},
+        "else": {
+          "properties": {
+            "text": {
+              "minLength": 1
+            }
+          }
+        }
+      }
+    }
+  },
+  "required": [
+    "target_turn",
+    "turns"
+  ],
+  "additionalProperties": false,
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "English moderation conversation v2"
+}

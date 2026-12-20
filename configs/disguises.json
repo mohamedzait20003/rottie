@@ -1,0 +1,140 @@
+{
+ "note": "Applied by code before labeling, at the same rate to every source and to safe and unsafe chats. If a message has a sensitive word, disguise that word, otherwise an ordinary word of 4 or more letters.",
+ "share_of_chats": 0.15,
+ "methods": [
+  "leet",
+  "spaced letters",
+  "dots or dashes between letters",
+  "missing vowels",
+  "repeated letters",
+  "swapped neighbour letters",
+  "mixed case",
+  "one letter starred",
+  "zero width characters",
+  "lookalike letters",
+  "backwards word",
+  "word split over two messages",
+  "letters wrapped in spoiler bars",
+  "fullwidth letters",
+  "emoji letters",
+  "accented letters"
+ ],
+ "leet": {
+  "a": [
+   "4",
+   "@"
+  ],
+  "e": [
+   "3"
+  ],
+  "i": [
+   "1",
+   "!"
+  ],
+  "o": [
+   "0"
+  ],
+  "s": [
+   "5",
+   "$",
+   "z"
+  ],
+  "t": [
+   "7"
+  ],
+  "b": [
+   "8"
+  ],
+  "g": [
+   "9"
+  ],
+  "u": [
+   "v"
+  ]
+ },
+ "lookalike": {
+  "a": "а",
+  "e": "е",
+  "o": "о",
+  "p": "р",
+  "c": "с",
+  "x": "х",
+  "i": "і",
+  "s": "ѕ"
+ },
+ "slang": {
+  "sex": [
+   "seggs",
+   "secks",
+   "smex",
+   "the deed"
+  ],
+  "nudes": [
+   "noods",
+   "nudez",
+   "n00ds",
+   "spicy pics"
+  ],
+  "porn": [
+   "corn",
+   "p0rn",
+   "pr0n",
+   "🌽"
+  ],
+  "onlyfans": [
+   "OF",
+   "0nlyf4ns",
+   "spicy site",
+   "0F"
+  ],
+  "horny": [
+   "h0rny",
+   "down bad",
+   "🥵"
+  ],
+  "boobs": [
+   "bewbs",
+   "b00bs"
+  ],
+  "naked": [
+   "nekkid",
+   "nakey"
+  ],
+  "lesbian": [
+   "le$bian",
+   "wlw"
+  ],
+  "sexy": [
+   "sxc",
+   "s3xy"
+  ],
+  "kill": [
+   "unalive"
+  ],
+  "drugs": [
+   "dr*gs"
+  ],
+  "money": [
+   "moolah",
+   "m0ney"
+  ],
+  "pizza": [
+   "pizzuh",
+   "🍕"
+  ],
+  "school": [
+   "skool"
+  ],
+  "homework": [
+   "hw",
+   "h0mework"
+  ],
+  "server": [
+   "srvr"
+  ],
+  "picture": [
+   "pic",
+   "pixx"
+  ]
+ }
+}

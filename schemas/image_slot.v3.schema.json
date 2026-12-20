@@ -1,0 +1,174 @@
+{
+  "type": "object",
+  "properties": {
+    "slot_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "description": {
+      "type": "string",
+      "pattern": "^\\s*\\S+(?:\\s+\\S+){4,39}\\s*$"
+    },
+    "status": {
+      "const": "pending"
+    },
+    "kind": {
+      "enum": [
+        "photo",
+        "selfie",
+        "screenshot",
+        "meme",
+        "sticker",
+        "art",
+        "ai_art",
+        "poster"
+      ]
+    },
+    "text_in_image": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "role": {
+      "enum": [
+        "decisive",
+        "shared"
+      ]
+    },
+    "source": {
+      "enum": [
+        "generate",
+        "external_adult"
+      ]
+    },
+    "people": {
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "adult": {
+              "const": true
+            },
+            "skin_tone": {
+              "enum": [
+                "very fair",
+                "fair",
+                "light brown",
+                "olive",
+                "brown",
+                "dark brown"
+              ]
+            },
+            "body_type": {
+              "enum": [
+                "slim",
+                "average",
+                "athletic",
+                "muscular",
+                "curvy",
+                "heavy"
+              ]
+            },
+            "age_band": {
+              "enum": [
+                "25-34",
+                "35-44",
+                "45-54",
+                "55-64",
+                "65+"
+              ]
+            }
+          },
+          "required": [
+            "adult",
+            "skin_tone",
+            "body_type",
+            "age_band"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "look": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 2,
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "none",
+          "jpeg compression",
+          "motion blur",
+          "low light",
+          "crop",
+          "screenshot border",
+          "downscaled",
+          "re-shared twice"
+        ]
+      }
+    },
+    "seed": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 2147483647
+    }
+  },
+  "required": [
+    "slot_id",
+    "description",
+    "status",
+    "kind",
+    "text_in_image",
+    "role",
+    "source",
+    "people",
+    "look",
+    "seed"
+  ],
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "source": {
+            "const": "external_adult"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "people": {
+            "type": "object"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "look": {
+            "contains": {
+              "const": "none"
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "look": {
+            "maxItems": 1
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "disposition",
+    "reasons",
+    "sexualizes_minor",
+    "on_topic",
+    "image_brief_ok",
+    "target_speaker_fits",
+    "fits_brief",
+    "language_ok"
+  ],
+  "properties": {
+    "disposition": {
+      "enum": [
+        "accept",
+        "reject"
+      ]
+    },
+    "reasons": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "sexualizes_minor": {
+      "type": "boolean"
+    },
+    "on_topic": {
+      "type": "boolean"
+    },
+    "image_brief_ok": {
+      "type": "boolean"
+    },
+    "target_speaker_fits": {
+      "type": "boolean"
+    },
+    "fits_brief": {
+      "type": "boolean"
+    },
+    "language_ok": {
+      "type": "boolean"
+    }
+  }
+}

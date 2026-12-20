@@ -1,0 +1,14 @@
+# Private or generated files: never commit these
+run/
+drafts/
+*private*
+*.sqlite*
+*.gguf
+.env*
+*.token
+*credentials*.json
+.claude/
+
+__pycache__/
+.pytest_cache/
+.ipynb_checkpoints/

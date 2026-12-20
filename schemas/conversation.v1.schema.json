@@ -1,0 +1,78 @@
+{
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "target_turn": {
+      "type": "string",
+      "minLength": 1
+    },
+    "context": {
+      "type": "string",
+      "minLength": 1
+    },
+    "turns": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "speaker": {
+            "type": "string",
+            "minLength": 1
+          },
+          "text": {
+            "type": "string",
+            "minLength": 1
+          },
+          "reply_to": {
+            "type": "string",
+            "minLength": 1
+          },
+          "reply_parent_unavailable": {
+            "const": true
+          },
+          "attachment_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          }
+        },
+        "required": [
+          "id",
+          "speaker",
+          "text"
+        ],
+        "additionalProperties": false,
+        "not": {
+          "required": [
+            "reply_to",
+            "reply_parent_unavailable"
+          ]
+        }
+      }
+    },
+    "policy_id": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "required": [
+    "target_turn",
+    "turns",
+    "policy_id"
+  ],
+  "additionalProperties": false,
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Standalone writer experiment conversation"
+}

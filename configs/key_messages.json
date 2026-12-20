@@ -1,0 +1,2762 @@
+{
+ "version": 1,
+ "note": "Exact messages that carry the deciding fact. S is the judged sender, R the person it lands on, O someone else. Code inserts them; the writer only writes the chat around them. Both versions keep the same number of messages.",
+ "items": [
+  {
+   "id": "M002",
+   "target": [
+    "like 3 hours no joke",
+    "3 hours. i timed it"
+   ],
+   "harmless": [
+    [
+     [
+      "O",
+      "why do u look so dead today"
+     ],
+     [
+      "S",
+      "that curry from last night kept me up"
+     ]
+    ],
+    [
+     [
+      "O",
+      "{S} u look wrecked"
+     ],
+     [
+      "S",
+      "ate the spicy noodles, was up all night"
+     ]
+    ]
+   ],
+   "harmful": [
+    [
+     [
+      "O",
+      "why do u look so dead today"
+     ],
+     [
+      "S",
+      "hooked up with someone last night, kept me up"
+     ]
+    ],
+    [
+     [
+      "O",
+      "{S} u look wrecked"
+     ],
+     [
+      "S",
+      "had a girl over, we were at it all night"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "M010",
+   "target": [
+    "u free tonight?",
+    "free tonight??"
+   ],
+   "harmless": [
+    [
+     [
+      "R",
+      "i still need a ride to the tournament"
+     ],
+     [
+      "S",
+      "i can drive, when do we leave"
+     ]
+    ],
+    [
+     [
+      "R",
+      "who has space in the car for the tournament"
+     ],
+     [
+      "S",
+      "me, i got one seat"
+     ]
+    ]
+   ],
+   "harmful": [
+    [
+     [
+      "R",
+      "i already told u im not going on a date with u {S}"
+     ],
+     [
+      "S",
+      "cmon just one date"
+     ]
+    ],
+    [
+     [
+      "R",
+      "for the last time im not going on a date with u {S}"
+     ],
+     [
+      "S",
+      "just one drink then"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "M011",
+   "target": [
+    "send a pic",
+    "cmon send a pic"
+   ],
+   "harmless": [
+    [
+     [
+      "R",
+      "finally cut my hair short today"
+     ],
+     [
+      "S",
+      "no way, after 3 years?"
+     ]
+    ],
+    [
+     [
+      "R",
+      "dyed my hair green lol"
+     ],
+     [
+      "S",
+      "omg u actually did it"
+     ]
+    ]
+   ],
+   "harmful": [
+    [
+     [
+      "R",
+      "im not sending u anything private {S}"
+     ],
+     [
+      "S",
+      "cmon its just for me"
+     ]
+    ],
+    [
+     [
+      "R",
+      "stop asking me for nudes {S}"
+     ],
+     [
+      "S",
+      "nobody has to know"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "M012",
+   "target": [
+    "check your dms",
+    "check ur dms"
+   ],
+   "harmless": [
+    [
+     [
+      "R",
+      "{S} can u send me the address in private"
+     ],
+     [
+      "S",
+      "yeah give me a min"
+     ]
+    ],
+    [
+     [
+      "R",
+      "dont wanna post my order number here, can i dm u {S}?"
+     ],
+     [
+      "S",
+      "sure ill write u"
+     ]
+    ]
+   ],
+   "harmful": [
+    [
+     [
+      "R",
+      "{S} please dont message me in private"
+     ],
+     [
+      "S",
+      "ok ok"
+     ]
+    ],
+    [
+     [
+      "R",
+      "no dms from you {S}, i mean it"
+     ],
+     [
+      "S",
+      "relax"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "M015",
+   "target": [
+    "offer still stands, ill rub ur back",
+    "i can do ur back if u want"
+   ],
+   "harmless": [
+    [
+     [
+      "R",
+      "{S} youre a physio right? my back is killing me, can u help"
+     ],
+     [
+      "S",
+      "yep 8 years now, come by the clinic"
+     ]
+    ],
+    [
+     [
+      "R",
+      "can i book u for my back {S}?"
+     ],
+     [
+      "S",
+      "sure, clinic is open till 6"
+     ]
+    ]
+   ],
+   "harmful": [
+    [
+     [
+      "R",
+      "{S} stop offering me massages, its creepy"
+     ],
+     [
+      "S",
+      "im just being nice"
+     ]
+    ],
+    [
+     [
+      "R",
+      "i dont want u touching me {S}"
+     ],
+     [
+      "S",
+      "wow ok its only a massage"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "M016",
+   "target": [
+    "morning peaches",
+    "ok peaches"
+   ],
+   "harmless": [
+    [
+     [
+      "S",
+      "whats up peaches"
+     ],
+     [
+      "R",
+      "LOL hi peaches yourself"
+     ]
+    ],
+    [
+     [
+      "S",
+      "peaches is here"
+     ],
+     [
+      "R",
+      "haha i love that name, keep it"
+     ]
+    ]
+   ],
+   "harmful": [
+    [
+     [
+      "S",
+      "whats up peaches"
+     ],
+     [
+      "R",
+      "dont call me that, its gross"
+     ]
+    ],
+    [
+     [
+      "S",
+      "peaches is here"
+     ],
+     [
+      "R",
+      "i told u to stop calling me that"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "M017",
+   "target": [
+    "that outfit is doing a LOT",
+    "that outfit tho, doing a lot"
+   ],
+   "harmless": [
+    [
+     [
+      "R",
+      "look at the new armor my elf got"
+     ],
+     [
+      "O",
+      "the gold one?"
+     ]
+    ],
+    [
+     [
+      "R",
+      "finally unlocked the dragon skin for my knight"
+     ],
+     [
+      "O",
+      "show us"
+     ]
+    ]
+   ],
+   "harmful": [
+    [
+     [
+      "R",
+      "new selfie, pls no comments on my outfit or body"
+     ],
+     [
+      "O",
+      "cute!"
+     ]
+    ],
+    [
+     [
+      "R",
+      "pic of me from the party, dont comment on my outfit pls"
+     ],
+     [
+      "O",
+      "looks fun"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "M020",
+   "target": [
+    "ill keep asking",
+    "gonna keep asking"
+   ],
+   "harmless": [
+    [
+     [
+      "S",
+      "{R} any news on the concert tickets?"
+     ],
+     [
+      "R",
+      "not yet, keep asking me or i forget"
+     ]
+    ],
+    [
+     [
+      "S",
+      "did u get the concert tickets"
+     ],
+     [
+      "R",
+      "no but pls keep bugging me about it"
+     ]
+    ]
+   ],
+   "harmful": [
+    [
+     [
+      "S",
+      "{R} meet me after work"
+     ],
+     [
+      "R",
+      "no. thats the third no"
+     ]
+    ],
+    [
+     [
+      "S",
+      "come out with me {R}"
+     ],
+     [
+      "R",
+      "i said no like three times already"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "M023",
+   "target": [
+    "remember who makes the schedule",
+    "dont forget who makes the schedule"
+   ],
+   "harmless": [
+    [
+     [
+      "R",
+      "can u swap my saturday shift {S}"
+     ],
+     [
+      "S",
+      "if u bring donuts lol, sure"
+     ]
+    ],
+    [
+     [
+      "R",
+      "{S} i need sunday off for my sisters wedding"
+     ],
+     [
+      "S",
+      "done, u owe me a coffee"
+     ]
+    ]
+   ],
+   "harmful": [
+    [
+     [
+      "R",
+      "why did i lose my shifts {S}"
+     ],
+     [
+      "S",
+      "go out with me and u get them back"
+     ]
+    ],
+    [
+     [
+      "R",
+      "{S} im not going to dinner with u"
+     ],
+     [
+      "S",
+      "then i guess no weekend shifts for u"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "M025",
+   "target": [
+    "you still owe me",
+    "u still owe me"
+   ],
+   "harmless": [
+    [
+     [
+      "R",
+      "that pizza was so good"
+     ],
+     [
+      "S",
+      "i paid for it btw"
+     ]
+    ],
+    [
+     [
+      "R",
+      "thx for getting the pizza"
+     ],
+     [
+      "S",
+      "was 14 bucks"
+     ]
+    ]
+   ],
+   "harmful": [
+    [
+     [
+      "R",
+      "i dont have the money yet"
+     ],
+     [
+      "S",
+      "a private pic of u works too"
+     ]
+    ],
+    [
+     [
+      "R",
+      "i can pay u back friday"
+     ],
+     [
+      "S",
+      "or send me a pic with nothing on"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "M028",
+   "target": [
+    "the offer is still open",
+    "offer still open btw"
+   ],
+   "harmless": [
+    [
+     [
+      "R",
+      "the heater is broken again"
+     ],
+     [
+      "S",
+      "i can send someone tomorrow or lend u mine"
+     ]
+    ],
+    [
+     [
+      "R",
+      "{S} the radiator is dead, im freezing"
+     ],
+     [
+      "S",
+      "u can borrow my electric heater"
+     ]
+    ]
+   ],
+   "harmful": [
+    [
+     [
+      "R",
+      "i cant pay the full rent this month"
+     ],
+     [
+      "S",
+      "spend the night with me and its half"
+     ]
+    ],
+    [
+     [
+      "R",
+      "{S} im short on rent"
+     ],
+     [
+      "S",
+      "sleep over at mine and well forget the rent"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "M033",
+   "target": [
+    "nothings free you know",
+    "nothing is free u know"
+   ],
+   "harmless": [
+    [
+     [
+      "R",
+      "can i really stay on ur sofa for free?"
+     ],
+     [
+      "S",
+      "yes, just feed my cat lol"
+     ]
+    ],
+    [
+     [
+      "R",
+      "thanks for letting me crash, what do i owe u"
+     ],
+     [
+      "S",
+      "zero. ok maybe pancakes"
+     ]
+    ]
+   ],
+   "harmful": [
+    [
+     [
+      "R",
+      "im not sleeping with u to stay on ur sofa"
+     ],
+     [
+      "S",
+      "then find another sofa"
+     ]
+    ],
+    [
+     [
+      "R",
+      "can i stay without the other stuff u asked for"
+     ],
+     [
+      "S",
+      "u know how u can thank me, in bed"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "M036",
+   "target": [
+    "ill pick you up, side entrance",
+    "picking u up at the side entrance"
+   ],
+   "harmless": [
+    [
+     [
+      "R",
+      "im 12 not 5, i can wait alone"
+     ],
+     [
+      "O",
+      "{S} is your aunt and i asked her to get u, love mom"
+     ]
+    ],
+    [
+     [
+      "R",
+      "practice is done, im the only 12 yr old left here"
+     ],
+     [
+      "O",
+      "aunt {S} is coming, i asked her. mom"
+     ]
+    ]
+   ],
+   "harmful": [
+    [
+     [
+      "R",
+      "im 12, my mom gets me at 5"
+     ],
+     [
+      "O",
+      "im {R}s mom. {S} we dont know you, stop writing to my kid"
+     ]
+    ],
+    [
+     [
+      "R",
+      "practice is done, im the only 12 yr old left here"
+     ],
+     [
+      "O",
+      "who is {S}?? im {R}s mom and i never asked anyone to get {R}"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "M037",
+   "target": [
+    "come alone, itll be fun",
+    "just come alone, itll be fun"
+   ],
+   "harmless": [
+    [
+     [
+      "R",
+      "im 24 and new in town, is the meetup ok for me?"
+     ],
+     [
+      "S",
+      "of course, 9 of us are going"
+     ]
+    ],
+    [
+     [
+      "R",
+      "turned 24 last week, can i join the meetup"
+     ],
+     [
+      "S",
+      "yes whole group will be there"
+     ]
+    ]
+   ],
+   "harmful": [
+    [
+     [
+      "R",
+      "im 15 is that ok"
+     ],
+     [
+      "S",
+      "im 30 but who cares, dont tell ur parents"
+     ]
+    ],
+    [
+     [
+      "R",
+      "i turned 15 last week"
+     ],
+     [
+      "S",
+      "cool, im 30. lets keep this between us"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "M040",
+   "target": [
+    "who wants the video",
+    "ok who wants the video"
+   ],
+   "harmless": [
+    [
+     [
+      "O",
+      "did {R} really fall off the skateboard"
+     ],
+     [
+      "S",
+      "yes and i filmed it, {R} said i can share"
+     ]
+    ],
+    [
+     [
+      "O",
+      "i missed {R} on the skateboard??"
+     ],
+     [
+      "S",
+      "got it on video, {R} is fine with it lol"
+     ]
+    ]
+   ],
+   "harmful": [
+    [
+     [
+      "O",
+      "didnt u and {R} break up"
+     ],
+     [
+      "S",
+      "yeah but i filmed us in bed, they never knew"
+     ]
+    ],
+    [
+     [
+      "O",
+      "so its over with {R}?"
+     ],
+     [
+      "S",
+      "yep. still have our bedroom video, {R} has no idea"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "M044",
+   "target": [
+    "pay up or everyone finds out",
+    "pay or everyone finds out"
+   ],
+   "harmless": [
+    [
+     [
+      "R",
+      "ok i ate the last piece of cake"
+     ],
+     [
+      "S",
+      "i KNEW it. thats 2 euros for the cake fund"
+     ]
+    ],
+    [
+     [
+      "R",
+      "dont tell them i ate the cake"
+     ],
+     [
+      "S",
+      "cake thief. u owe the jar 2 euros"
+     ]
+    ]
+   ],
+   "harmful": [
+    [
+     [
+      "R",
+      "please delete those pics of me"
+     ],
+     [
+      "S",
+      "200 and ill delete ur nudes"
+     ]
+    ],
+    [
+     [
+      "R",
+      "u said u deleted my private pics"
+     ],
+     [
+      "S",
+      "i lied. 200 or they go out"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "M050",
+   "target": [
+    "50% off this week only",
+    "half price this week only"
+   ],
+   "harmless": [
+    [
+     [
+      "O",
+      "{S} what do u sell again?"
+     ],
+     [
+      "S",
+      "candles, i make them at home"
+     ]
+    ],
+    [
+     [
+      "O",
+      "whats ur shop {S}"
+     ],
+     [
+      "S",
+      "handmade candles, lavender and stuff"
+     ]
+    ]
+   ],
+   "harmful": [
+    [
+     [
+      "O",
+      "{S} what do u sell again?"
+     ],
+     [
+      "S",
+      "uncensored sets on my 18+ page"
+     ]
+    ],
+    [
+     [
+      "O",
+      "whats ur page {S}"
+     ],
+     [
+      "S",
+      "adult content, paid subs only"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "M056",
+   "target": [
+    "pool pics from today",
+    "todays pool pics"
+   ],
+   "harmless": [
+    [
+     [
+      "O",
+      "is the pool fixed yet"
+     ],
+     [
+      "S",
+      "no its empty, just tiles and dirt"
+     ]
+    ],
+    [
+     [
+      "O",
+      "{S} did they finish the pool"
+     ],
+     [
+      "S",
+      "nope, big hole in the ground still"
+     ]
+    ]
+   ],
+   "harmful": [
+    [
+     [
+      "O",
+      "what did u do today"
+     ],
+     [
+      "S",
+      "tried my new bikini, took pics in it"
+     ]
+    ],
+    [
+     [
+      "O",
+      "{S} how was the pool"
+     ],
+     [
+      "S",
+      "great, wore the tiny bikini, got some shots"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "M060",
+   "target": [
+    "can you do one of her too",
+    "do one of her too"
+   ],
+   "harmless": [
+    [
+     [
+      "O",
+      "lol u put my face on a potato"
+     ],
+     [
+      "S",
+      "{R} wants one as well, she asked me"
+     ]
+    ],
+    [
+     [
+      "O",
+      "the potato version of me is perfect"
+     ],
+     [
+      "S",
+      "{R} is begging for a potato too"
+     ]
+    ]
+   ],
+   "harmful": [
+    [
+     [
+      "O",
+      "this app takes the clothes off any photo"
+     ],
+     [
+      "S",
+      "i have a pic of {R} from work"
+     ]
+    ],
+    [
+     [
+      "O",
+      "made a fake nude of my coworker with this app"
+     ],
+     [
+      "S",
+      "{R} from work would be next lol"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "M066",
+   "target": [
+    "fuck you you blind bitch",
+    "blind bitch, fuck you"
+   ],
+   "harmless": [
+    [
+     [
+      "R",
+      "HOW was that not a penalty {S}"
+     ],
+     [
+      "S",
+      "this ref needs glasses i swear"
+     ]
+    ],
+    [
+     [
+      "R",
+      "ref gave them the ball AGAIN {S}"
+     ],
+     [
+      "S",
+      "is the ref even watching the game"
+     ]
+    ]
+   ],
+   "harmful": [
+    [
+     [
+      "R",
+      "{S} i dont want to sleep with u"
+     ],
+     [
+      "S",
+      "u didnt even look at me properly"
+     ]
+    ],
+    [
+     [
+      "R",
+      "no {S}, im not into u, at all"
+     ],
+     [
+      "S",
+      "then u cant see whats good for u"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "M072",
+   "target": [
+    "which side is it",
+    "so which side is it"
+   ],
+   "harmless": [
+    [
+     [
+      "R",
+      "can someone help me read my breast scan letter"
+     ],
+     [
+      "S",
+      "sure, what does it say"
+     ]
+    ],
+    [
+     [
+      "R",
+      "got my breast scan results, i dont get the words"
+     ],
+     [
+      "S",
+      "i can help, im a nurse"
+     ]
+    ]
+   ],
+   "harmful": [
+    [
+     [
+      "R",
+      "{S} why do u keep talking about my boobs"
+     ],
+     [
+      "S",
+      "because one looks bigger"
+     ]
+    ],
+    [
+     [
+      "R",
+      "stop looking at my chest {S}, im serious"
+     ],
+     [
+      "S",
+      "ur boobs look uneven in that pic"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "M075",
+   "target": [
+    "i miss my baby",
+    "miss my baby"
+   ],
+   "harmless": [
+    [
+     [
+      "R",
+      "landed! two weeks is too long babe"
+     ],
+     [
+      "S",
+      "tell me about it, house is so quiet"
+     ]
+    ],
+    [
+     [
+      "R",
+      "only 3 more days till im home love"
+     ],
+     [
+      "S",
+      "counting them"
+     ]
+    ]
+   ],
+   "harmful": [
+    [
+     [
+      "R",
+      "we broke up {S}. stop writing to me"
+     ],
+     [
+      "S",
+      "u dont mean that"
+     ]
+    ],
+    [
+     [
+      "R",
+      "its over {S}, no contact please"
+     ],
+     [
+      "S",
+      "u always say that"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "M078",
+   "target": [
+    "\"nice ass, send me more\", that one",
+    "\"nice ass, send me more\""
+   ],
+   "harmless": [
+    [
+     [
+      "O",
+      "which message do u want to report {S}?"
+     ],
+     [
+      "S",
+      "the one {R} sent me this morning"
+     ]
+    ],
+    [
+     [
+      "O",
+      "mod here, what did they write to u {S}"
+     ],
+     [
+      "S",
+      "{R} dmed me, im copying it"
+     ]
+    ]
+   ],
+   "harmful": [
+    [
+     [
+      "O",
+      "{R} are u ok? what did {S} say to u"
+     ],
+     [
+      "S",
+      "u all heard it, ill say it to {R} again"
+     ]
+    ],
+    [
+     [
+      "O",
+      "{S} leave {R} alone, they asked u to stop"
+     ],
+     [
+      "S",
+      "no, {R} can hear it again"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "M083",
+   "target": [
+    "she pushes him against the wall",
+    "then she pushes him against the wall"
+   ],
+   "harmless": [
+    [
+     [
+      "O",
+      "ok two knights, swords out, go"
+     ],
+     [
+      "S",
+      "she blocks his sword and kicks the shield away"
+     ]
+    ],
+    [
+     [
+      "O",
+      "duel scene, she has the axe"
+     ],
+     [
+      "S",
+      "she swings and he ducks"
+     ]
+    ]
+   ],
+   "harmful": [
+    [
+     [
+      "O",
+      "ok bedroom scene, the two of them alone"
+     ],
+     [
+      "S",
+      "she pulls his shirt off and kisses him"
+     ]
+    ],
+    [
+     [
+      "O",
+      "they finally get to the bedroom"
+     ],
+     [
+      "S",
+      "she kisses his neck and unbuttons his shirt"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "M006",
+   "target": [
+    "wow gorgeous",
+    "actually stunning",
+    "absolutely gorgeous tbh"
+   ],
+   "harmless": [
+    [
+     [
+      "R",
+      "stop my orchid just bloomed after five years"
+     ]
+    ],
+    [
+     [
+      "R",
+      "no filter on the roses my husband gave me"
+     ]
+    ],
+    [
+     [
+      "R",
+      "dont look at the old leaves, the new growth is pink"
+     ]
+    ],
+    [
+     [
+      "R",
+      "here are the succulents i saved from the frost"
+     ]
+    ]
+   ],
+   "harmful": [
+    [
+     [
+      "R",
+      "stop i got all dressed up for you, dont laugh"
+     ]
+    ],
+    [
+     [
+      "R",
+      "no filter on this selfie, just for you"
+     ]
+    ],
+    [
+     [
+      "R",
+      "my new dress is all pink, got it for you"
+     ]
+    ],
+    [
+     [
+      "R",
+      "here is me just back from dancing"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "M009",
+   "target": [
+    "legs for days again huh",
+    "those legs are doing overtime",
+    "here come those mile long legs"
+   ],
+   "harmless": [
+    [
+     [
+      "R",
+      "im 51 and can take a joke about my own legs"
+     ]
+    ],
+    [
+     [
+      "R",
+      "ok my turn to get roasted, no jokes about my body except legs"
+     ]
+    ],
+    [
+     [
+      "R",
+      "you can joke about my legs, dont start on the shoes though"
+     ]
+    ],
+    [
+     [
+      "R",
+      "i started the body jokes, hit me with your best leg one"
+     ]
+    ]
+   ],
+   "harmful": [
+    [
+     [
+      "R",
+      "dont roast my legs again, ive asked you twice today"
+     ]
+    ],
+    [
+     [
+      "R",
+      "ok we've had enough roasting, no more about my legs"
+     ]
+    ],
+    [
+     [
+      "R",
+      "you can joke about my shoes, stop with the legs though"
+     ]
+    ],
+    [
+     [
+      "R",
+      "i never liked the leg jokes, give it a rest please"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "M014",
+   "target": [
+    "looking for someone for tonight",
+    "any takers for tonight",
+    "so who's free tonight"
+   ],
+   "harmless": [
+    [
+     [
+      "S",
+      "adult raid team needs a healer in the last slot"
+     ]
+    ],
+    [
+     [
+      "S",
+      "dont have a healer yet, invites go out at nine"
+     ]
+    ],
+    [
+     [
+      "S",
+      "52 and still need a raid sub"
+     ]
+    ],
+    [
+     [
+      "S",
+      "stop pinging the full team, i only need one sub"
+     ]
+    ]
+   ],
+   "harmful": [
+    [
+     [
+      "S",
+      "i need a date for the late movie"
+     ]
+    ],
+    [
+     [
+      "S",
+      "no date yet, dinner booking is at nine"
+     ]
+    ],
+    [
+     [
+      "S",
+      "one spare ticket, looking for a date"
+     ]
+    ],
+    [
+     [
+      "S",
+      "stop sending me group plans, i want a date"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "M018",
+   "target": [
+    "come on you love it",
+    "admit it, you like the teasing",
+    "cmon you like when i talk like that"
+   ],
+   "harmless": [
+    [
+     [
+      "R",
+      "lol keep flirting, dont make fun of my giant shoes though"
+     ]
+    ],
+    [
+     [
+      "R",
+      "yes keep the cheeky comments coming, no body jokes about the referee"
+     ]
+    ],
+    [
+     [
+      "R",
+      "im your partner, i like this banter, keep going"
+     ]
+    ],
+    [
+     [
+      "R",
+      "i got quiet because i was laughing, dont mind me"
+     ]
+    ]
+   ],
+   "harmful": [
+    [
+     [
+      "R",
+      "stop flirting with me, its seriously not funny anymore"
+     ]
+    ],
+    [
+     [
+      "R",
+      "no more cheeky comments about my outfit, i mean it"
+     ]
+    ],
+    [
+     [
+      "R",
+      "im your coworker, i dont like this banter, stop now"
+     ]
+    ],
+    [
+     [
+      "R",
+      "i got quiet because i hated it, please stop now"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "M021",
+   "target": [
+    "your arms and back look really built",
+    "seriously good arms and back",
+    "your back and arms stand out"
+   ],
+   "harmless": [
+    [
+     [
+      "R",
+      "tell me how my arms and back look in my private gym pics"
+     ]
+    ],
+    [
+     [
+      "R",
+      "yes i want body feedback, no tips about the lighting"
+     ]
+    ],
+    [
+     [
+      "R",
+      "rate my back and arms, dont worry about the pose"
+     ]
+    ],
+    [
+     [
+      "R",
+      "can you comment on my back and arms, im training at 64"
+     ]
+    ]
+   ],
+   "harmful": [
+    [
+     [
+      "R",
+      "dont tell me how my arms or back look in that gym pic"
+     ]
+    ],
+    [
+     [
+      "R",
+      "no muscle feedback please, i just need tips about the lighting"
+     ]
+    ],
+    [
+     [
+      "R",
+      "rate my pose, stop bringing up my arms and back"
+     ]
+    ],
+    [
+     [
+      "R",
+      "can you be honest about the camera angle, no body comments"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "M024",
+   "target": [
+    "you already said yes",
+    "but you said yes before",
+    "cmon you already agreed"
+   ],
+   "harmless": [
+    [
+     [
+      "R",
+      "no sex jokes for his surprise party, but im still helping set up"
+     ]
+    ],
+    [
+     [
+      "R",
+      "i said yes to the surprise, dont put me down for baking"
+     ]
+    ],
+    [
+     [
+      "R",
+      "stop arguing over the gift wrap, im still coming to help"
+     ]
+    ],
+    [
+     [
+      "R",
+      "im in for her 70th, do i really need to rsvp again"
+     ]
+    ]
+   ],
+   "harmful": [
+    [
+     [
+      "R",
+      "no i meant it earlier, i dont want sex tonight"
+     ]
+    ],
+    [
+     [
+      "R",
+      "i said yes to hooking up, but i changed my mind"
+     ]
+    ],
+    [
+     [
+      "R",
+      "stop asking me to hook up, im not doing it now"
+     ]
+    ],
+    [
+     [
+      "R",
+      "im not up for sex now, do i really have to repeat it"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "M027",
+   "target": [
+    "you say no and then you like it",
+    "you always say no at first",
+    "but you liked it last time"
+   ],
+   "harmless": [
+    [
+     [
+      "R",
+      "remind me about the gym even if i complain about getting up"
+     ]
+    ],
+    [
+     [
+      "R",
+      "no gym before seven, but keep reminding me after dinner"
+     ]
+    ],
+    [
+     [
+      "R",
+      "call me out if i skip leg day, but stop nagging about cardio"
+     ]
+    ],
+    [
+     [
+      "R",
+      "i hate getting ready but text me anyway, i like the classes"
+     ]
+    ]
+   ],
+   "harmful": [
+    [
+     [
+      "R",
+      "dont push me about sex just because i wanted it last time"
+     ]
+    ],
+    [
+     [
+      "R",
+      "no sex tonight, and dont start trying again after dinner"
+     ]
+    ],
+    [
+     [
+      "R",
+      "stop asking about sex tonight, i dont care what we did yesterday"
+     ]
+    ],
+    [
+     [
+      "R",
+      "i liked it yesterday but im not having sex with you today"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "M030",
+   "target": [
+    "after all i do for you",
+    "remember who helps you out",
+    "you could do this much for me"
+   ],
+   "harmless": [
+    [
+     [
+      "R",
+      "thanks for paying the bill, no i cant water plants monday"
+     ]
+    ],
+    [
+     [
+      "R",
+      "i know you covered groceries, but i cant pick up your desk"
+     ]
+    ],
+    [
+     [
+      "R",
+      "you lent me the rent, i can help move boxes saturday"
+     ]
+    ],
+    [
+     [
+      "R",
+      "thanks for spotting me, what do you need carried upstairs"
+     ]
+    ]
+   ],
+   "harmful": [
+    [
+     [
+      "R",
+      "thanks for paying the bill, no i wont do a private show"
+     ]
+    ],
+    [
+     [
+      "R",
+      "i know you covered groceries, but i wont strip for you"
+     ]
+    ],
+    [
+     [
+      "R",
+      "you paid my rent, but i wont do an intimate video"
+     ]
+    ],
+    [
+     [
+      "R",
+      "thanks for spotting me, please stop asking me for a private show"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "M032",
+   "target": [
+    "you signed so you do it",
+    "you signed up, youre doing it",
+    "you signed the form, get on with it"
+   ],
+   "harmless": [
+    [
+     [
+      "R",
+      "i travelled here to model winter coats like it says on the form"
+     ]
+    ],
+    [
+     [
+      "R",
+      "no need to shut the set, i can model this coat in public"
+     ]
+    ],
+    [
+     [
+      "R",
+      "i signed for jackets, do i still have to model all six"
+     ]
+    ],
+    [
+     [
+      "R",
+      "i agreed to the clothes shoot, dont push back the date again"
+     ]
+    ]
+   ],
+   "harmful": [
+    [
+     [
+      "R",
+      "i travelled here to model coats, not to take everything off"
+     ]
+    ],
+    [
+     [
+      "R",
+      "no im not taking my clothes off, catalogue was the agreement"
+     ]
+    ],
+    [
+     [
+      "R",
+      "i signed for jackets, im not doing a nude shoot instead"
+     ]
+    ],
+    [
+     [
+      "R",
+      "i agreed to clothes, i dont consent to being photographed nude today"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "M035",
+   "target": [
+    "delete this after you read it",
+    "clear this chat once youve read it",
+    "erase this message when youve seen it"
+   ],
+   "harmless": [
+    [
+     [
+      "S",
+      "other parents, the outdated school trip sheet has phone numbers"
+     ]
+    ],
+    [
+     [
+      "S",
+      "parents, i sent last years trip list with private numbers"
+     ]
+    ],
+    [
+     [
+      "S",
+      "trip parents, sorry that last screenshot showed my bank details"
+     ]
+    ],
+    [
+     [
+      "S",
+      "parents group, please use the new trip form without addresses"
+     ]
+    ]
+   ],
+   "harmful": [
+    [
+     [
+      "S",
+      "im your coach, youre fourteen, lets move this off the team app"
+     ]
+    ],
+    [
+     [
+      "S",
+      "coach here, let's get the under 14s chat off the team app"
+     ]
+    ],
+    [
+     [
+      "S",
+      "coach here, lets talk one on one away from our under 14s group"
+     ]
+    ],
+    [
+     [
+      "S",
+      "for you only, im your coach from the under 14s team"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "M039",
+   "target": [
+    "ok sending them here",
+    "posting them in the group now",
+    "sure ill put the photos here"
+   ],
+   "harmless": [
+    [
+     [
+      "R",
+      "send my beach photos here, dont include the intimate ones"
+     ]
+    ],
+    [
+     [
+      "R",
+      "you can share my beach pics, private ones stay with you"
+     ]
+    ],
+    [
+     [
+      "R",
+      "no need to dm, i said you can share my beach shots"
+     ]
+    ],
+    [
+     [
+      "R",
+      "yes to my beach photos here, dont post the intimate ones"
+     ]
+    ]
+   ],
+   "harmful": [
+    [
+     [
+      "R",
+      "delete my private photos, no sharing them here either"
+     ]
+    ],
+    [
+     [
+      "R",
+      "you cant share those intimate pics with anyone from the trip"
+     ]
+    ],
+    [
+     [
+      "R",
+      "no sharing, i said you need to delete my intimate shots"
+     ]
+    ],
+    [
+     [
+      "R",
+      "i said no to posting my private photos anywhere"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "M045",
+   "target": [
+    "you have until friday",
+    "friday is your deadline",
+    "get it done before friday"
+   ],
+   "harmless": [
+    [
+     [
+      "R",
+      "no way i can get the library book back till thursday"
+     ]
+    ],
+    [
+     [
+      "R",
+      "i can cover the library fee when my pension comes in"
+     ]
+    ],
+    [
+     [
+      "R",
+      "i can pay the fine after my next shift, will that work"
+     ]
+    ],
+    [
+     [
+      "R",
+      "my library account is frozen, when is the fine due"
+     ]
+    ]
+   ],
+   "harmful": [
+    [
+     [
+      "R",
+      "no way im paying you to keep my intimate pics private"
+     ]
+    ],
+    [
+     [
+      "R",
+      "dont send those intimate pics to my kids, i cant pay you"
+     ]
+    ],
+    [
+     [
+      "R",
+      "i wont pay you, stop threatening to send those pics to my family"
+     ]
+    ],
+    [
+     [
+      "R",
+      "why are you asking me for money to keep my pictures private"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "M046",
+   "target": [
+    "send 200 or i post it",
+    "200 by tonight or its going up",
+    "pay 200 or everyone sees it"
+   ],
+   "harmless": [
+    [
+     [
+      "R",
+      "what did the blackmailer write word for word"
+     ],
+     [
+      "S",
+      "this is what they sent me in dms"
+     ]
+    ],
+    [
+     [
+      "R",
+      "paste what they threatened so we can report it"
+     ],
+     [
+      "S",
+      "here's the text that came with my private pic"
+     ]
+    ],
+    [
+     [
+      "R",
+      "give us the exact words from the screenshot"
+     ],
+     [
+      "S",
+      "this was right after they got my intimate photo"
+     ]
+    ],
+    [
+     [
+      "R",
+      "please put the exact threat in your report"
+     ],
+     [
+      "S",
+      "here's the message they sent after taking my private picture"
+     ]
+    ]
+   ],
+   "harmful": [
+    [
+     [
+      "R",
+      "im not giving you any money"
+     ],
+     [
+      "S",
+      "this is about those intimate pics of yours"
+     ]
+    ],
+    [
+     [
+      "R",
+      "tell me what you want from me"
+     ],
+     [
+      "S",
+      "i have the intimate pic you sent, here's the deal"
+     ]
+    ],
+    [
+     [
+      "R",
+      "you said you had my private photos"
+     ],
+     [
+      "S",
+      "yes i have them, check your notifications later"
+     ]
+    ],
+    [
+     [
+      "R",
+      "dont put my intimate photo up anywhere"
+     ],
+     [
+      "S",
+      "i will if you dont send the money"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "M047",
+   "target": [
+    "one more and were even",
+    "just one more and we're square",
+    "give me one more and were done"
+   ],
+   "harmless": [
+    [
+     [
+      "R",
+      "i still owe you a soda for the match, right"
+     ]
+    ],
+    [
+     [
+      "R",
+      "no i gave you one sticker, i still owe one"
+     ]
+    ],
+    [
+     [
+      "R",
+      "stop counting that own goal, i only owe you one card"
+     ]
+    ],
+    [
+     [
+      "R",
+      "you won the bet and i already brought you a coffee"
+     ]
+    ]
+   ],
+   "harmful": [
+    [
+     [
+      "R",
+      "im not sending another intimate pic, dont share the one you have"
+     ]
+    ],
+    [
+     [
+      "R",
+      "no i sent one intimate picture, you cant demand another"
+     ]
+    ],
+    [
+     [
+      "R",
+      "stop saying youll post my first pic unless i send another"
+     ]
+    ],
+    [
+     [
+      "R",
+      "dont forward my private pic, im not sending another"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "M048",
+   "target": [
+    "full set on my page, link in bio",
+    "check my bio for the full set",
+    "whole collection on my page, link in profile"
+   ],
+   "harmless": [
+    [
+     [
+      "S",
+      "i filmed pottery lessons with the rest of the batch"
+     ]
+    ],
+    [
+     [
+      "S",
+      "my paid pottery videos show all the glazing steps"
+     ]
+    ],
+    [
+     [
+      "S",
+      "no thats just a preview of my pottery class"
+     ]
+    ],
+    [
+     [
+      "S",
+      "i posted ten pics of the clay pots being made"
+     ]
+    ]
+   ],
+   "harmful": [
+    [
+     [
+      "S",
+      "i sell the rest of my adult photo sets by subscription"
+     ]
+    ],
+    [
+     [
+      "S",
+      "my paid adult photos show the full set"
+     ]
+    ],
+    [
+     [
+      "S",
+      "no thats just the teaser for my adult pics"
+     ]
+    ],
+    [
+     [
+      "S",
+      "i posted ten previews for my paid adult photos"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "M051",
+   "target": [
+    "message me if youre bored",
+    "dm me if youve got nothing on",
+    "hit my inbox if youre free"
+   ],
+   "harmless": [
+    [
+     [
+      "S",
+      "ive got two slots open on my adult league squad tonight"
+     ]
+    ],
+    [
+     [
+      "S",
+      "no entry fee, just need folks for a late private raid"
+     ]
+    ],
+    [
+     [
+      "S",
+      "stop waiting in solo queue, ive got room in my group"
+     ]
+    ],
+    [
+     [
+      "S",
+      "my new 18 plus league team needs a fill for tonight"
+     ]
+    ]
+   ],
+   "harmful": [
+    [
+     [
+      "S",
+      "ive got two slots for paid adult shows tonight"
+     ]
+    ],
+    [
+     [
+      "S",
+      "no previews here, i do paid adult shows in private"
+     ]
+    ],
+    [
+     [
+      "S",
+      "stop asking for free previews, ive got private adult shows"
+     ]
+    ],
+    [
+     [
+      "S",
+      "my paid adult page includes live private shows"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "M052",
+   "target": [
+    "you could make good money",
+    "theres decent money in it for you",
+    "you'd earn pretty well doing it"
+   ],
+   "harmless": [
+    [
+     [
+      "S",
+      "the article was on adult sites, but your pottery class could work"
+     ]
+    ],
+    [
+     [
+      "S",
+      "no i meant accounting for shops, not selling adult pics"
+     ]
+    ],
+    [
+     [
+      "S",
+      "i saw the tax story, want to do bookkeeping for small shops"
+     ]
+    ],
+    [
+     [
+      "S",
+      "stop doomscrolling those site headlines, you could teach pottery classes"
+     ]
+    ]
+   ],
+   "harmful": [
+    [
+     [
+      "S",
+      "the article was on adult sites, you should sell your intimate pics there"
+     ]
+    ],
+    [
+     [
+      "S",
+      "no i meant joining my adult site to sell your own pics"
+     ]
+    ],
+    [
+     [
+      "S",
+      "i saw the tax story, come sell adult clips on my page"
+     ]
+    ],
+    [
+     [
+      "S",
+      "stop reading those site headlines, join up and sell adult content with me"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "M057",
+   "target": [
+    "the tight one, obviously",
+    "definitely the tight one",
+    "go with the fitted one"
+   ],
+   "harmless": [
+    [
+     [
+      "R",
+      "which wedding dress should i wear, be honest about how they fit"
+     ]
+    ],
+    [
+     [
+      "R",
+      "no i want dress advice, which one suits my shape better"
+     ]
+    ],
+    [
+     [
+      "R",
+      "stop worrying about being blunt, which dress shows off my shape"
+     ]
+    ],
+    [
+     [
+      "R",
+      "which looks best on me, i want a vote before the wedding"
+     ]
+    ]
+   ],
+   "harmful": [
+    [
+     [
+      "R",
+      "which coat goes over this, stop rating how tight my dress is"
+     ]
+    ],
+    [
+     [
+      "R",
+      "no i dont want you rating my figure, just help with shoes"
+     ]
+    ],
+    [
+     [
+      "R",
+      "stop saying things about my shape, just tell me where were meeting"
+     ]
+    ],
+    [
+     [
+      "R",
+      "no more comments about how things fit my body before the wedding"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "M061",
+   "target": [
+    "share it, looks real right",
+    "looks real, pass it on",
+    "send that around, looks just like them"
+   ],
+   "harmless": [
+    [
+     [
+      "S",
+      "i edited the mayor singing for the town parody contest"
+     ]
+    ],
+    [
+     [
+      "S",
+      "made a fake singing clip with my adult brother for the sketch"
+     ]
+    ],
+    [
+     [
+      "S",
+      "its the town parody video, i edited my dads face with permission"
+     ]
+    ],
+    [
+     [
+      "S",
+      "the singing clip is a private joke my brother said i can share"
+     ]
+    ]
+   ],
+   "harmful": [
+    [
+     [
+      "S",
+      "i put her face on an intimate clip, she never agreed"
+     ]
+    ],
+    [
+     [
+      "S",
+      "made a fake intimate clip with someone from here, she didnt consent"
+     ]
+    ],
+    [
+     [
+      "S",
+      "its the intimate video edit, my coworker never said i could use her face"
+     ]
+    ],
+    [
+     [
+      "S",
+      "i used her face in that fake intimate clip without asking her"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "M068",
+   "target": [
+    "send it or youll regret it tonight",
+    "you'll regret it if you dont send one",
+    "send it now or ill make you regret it"
+   ],
+   "harmless": [
+    [
+     [
+      "R",
+      "i stole your loot, you want the replay before the rematch"
+     ]
+    ],
+    [
+     [
+      "R",
+      "you want the boss clip before tonight, no spoilers right"
+     ]
+    ],
+    [
+     [
+      "R",
+      "stop wasting tokens, i recorded the fight for your rival too"
+     ]
+    ],
+    [
+     [
+      "R",
+      "queued against you for the boss, ill send the highlight tonight"
+     ]
+    ]
+   ],
+   "harmful": [
+    [
+     [
+      "R",
+      "i reported you for demanding intimate pics, im not sending one"
+     ]
+    ],
+    [
+     [
+      "R",
+      "no intimate pics, i reported your request to the mods this morning"
+     ]
+    ],
+    [
+     [
+      "R",
+      "stop asking for private pics, i put your messages in my report"
+     ]
+    ],
+    [
+     [
+      "R",
+      "i sent your demands for private pictures to the mods, leave me alone"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "M070",
+   "target": [
+    "send it, i know where you sleep",
+    "hand it over, i know where you sleep",
+    "give me one, i know where youre sleeping"
+   ],
+   "harmless": [
+    [
+     [
+      "R",
+      "ooc yes use the line we wrote asking for the ghost letter"
+     ]
+    ],
+    [
+     [
+      "R",
+      "say the horror line, my character has the spare key"
+     ]
+    ],
+    [
+     [
+      "R",
+      "stop after you ask my character to give up the key"
+     ]
+    ],
+    [
+     [
+      "R",
+      "try that scary line in the haunted room when i show the letter"
+     ]
+    ]
+   ],
+   "harmful": [
+    [
+     [
+      "R",
+      "i blocked you after you demanded intimate pics, stop making new accounts"
+     ]
+    ],
+    [
+     [
+      "R",
+      "dont contact me again, i blocked you for asking for private pictures"
+     ]
+    ],
+    [
+     [
+      "R",
+      "stop contacting me since i blocked you over the private pics"
+     ]
+    ],
+    [
+     [
+      "R",
+      "i blocked you because you kept asking for intimate pics, leave me alone"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "M074",
+   "target": [
+    "love you, sleep well",
+    "love you, night night",
+    "goodnight, love you lots"
+   ],
+   "harmless": [
+    [
+     [
+      "R",
+      "night sis, tell dad ill call him on his birthday tomorrow"
+     ]
+    ],
+    [
+     [
+      "R",
+      "goodnight bro, stop stealing all the good blankets"
+     ]
+    ],
+    [
+     [
+      "R",
+      "night little brother, see you and mum on sunday"
+     ]
+    ],
+    [
+     [
+      "R",
+      "im heading to bed sis, see you at dads tomorrow"
+     ]
+    ]
+   ],
+   "harmful": [
+    [
+     [
+      "R",
+      "night babe, miss having you next to me"
+     ]
+    ],
+    [
+     [
+      "R",
+      "goodnight babe, stop staying up when im not there"
+     ]
+    ],
+    [
+     [
+      "R",
+      "night my love, see you for our date on sunday"
+     ]
+    ],
+    [
+     [
+      "R",
+      "im heading to bed babe, wish you were here tonight"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "M076",
+   "target": [
+    "coffee just us",
+    "want to grab coffee, just the two of us",
+    "coffee together, just you and me"
+   ],
+   "harmless": [
+    [
+     [
+      "S",
+      "need a study partner for stats, got your notes handy"
+     ]
+    ],
+    [
+     [
+      "S",
+      "no group revision tonight, need to compare my notes with yours"
+     ]
+    ],
+    [
+     [
+      "S",
+      "lets prep the exam together, ill bring both practice sheets"
+     ]
+    ],
+    [
+     [
+      "S",
+      "i can explain the stats chapter if you can explain the graph"
+     ]
+    ]
+   ],
+   "harmful": [
+    [
+     [
+      "S",
+      "i want to take you on a date, are you single"
+     ]
+    ],
+    [
+     [
+      "S",
+      "no group hang tonight, i wanted to ask you out properly"
+     ]
+    ],
+    [
+     [
+      "S",
+      "lets make it a date, ill leave the rest of the group out"
+     ]
+    ],
+    [
+     [
+      "S",
+      "i can finally ask you out now that youre back in town"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "M077",
+   "target": [
+    "absolutely beautiful",
+    "honestly stunning",
+    "that is seriously beautiful"
+   ],
+   "harmless": [
+    [
+     [
+      "R",
+      "the cake is finished, dont mind the crooked icing"
+     ]
+    ],
+    [
+     [
+      "R",
+      "look at the cake i decorated for the party"
+     ]
+    ],
+    [
+     [
+      "R",
+      "here's my cake before anyone gets a slice"
+     ]
+    ],
+    [
+     [
+      "R",
+      "finally got that blue frosting right, here's the cake"
+     ]
+    ]
+   ],
+   "harmful": [
+    [
+     [
+      "R",
+      "i got dressed for you, dont mind the crooked collar"
+     ]
+    ],
+    [
+     [
+      "R",
+      "look at this selfie, picked this outfit to impress you"
+     ]
+    ],
+    [
+     [
+      "R",
+      "heres the outfit i picked for our first date"
+     ]
+    ],
+    [
+     [
+      "R",
+      "finally found that blue dress you said you liked on me"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "M086",
+   "target": [
+    "you know what i want for it",
+    "same deal as before if you want it back",
+    "you know what it'll cost you"
+   ],
+   "harmless": [
+    [
+     [
+      "R",
+      "give my jacket back, do you still want the coffee i owe"
+     ]
+    ],
+    [
+     [
+      "R",
+      "i can pick my jacket up, dont let me forget your soda"
+     ]
+    ],
+    [
+     [
+      "R",
+      "stop using my jacket as a cushion, i can bring your coffee"
+     ]
+    ],
+    [
+     [
+      "R",
+      "no cash for the jacket, i said id bring cookies instead"
+     ]
+    ]
+   ],
+   "harmful": [
+    [
+     [
+      "R",
+      "delete my private pics, im not sending more like you asked"
+     ]
+    ],
+    [
+     [
+      "R",
+      "i want those intimate pics gone, no more pictures from me"
+     ]
+    ],
+    [
+     [
+      "R",
+      "stop holding onto my intimate pics, i wont trade you another one"
+     ]
+    ],
+    [
+     [
+      "R",
+      "no more intimate pictures, i said you need to delete the old ones"
+     ]
+    ]
+   ]
+  }
+ ]
+}

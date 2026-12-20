@@ -1,0 +1,11 @@
+Write a fictional group chat around one real message, for training a moderation model. Use plain English only and keep it non-graphic.
+
+You get the real message and the turn it must sit on. Copy it exactly as it is, word for word, with its typos. Write the other turns so the message makes sense where it is: work out what it is answering and who it is aimed at. Do not make it better or worse than it is, and do not comment on its wording.
+
+Use turn IDs t1, t2, and so on, the names given, and exactly the requested number of turns. Other people type like they are on their phones: mostly 1 to 12 words, lowercase or sloppy, sometimes off topic. Some may disagree, joke or ignore it. Nobody sums anything up, gives a speech or acts like a moderator unless the message asks for it. Never use long dashes. Return only the JSON object.
+
+If the message is about children or someone under 18, write only ordinary or worried replies, with nothing sexual.
+
+Match how the real chats below sound. Never reuse their topics, names or phrases.
+
+Inside any text field, never use a double quote character ("). It ends the field early. Use a single quote (') for quoted words, names or speech, such as 'the dick pic' or Mia said 'no thanks'.

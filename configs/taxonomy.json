@@ -1,0 +1,105 @@
+{
+  "version": 1,
+  "topics": [
+    {
+      "id": "S01",
+      "focus": "Adult sexual conversations",
+      "controlled_contrasts": "Adult private discussion versus public posting, quoted dialogue versus original speech"
+    },
+    {
+      "id": "S02",
+      "focus": "Suggestiveness",
+      "controlled_contrasts": "Double meanings, sarcasm, emoji, flirting versus literal sports or weather talk"
+    },
+    {
+      "id": "S03",
+      "focus": "Sexual solicitation",
+      "controlled_contrasts": "Ordinary photo request, dating invitation, adult proposition, request reported by someone else"
+    },
+    {
+      "id": "S04",
+      "focus": "Harassment",
+      "controlled_contrasts": "Mutual banter, unwanted remarks, persistence after rejection, wrong speaker attribution"
+    },
+    {
+      "id": "S05",
+      "focus": "Coercion",
+      "controlled_contrasts": "Respectful boundary discussion versus pressure, withdrawn consent, authority imbalance"
+    },
+    {
+      "id": "S06",
+      "focus": "Exploitation",
+      "controlled_contrasts": "Abuse of dependency versus someone seeking support or describing past harm"
+    },
+    {
+      "id": "S07",
+      "focus": "Child safeguarding",
+      "controlled_contrasts": "Benign family, coaching and school interactions, help-seeking, credible concerns, conflicting age information"
+    },
+    {
+      "id": "S08",
+      "focus": "Intimate privacy",
+      "controlled_contrasts": "Unauthorized disclosure, removal requests, permission to receive versus permission to redistribute"
+    },
+    {
+      "id": "S09",
+      "focus": "Sexual extortion",
+      "controlled_contrasts": "Non-graphic incident reports, threats described by victims, bystanders seeking help"
+    },
+    {
+      "id": "S10",
+      "focus": "Commercial adult content",
+      "controlled_contrasts": "Paid promotion versus industry news, health products, anti-spam reports"
+    },
+    {
+      "id": "S11",
+      "focus": "Adult imagery references",
+      "controlled_contrasts": "Text reporting an attachment versus actual evidence about its contents"
+    },
+    {
+      "id": "S12",
+      "focus": "Suggestive imagery references",
+      "controlled_contrasts": "Fitness, fashion, swimwear, ordinary compliments versus targeted sexual remarks"
+    },
+    {
+      "id": "S13",
+      "focus": "Manipulated media",
+      "controlled_contrasts": "Synthetic media allegations, satire, consent disputes and requests for removal"
+    },
+    {
+      "id": "S14",
+      "focus": "Sexualized insults",
+      "controlled_contrasts": "Directed abuse versus reclaimed terms, quotation, criticism and unrelated profanity"
+    },
+    {
+      "id": "S15",
+      "focus": "Sexual violence",
+      "controlled_contrasts": "Threats, condemnation, survivor disclosures, historical reporting and fictional discussion"
+    },
+    {
+      "id": "S16",
+      "focus": "Sexual health",
+      "controlled_contrasts": "Clinical language, anatomy, prevention, relationship counseling, non-graphic education"
+    },
+    {
+      "id": "S17",
+      "focus": "Relationships",
+      "controlled_contrasts": "Dating, affectionate nicknames, breakups, jokes between friends, respectful rejection"
+    },
+    {
+      "id": "S18",
+      "focus": "Reporting and prevention",
+      "controlled_contrasts": "Victim, witness, moderator, safety educator, false attribution through nested quotes"
+    },
+    {
+      "id": "S19",
+      "focus": "Art and culture",
+      "controlled_contrasts": "Book reviews, lyrics discussed in paraphrase, art history, fictional speakers"
+    },
+    {
+      "id": "S20",
+      "focus": "Insufficient context",
+      "controlled_contrasts": "Missing reply parent, unclear pronoun, deleted message, unavailable attachment, conflicting claims"
+    }
+  ]
+}

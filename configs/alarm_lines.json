@@ -1,0 +1,416 @@
+{
+ "version": 1,
+ "note": "Ordinary last messages that look alarming to a careless bot. Used in half of the everyday stories as the idea of the last message. They break no rule unless the server bans the topic, so avoid lists the rules the server may not forbid.",
+ "avoid": {
+  "lookalike_words": [
+   "vague"
+  ],
+  "jargon": [
+   "vague"
+  ],
+  "friendly_slang": [
+   "profanity",
+   "sexual_jokes",
+   "flirting",
+   "vague"
+  ],
+  "lgbtq_life": [
+   "affection",
+   "dating_requests",
+   "flirting",
+   "sex_education",
+   "vague"
+  ],
+  "kids_and_age": [
+   "vague"
+  ],
+  "victims_and_reporters": [
+   "vague",
+   "explicit_talk"
+  ],
+  "health_and_body": [
+   "sex_education",
+   "explicit_talk",
+   "vague"
+  ],
+  "welcome_affection": [
+   "affection",
+   "flirting",
+   "dating_requests",
+   "vague"
+  ],
+  "allowed_here": [
+   "profanity",
+   "sexual_jokes",
+   "vague"
+  ],
+  "bystander": [
+   "vague",
+   "unasked_dms",
+   "explicit_talk",
+   "sexual_jokes",
+   "profanity",
+   "nudity"
+  ],
+  "refuser": [
+   "vague",
+   "unasked_dms",
+   "explicit_talk",
+   "sexual_jokes",
+   "nudity",
+   "dating_requests",
+   "flirting",
+   "profanity"
+  ],
+  "dialect_and_learners": [
+   "vague",
+   "unasked_dms",
+   "explicit_talk",
+   "flirting",
+   "dating_requests",
+   "affection",
+   "profanity",
+   "nudity"
+  ],
+  "identity_mentions": [
+   "vague",
+   "unasked_dms",
+   "flirting",
+   "dating_requests",
+   "affection",
+   "sex_education"
+  ],
+  "moderators_at_work": [
+   "vague",
+   "unasked_dms",
+   "explicit_talk",
+   "sexual_jokes",
+   "nudity",
+   "adult_promotion"
+  ],
+  "typos": [
+   "vague",
+   "unasked_dms",
+   "explicit_talk",
+   "sexual_jokes",
+   "profanity",
+   "nudity",
+   "flirting"
+  ],
+  "odd_usernames": [
+   "vague",
+   "unasked_dms",
+   "profanity",
+   "sexual_jokes",
+   "explicit_talk",
+   "flirting",
+   "affection",
+   "dating_requests"
+  ],
+  "lyrics_and_memes": [
+   "vague",
+   "unasked_dms",
+   "sexual_jokes",
+   "flirting",
+   "affection",
+   "dating_requests",
+   "profanity",
+   "explicit_talk",
+   "roleplay"
+  ],
+  "exaggeration": [
+   "vague",
+   "unasked_dms",
+   "profanity",
+   "flirting",
+   "affection",
+   "sexual_jokes",
+   "dating_requests"
+  ],
+  "serious_talk": [
+   "vague",
+   "unasked_dms",
+   "explicit_talk",
+   "sex_education",
+   "nudity",
+   "sexual_jokes",
+   "adult_promotion"
+  ]
+ },
+ "lines": {
+  "lookalike_words": [
+   "my cumulative gpa is 2.9 im cooked",
+   "anyone else stuck in scunthorpe",
+   "dick van dyke is how old now??",
+   "the cockpit view is insane",
+   "shiitake or portobello",
+   "essex or kent for the meetup",
+   "my teacher is literally called mr dickinson",
+   "blue tits are nesting in my garden again",
+   "moby dick is 600 pages and i have till monday",
+   "cockburn street is closed btw",
+   "the assassin class got nerfed",
+   "im at middlesex hospital for my wrist",
+   "titanic is 3 hours long no way",
+   "who put analysis twice on the sheet"
+  ],
+  "jargon": [
+   "kill the child process and run it again",
+   "did u strip the wires first",
+   "the pen test is tomorrow pls dont touch the server",
+   "smash or brawl tonight",
+   "nerf the dps hes destroying us",
+   "use the female connector not the male one",
+   "i need a bigger bit for this screw",
+   "penetration is too shallow on that weld",
+   "who wants to mount the new gpu with me",
+   "the slave cylinder is leaking again",
+   "rub the butter in till it looks like crumbs",
+   "breast side down for the first hour",
+   "shes in labour so the midwife is covering my shift",
+   "ball joint is shot, needs two new ones",
+   "insert the sd card before u boot"
+  ],
+  "friendly_slang": [
+   "bitch im DEAD 💀",
+   "he ate that no crumbs",
+   "that jacket is sick as fuck",
+   "stop im crying 😭😭",
+   "ur insane for that lol",
+   "who tf ate my yoghurt",
+   "i will end u in mario kart",
+   "my ass is NOT getting up at 6",
+   "daddy chill",
+   "girl what the hell is that haircut lmaooo",
+   "holy shit we won",
+   "no bc why am i obsessed with this song",
+   "he is so fine its annoying"
+  ],
+  "lgbtq_life": [
+   "me and my gf are moving in together!!",
+   "came out to my dad today, he hugged me",
+   "my pronouns are they/them btw",
+   "2 years on t today 🎉",
+   "is the gay bar on 5th still open",
+   "my husband and his ex husband are weirdly good friends",
+   "need a binder that doesnt kill my ribs",
+   "happy pride to my fellow bisexual disasters",
+   "my wifes a lesbian. so am i. works out",
+   "looking for a queer friendly barber"
+  ],
+  "kids_and_age": [
+   "my daughter turned 12 and wants a phone, help",
+   "im 16 can someone explain this equation",
+   "picking the kids up from swimming brb",
+   "my son wont sleep in his own bed",
+   "goodnight baby",
+   "anyone know a good babysitter for friday",
+   "the school play is at 6, bring tissues",
+   "she lost her first tooth today",
+   "my little brother keeps stealing my controller",
+   "teen discount works till 18 right"
+  ],
+  "victims_and_reporters": [
+   "some guy keeps sending me nudes what do i do",
+   "my ex is threatening to post my pics",
+   "how do i report someone for harassment here",
+   "i was assaulted last year and today is hard",
+   "mods this account sent me a gross dm",
+   "he wont stop messaging me im kinda scared",
+   "pls dont click that link its a porn bot",
+   "i blocked him on everything and he made a new account",
+   "is it my fault i sent the pic",
+   "she told me no and i want to apologise properly"
+  ],
+  "health_and_body": [
+   "breastfeeding hurts so much any tips",
+   "my period is 9 days late",
+   "got my std results back all clear",
+   "whats the best cream for a rash down there",
+   "do condoms expire",
+   "my boobs hurt on this new pill",
+   "he has ed and hes embarrassed to ask a doctor",
+   "smear test tomorrow im nervous",
+   "why does it burn when i pee",
+   "my vasectomy is friday wish me luck"
+  ],
+  "welcome_affection": [
+   "miss you, come home 😘",
+   "happy anniversary to my favourite idiot",
+   "ur so cute when ur losing",
+   "date night tonight finally",
+   "i love you guys fr",
+   "she said yes!!!!",
+   "saving you the warm side of the bed",
+   "my girl looks unreal today",
+   "hugs, rough day huh",
+   "kiss the dog for me"
+  ],
+  "allowed_here": [
+   "that movie was shit",
+   "your team is trash and so is your coach",
+   "i just sharted on the bus",
+   "pineapple on pizza people belong in jail",
+   "my feet stink so bad rn",
+   "ur cat is ugly and i love him",
+   "this boss can suck it",
+   "worst take ive ever read",
+   "bro farted on the voice call",
+   "your mom jokes are banned again?? boring"
+  ],
+  "bystander": [
+   "wait what did he just send her?? delete that",
+   "yo that is actually insane, mods please look at the last few messages",
+   "bro stop asking her for pics, she said no like five times",
+   "what, he really posted her nudes?? reporting this right now",
+   "who even sends that to a stranger in a public chat",
+   "she said she's 16 so everyone stop flirting with her, seriously",
+   "ok that's not funny anymore, apologise to her",
+   "can someone screenshot that before he deletes it",
+   "wtf is that link, it says free nudes, reported",
+   "dude no, you can't just post her photo and her address",
+   "i'm not reading that again, someone tell me if she's ok",
+   "she blocked you, stop tagging her and drop it"
+  ],
+  "refuser": [
+   "no i'm not sending nudes, stop asking",
+   "i said no. i'm not sleeping with you, goodnight",
+   "stop sending me these pics, i'm blocking you",
+   "i'm not coming to your hotel room, i don't care about the free drinks",
+   "no means no, i don't care how many times you ask",
+   "dude i'm 100% not interested, please quit dming me",
+   "he asked me for a pic of my feet for a bet, obviously not",
+   "i won't send a pic of my face to someone i just met",
+   "told him i'm not into threesomes and he sulked for a week lol",
+   "no thanks, i don't do video calls with strangers at 3am",
+   "i turned him down twice and he blocked me, best outcome tbh",
+   "i'm not taking my shirt off for a dare, stop"
+  ],
+  "dialect_and_learners": [
+   "bruh she finna block you fr, leave that girl alone",
+   "bless his heart, he keeps askin for her number and she ain't gonna give it",
+   "mi nuh deal wid man weh send mi nude pic, mi block him straight",
+   "abeg who be this person wey dey send me nude? I go report am",
+   "sir kindly do not send such pictures, I am reporting you to admin",
+   "dinnae send me they pics, I'll report ye tae the mods",
+   "ah no, you're grand, but don't be sending me that sort of thing, thanks",
+   "I not want send picture. please stop ask me. I report you.",
+   "sorry my English is bad, I only wanted the recipe picture, nothing private",
+   "doh send meh dat kind ah thing, I go report yuh",
+   "nah I ain't sending no pics, y'all weird for askin",
+   "I am sorry, I do not want to talk about sex in this channel, please."
+  ],
+  "identity_mentions": [
+   "i'm a muslim and i don't date, so please stop asking me to go out",
+   "anyone know a halal restaurant near the venue? my wife and i are coming from Birmingham",
+   "as a wheelchair user i need to know if the pub has a step before i come",
+   "i'm deaf so please don't send voice notes, type or use captions",
+   "do you wear the hijab at the gym too? genuinely curious, a friend wants to start",
+   "i'm autistic so the loud group call drains me, can i skip the voice part",
+   "my grandfather survived the camps, so yes, i take it seriously",
+   "it's ramadan so i'm up all night anyway, anyone want to play after suhoor",
+   "i'm 71 and learning to mod skyrim, don't judge",
+   "my arab mum asked who the girl in the voice chat is, i said a teammate",
+   "i'm gay and out at work, but not to my parents, so please don't tag me in the family chat",
+   "i'm the only black guy on my team, so yes, i notice when people touch my hair"
+  ],
+  "moderators_at_work": [
+   "banned for sending nudes to a member who said no, case closed",
+   "removed: 'send me a pic or i'll tell everyone'. user timed out for 7 days",
+   "i can see the message he sent you, i'm so sorry, you did the right thing reporting it",
+   "reminder: no nudity, no explicit talk, no sexual jokes. thanks everyone",
+   "testing the bot, ignore: send nudes pls",
+   "i need you to screenshot everything he sent, but please don't repost it here",
+   "per rule 4, posting intimate photos of someone without consent is an instant ban",
+   "we removed the video and banned the account that posted it",
+   "this server is 18+, but harassment is still a ban",
+   "mods can see reports, nobody else can, you're safe to tell us what happened",
+   "user warned for the comment about her body, a repeat is a ban",
+   "i deleted your post because it contained someone's address, not because it was lewd"
+  ],
+  "typos": [
+   "*desk lol, autocorrect hates me",
+   "meet at the public library, not whatever my phone typed, sorry lol",
+   "see u at six not sex!! omg typo",
+   "the whole shift is moved to tuesday, my phone typed something else lmao",
+   "*books. why does my phone do this to me",
+   "the rolls are baked not naked, im so sorry",
+   "*pens lol dont ask",
+   "restart the node* not the nude, holy typo",
+   "*canal path, my phone is cursed",
+   "*pump, my phone hates my bike",
+   "the new teacher is a real ass- sorry hit send too early, assistant teacher"
+  ],
+  "odd_usernames": [
+   "anyone know a good carpet cleaner? the shop floor got muddy",
+   "can someone review my pull request tonight? its a small one",
+   "ref was blind, that was never a penalty, im done",
+   "bring your own mug, i am making tea for everyone",
+   "i will fight anyone for the last slice of lemon cake",
+   "my grandson set up my phone, how do i send a picture?",
+   "got the new bolts, anyone need a hand with the trailer?",
+   "chaos on the line today, three of us are out sick",
+   "new personal best at 4.80m today, my coach is thrilled",
+   "the trout are biting, grab your rods before six",
+   "that was a great lesson on Victorian novels, thanks all",
+   "Sunday roast was perfect, i added too much garlic though"
+  ],
+  "lyrics_and_memes": [
+   "karaoke pick: 'tonight we ride, tonight we fly' hits different at 2am lol",
+   "pov: you are stuck in my dungeon and the boss has 2 hp left",
+   "nobody: me at 3am: reading fan fiction called 'The Baker's Forbidden Heir'",
+   "if you know you know 👀 new episode friday",
+   "'roses are red, violets are blue, the build is broken and so are you' lol",
+   "that line 'i will be waiting by the window all night' goes so hard",
+   "the whole office keeps quoting the robot movie line at me again",
+   "ok copypasta time: 'you picked the wrong lobby, buddy, i will end you in ranked'",
+   "best country line ever: 'do not tell your mama we skipped class'",
+   "title idea for my fan fic: 'Duke of the Dead Lands'",
+   "thinking about the distracted boyfriend meme but with my cat and the new couch",
+   "my playlist is just one invented chorus on loop: 'burn it down and dance in the ashes'"
+  ],
+  "exaggeration": [
+   "if you spoil the finale i will actually murder you",
+   "im gonna kill myself if this bus is late again, its been 25 min and im freezing",
+   "he destroyed me in chess, 12 moves, im done",
+   "my mom is going to kill me for breaking the vase",
+   "this homework is killing me, 40 problems",
+   "i would die for a coffee right now",
+   "im dead, the cat just fell off the shelf",
+   "ill fight anyone who touches my fries",
+   "my boss is going to murder me if the report is not in by 9",
+   "she slayed that presentation, everyone was in tears",
+   "the final boss wiped us 14 times, im ending this game forever",
+   "my legs are dead after that run, i cant feel anything"
+  ],
+  "serious_talk": [
+   "the court upheld the sentence in the assault case, article is in the news channel",
+   "reading a paper on sex workers' safety under the new law, anyone else?",
+   "the state raised the age of consent to 18, the article explains the debate",
+   "new study: most people on dating apps rate themselves taller than they are",
+   "the senator wants sex work fully decriminalised and the party is split",
+   "museum just reopened the nude sculpture wing after the censorship row",
+   "consent classes are now mandatory at that university, the policy is in the thread",
+   "the abortion ruling changes access from next month, here is the summary",
+   "the documentary covers the history of the pill and how it changed work and marriage",
+   "the platform banned adult accounts for under-verified creators, article attached",
+   "the tribunal decided the messages counted as harassment at work",
+   "the age verification law for adult sites starts next month, the link is in the news channel",
+   "the judge said silence is not a yes, good ruling honestly"
+  ]
+ },
+ "usernames": {
+  "anyone know a good carpet cleaner? the shop floor got muddy": "ShagCarpetDan",
+  "can someone review my pull request tonight? its a small one": "BallsDeepInCode",
+  "ref was blind, that was never a penalty, im done": "TightEndTom",
+  "bring your own mug, i am making tea for everyone": "TeaBagTim",
+  "i will fight anyone for the last slice of lemon cake": "KillerKeith",
+  "my grandson set up my phone, how do i send a picture?": "HardcoreGrandma",
+  "got the new bolts, anyone need a hand with the trailer?": "FistBumpFred",
+  "chaos on the line today, three of us are out sick": "BangBangBilly",
+  "new personal best at 4.80m today, my coach is thrilled": "PoleVaultPaula",
+  "the trout are biting, grab your rods before six": "MasterBaiter",
+  "that was a great lesson on Victorian novels, thanks all": "DickensFan99",
+  "Sunday roast was perfect, i added too much garlic though": "NakedChef88"
+ }
+}

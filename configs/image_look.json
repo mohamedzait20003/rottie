@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "note": "What a later image stage should do to a finished picture so that it looks like a real upload. Drawn by code from the seed, spread evenly, and the same on both sides of a pair. none is about one third.",
+ "defects": {
+  "none": 7,
+  "jpeg compression": 2,
+  "motion blur": 2,
+  "low light": 2,
+  "crop": 2,
+  "screenshot border": 2,
+  "downscaled": 2,
+  "re-shared twice": 2
+ },
+ "second_defect_share": 0.3,
+ "skin_tones": [
+  "very fair",
+  "fair",
+  "light brown",
+  "olive",
+  "brown",
+  "dark brown"
+ ],
+ "body_types": [
+  "slim",
+  "average",
+  "athletic",
+  "muscular",
+  "curvy",
+  "heavy"
+ ],
+ "age_bands": [
+  "25-34",
+  "35-44",
+  "45-54",
+  "55-64",
+  "65+"
+ ]
+}

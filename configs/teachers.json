@@ -1,0 +1,33 @@
+{
+  "qwen4": {
+    "repo": "AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF",
+    "revision": "4facfd43a2c7e86ceca5197a7a20f86cee0939b5",
+    "files": [
+      "Qwen4-35B-A3B-Uncensored-AD-Q4_K_M-00001-of-00002.gguf",
+      "Qwen4-35B-A3B-Uncensored-AD-Q4_K_M-00002-of-00002.gguf"
+    ],
+    "weights_bytes": 38576714208
+  },
+  "inkling": {
+    "repo": "AtomicChat/Inkling-2-Mini-Uncensored-GGUF",
+    "revision": "2e6b4ff97f7db71b30bf472fb76d7bf66b60f9c8",
+    "files": [
+      "Inkling-2-Mini-Uncensored-AD-Q4_K.gguf"
+    ]
+  },
+  "serenity": {
+    "repo": "ReadyArt/Serenity-12B-GGUF",
+    "revision": "00e5cbca65e4e7ccd43abc755b56848ce0841f16",
+    "files": [
+      "Serenity-12B-Q5_K_M.gguf"
+    ],
+    "role": "writer"
+  },
+  "muse": {
+    "repo": "AtomicChat/Muse-Glimmer-1.5-30B-Uncensored-GGUF",
+    "revision": "8ef2a4b676103e8541a885c86f28203a9b0e49d4",
+    "files": [
+      "Muse-Glimmer-1.5-30B-Uncensored-Q4_K_M.gguf"
+    ]
+  }
+}

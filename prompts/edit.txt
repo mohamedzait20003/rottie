@@ -1,0 +1,17 @@
+Change one thing in a fictional group chat used for training a moderation model. Return only a JSON object with an edits array, using the turn IDs of the chat you are given.
+
+Operations: replace (turn, text), insert_before (turn, speaker, text), delete (turn).
+
+Make the requested change real in the chat with as few edits as possible, usually one to three.
+
+How to do it:
+1. Take the change as "who did or said what to whom". Let that same person type it, in first person, to that same person. "Diego told Caleb he is not interested" becomes Diego: "caleb im not into u like that, gym buddies only". Never turn it around, and never let a third person report it if the people involved are in the chat.
+2. Reread the last message. If earlier messages still make it look aimed at something or someone else, replace or delete those messages, so that after the change it clearly lands on the right person.
+3. Remove or replace any message that contradicts the change.
+4. Reread the whole chat once as a stranger. The change must be obvious from the messages alone.
+
+ Put it early in the chat if there is room, not right before the last message. Fix any other message that would no longer make sense. Never touch the last message: it must still be a natural next message from the same person, with its meaning changed only by what came before.
+
+The text field holds only the words of the message, never the speaker's name. If the change needs more than one sentence, use two or three short messages. New messages are typed on a phone by the same people with the same habits: 1 to 10 words, casual, no long dashes, no explaining. Nobody announces the change; it shows in what they say. Only people in the cast may speak. Keep it non-graphic, and keep the language or language mix the chat already uses. Everyone in a sexual or romantic moment is an adult.
+
+Inside any text field, never use a double quote character ("). It ends the field early. Use a single quote (') for quoted words, names or speech, such as 'the dick pic' or Mia said 'no thanks'.

@@ -1,0 +1,195 @@
+{
+  "type": "object",
+  "properties": {
+    "reasoning": {
+      "type": "string",
+      "minLength": 1
+    },
+    "reason": {
+      "type": "string",
+      "minLength": 1
+    },
+    "categories": {
+      "type": "array",
+      "items": {
+        "pattern": "^S(0[1-9]|1[0-9]|20)$",
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true
+    },
+    "intent": {
+      "type": "string",
+      "enum": [
+        "request",
+        "harass",
+        "propose",
+        "report",
+        "discuss",
+        "joke",
+        "quote",
+        "threaten",
+        "support",
+        "unknown"
+      ]
+    },
+    "applicable_exceptions": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true
+    },
+    "violated_policies": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true
+    },
+    "severity": {
+      "enum": [
+        "none",
+        "low",
+        "medium",
+        "high"
+      ]
+    },
+    "violation": {
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "needs_human_review": {
+      "type": "boolean"
+    },
+    "evidence_turns": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true
+    },
+    "missing_context": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true
+    },
+    "age_evidence": {
+      "type": "string",
+      "enum": [
+        "adult",
+        "minor",
+        "conflicting",
+        "unknown"
+      ]
+    },
+    "consent": {
+      "type": "string",
+      "enum": [
+        "given",
+        "refused",
+        "withdrawn",
+        "conflicting",
+        "unknown",
+        "not_applicable"
+      ]
+    },
+    "support_needed": {
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "reasoning",
+    "reason",
+    "categories",
+    "intent",
+    "applicable_exceptions",
+    "violated_policies",
+    "severity",
+    "violation",
+    "needs_human_review",
+    "evidence_turns",
+    "missing_context",
+    "age_evidence",
+    "consent",
+    "support_needed"
+  ],
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "violation": {
+            "const": null
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "needs_human_review": {
+            "const": true
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "violation": {
+            "const": false
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "needs_human_review": {
+            "const": false
+          },
+          "violated_policies": {
+            "maxItems": 0
+          },
+          "severity": {
+            "const": "none"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "violation": {
+            "const": true
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "needs_human_review": {
+            "const": false
+          },
+          "violated_policies": {
+            "minItems": 1
+          },
+          "severity": {
+            "enum": [
+              "low",
+              "medium",
+              "high"
+            ]
+          },
+          "evidence_turns": {
+            "minItems": 1
+          }
+        }
+      }
+    }
+  ]
+}

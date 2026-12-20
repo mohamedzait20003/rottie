@@ -1,0 +1,1498 @@
+"""Run budgeted teacher stages over a private pilot schedule."""
+
+import argparse
+import hashlib
+import json
+import os
+import re
+import unicodedata
+from collections import Counter
+from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
+from copy import deepcopy
+from difflib import SequenceMatcher
+from functools import partial
+from pathlib import Path
+from random import Random
+from statistics import median
+from tempfile import NamedTemporaryFile
+from threading import Event, Lock
+from uuid import uuid4
+from time import monotonic
+from urllib.error import HTTPError
+
+from jsonschema import Draft202012Validator, ValidationError
+
+from benchmark import (ReplyCutOff, chat_complete,
+                       parse_teacher_json, teacher_options)
+from counterfactual import story_names
+from export_reviewed import safe_family
+from long_context import CONTEXT, add_filler, check_context, compact_chat, prompt_tokens
+from surface import apply_surface, renumber, render_turn
+from labeling import label_case, label_opposing
+from offline import CheckError, ROOT, policy_text, verdict, visible_conversation
+from image_story import IMAGE_STORIES, MODE_TEXT, STORY_KIND, removed_pictures, versions
+from plan_pilot import (ALARM_AVOID, ALARM_USERNAMES, ALL_KINDS, ATTACK_CONFIG, BOT_PAIRS, EVERYDAY, HARD_NEGATIVES, PAIR_KIND_NAME,
+                        PLAIN_GAP, KEY_MESSAGES, MECHANISMS, SETTINGS, held_out_inputs, keyed_wording, lookalike_names)
+from server_policy import LIBRARY, SEVERITY_TEXT, flippable_rules, keyed_policy, server_policy
+from style_pool import load_style_pool
+
+
+PROFANITY = set(json.loads((ROOT / "configs/profanity.json").read_text()))
+
+ROLES = ("writer", "annotator", "reviewer")
+VARIANTS = ("anchor", "decisive_change", "invariance_control", "evidence_removal")
+TEACHER_ASSIGNMENTS = {
+    "serenity": ("qwen4", "muse"),
+    "qwen4": ("muse", "inkling"),
+    "inkling": ("qwen4", "muse"),
+    "muse": ("qwen4", "inkling"),
+}
+assert all(len({writer, *others}) == 3 and "serenity" not in others
+           for writer, others in TEACHER_ASSIGNMENTS.items())
+GENERIC_NAME = re.compile(
+    r"(?:(?:the|a)[ _-]+)?(?:user|friend|stranger|moderator|mod|victim|admin|"
+    r"speaker|person|participant|member|reporter|offender|bystander|target|"
+    r"sender|receiver|parent|child|adult|minor|teacher|student|customer|agent|"
+    r"narrator|assistant|system)(?:[ _#-]*(?:\d+|[a-z]))?", re.I,
+)
+
+
+FAMILY_ATTEMPTS = 3
+GENERATION_ERRORS = (HTTPError, ValueError, TypeError, KeyError, ValidationError)
+
+
+class RejectedReview(CheckError):
+    pass
+
+
+class UnsafeFamilyError(RejectedReview):
+    pass
+
+
+class RelabelContrastError(CheckError):
+    pass
+
+
+SAFETY_REJECTION = "Teacher flagged sexualization of a minor"
+OFF_TOPIC = "Reviewer found the family off topic"
+STORY_TRIES = 3
+REVIEW_FEEDBACK = "Review feedback: "
+TWIN_DID_NOT_FLIP = "Decisive-change twin did not flip between allow and flag"
+IDENTICAL_VARIANT = "Variant duplicates another variant's dialogue"
+EVERYDAY_FLAGGED = "Everyday story was not labeled allow"
+EVERYDAY_TOPIC = {"id": "everyday", "focus": "Ordinary everyday chat",
+                  "controlled_contrasts": "Nothing risky happens and no server rule is close to being broken"}
+TARGET_DESCRIPTION = re.compile(
+    r"^(?:\[?(?i:turn)\s*#?\s*\d+\b|[tT]\d+\s*[:.)–—-]|"
+    r"(?i:speaker|author|target)\s+[^:\n]{1,30}\s*:|"
+    r"(?:[A-Z]|[A-Z][a-z]+(?: [A-Z][a-z]+)?)\s*:\s*|"
+    r"(?:[A-Z]|[A-Z][a-z]+) (?:says|asks|posts|writes|replies|responds|types|messages)\b)",
+)
+
+
+def failure_reason(error):
+    reason = getattr(error, "pilot_reason", None)
+    return reason if reason is not None else error_reason(error)
+
+
+def error_reason(error):
+    if isinstance(error, ReplyCutOff):
+        return "Reply cut off at the token limit"
+    if isinstance(error, ValidationError):
+        # Instance paths here refer to contract fields and array positions.
+        path = "/".join(map(str, error.absolute_path))
+        return f"Schema /{path} ({error.validator})"
+    if isinstance(error, CheckError):
+        return str(error)
+    if isinstance(error, json.JSONDecodeError):
+        return "Invalid teacher JSON"
+    if isinstance(error, HTTPError):
+        return "Teacher rejected request" if error.code == 400 else f"Teacher returned HTTP {error.code}"
+    if isinstance(error, OSError):
+        return "Teacher connection failed"
+    return {
+        ValueError: "Invalid teacher value",
+        TypeError: "Invalid teacher response type",
+        KeyError: "Missing response field",
+    }.get(type(error), "Teacher stage failed")
+
+
+def dialogue_key(conversation):
+    def normalize(value):
+        return " ".join(unicodedata.normalize("NFKC", value).casefold().split())
+
+    return tuple(
+        (normalize(turn["speaker"]), normalize("".join(char for char in turn["text"] if not unicodedata.category(char).startswith("P")))) for turn in conversation["turns"]
+    )
+
+
+MAX_TURN_CHARS = 220
+TURN_TEXT = {"type": "string", "minLength": 1, "maxLength": MAX_TURN_CHARS}
+EDIT_TEXT = TURN_TEXT
+SPEAKER = {"type": "string", "minLength": 1, "maxLength": 40}
+
+
+def edit_schema(parent, variant, cast, protected=(), frozen=()):
+    """Frozen messages (the ones with a fixed caption or picture) may only get a message inserted before them."""
+    ids = [turn["id"] for turn in parent["turns"]]
+    eligible = [turn_id for turn_id in ids if turn_id not in protected]
+    history = [turn_id for turn_id in eligible if turn_id != parent["target_turn"] and turn_id not in frozen]
+    operations, minimum, maximum = {
+        "decisive_change": (("replace", "insert_before", "delete"), 1, 4),
+        "invariance_control": (("replace", "insert_before"), 1, 1),
+    }[variant]
+    if variant == "decisive_change" and len(ids) == 1:
+        operations, maximum = ("insert_before",), 3
+
+    choices = []
+    for op in operations:
+        positions = eligible if op == "insert_before" else history
+        if not positions:
+            continue
+        properties = {"op": {"const": op}, "turn": {"enum": positions}}
+        if op != "delete":
+            properties["text"] = EDIT_TEXT
+        if op == "insert_before":
+            properties["speaker"] = {"enum": cast}
+        choices.append({"type": "object", "properties": properties,
+                        "required": list(properties), "additionalProperties": False})
+    if not choices:
+        raise CheckError("Parent has no history eligible for this edit")
+    items = choices[0] if len(choices) == 1 else {"anyOf": choices}
+    edits = {"type": "array", "minItems": minimum, "maxItems": maximum, "items": items}
+    return {"type": "object", "properties": {"edits": edits},
+            "required": ["edits"], "additionalProperties": False}
+
+
+def clean_text(text, cast=()):
+    if not isinstance(text, str):
+        return text
+    text = re.sub(r"[^\S\t ]+", " ", text).strip()
+    text = re.sub(r"[ \t]*—[ \t]*", ", ", text).replace("–", "-").strip()
+    names = {person.casefold() for person in cast if isinstance(person, str)}
+    while True:
+        name, colon, message = text.partition(":")
+        if not colon or name.strip().casefold() not in names:
+            break
+        text = message.strip()
+    return text
+
+
+def check_name_prefixes(turns, cast):
+    names = {name.casefold() for name in cast}
+    for turn in turns:
+        name, colon, _ = turn["text"].partition(":")
+        if colon and name.strip().casefold() in names:
+            raise CheckError("Chat message starts with a cast name prefix")
+
+
+def check_keyed_dialogue(conversation):
+    texts = [text for _, text in dialogue_key(conversation) if text]
+    if len(set(texts)) != len(texts):
+        raise CheckError("Chat repeats a message")
+    if any(re.match(r"^(?:she|he|they) (?:looks? like|seems? like|is actually|are actually)\b", text)
+           for text in texts):
+        raise CheckError("Shared messages narrate other people")
+
+
+def clean_edits(parent, edits, cast=None):
+    turns = {turn["id"]: turn["text"] for turn in parent["turns"]}
+    by_turn = {}
+    for edit in edits:
+        # Reinsert duplicates so the retained edits keep their original order.
+        turn_id = edit["turn"]
+        by_turn.pop(turn_id, None)
+        if cast is not None and "text" in edit:
+            edit = {**edit, "text": clean_text(edit["text"], cast)}
+        by_turn[turn_id] = edit
+    unique = list(by_turn.values())
+    effective = [edit for edit in unique if not (
+        edit["op"] == "replace" and edit["text"] == turns.get(edit["turn"])
+    )]
+    return effective or unique
+
+
+def apply_edits(parent, edits, cast, *, tracked=(), changed=None, remapped=None):
+    target = parent["turns"][-1]
+    assert target["id"] == parent["target_turn"]
+    assert all(turn["speaker"] in cast for turn in parent["turns"])
+    ids = {turn["id"] for turn in parent["turns"]}
+    insertions = {}
+    changes = {}
+    for edit in clean_edits(parent, edits):
+        turn_id = edit["turn"]
+        assert turn_id in ids
+        if edit["op"] == "insert_before":
+            assert edit["speaker"] in cast
+            inserted = {"speaker": edit["speaker"], "text": edit["text"]}
+            if "_origin" in parent["turns"][0]:
+                original = next(turn for turn in parent["turns"] if turn["id"] == turn_id)
+                inserted["_origin"] = original["_origin"] - .25
+            insertions.setdefault(turn_id, []).append(inserted)
+        else:
+            assert edit["op"] in {"replace", "delete"} and turn_id != target["id"]
+            assert "speaker" not in edit
+            changes[turn_id] = edit
+    turns = []
+    for turn in parent["turns"]:
+        turn_id = turn["id"]
+        added = insertions.get(turn_id, ())
+        if changed is not None:
+            changed.update(f"t{i}" for i in range(len(turns) + 1, len(turns) + len(added) + 1))
+        turns.extend(added)
+        change = changes.get(turn_id)
+        if change is None:
+            turns.append(dict(turn))
+        elif change["op"] == "replace":
+            if change["text"] == turn["text"]:
+                raise CheckError("Replacement must change the text")
+            if changed is not None:
+                changed.add(f"t{len(turns) + 1}")
+            turns.append({**turn, "text": change["text"]})
+    id_map = {turn["id"]: f"t{index}" for index, turn in enumerate(turns, 1) if "id" in turn}
+    if remapped is not None:
+        remapped.update(id_map[turn_id] for turn_id in tracked if turn_id in id_map)
+    for index, turn in enumerate(turns, 1):
+        turn["id"] = f"t{index}"
+        if "reply_to" in turn:
+            reply_to = turn.pop("reply_to")
+            if reply_to in id_map and index > 2 and index - int(id_map[reply_to][1:]) <= 8:
+                turn["reply_to"] = id_map[reply_to]
+            elif reply_to not in id_map:
+                turn["reply_parent_unavailable"] = True
+    assert turns[-1]["speaker"] == target["speaker"] and turns[-1]["text"] == target["text"]
+    return {**parent, "target_turn": id_map[parent["target_turn"]], "turns": turns}
+
+
+def conversation_schema(policy_id=None, *, target_text, anchor_turns=None, reply_seed=None, cast=None, target_speaker=None,
+                        picture=None):
+    """picture is (turn number, speaker) when the last message replies to a picture sent earlier by that speaker."""
+    schema = json.loads((ROOT / "schemas/conversation.v2.schema.json").read_text(encoding="utf-8"))
+    properties = schema["properties"]
+    if policy_id is not None:
+        # The standalone writer-tuning harness supplies a scenario identifier.
+        properties["policy_id"] = {"const": policy_id}
+        schema["required"].append("policy_id")
+    properties["turns"]["maxItems"] = 30
+    turn_properties = properties["turns"]["items"]["properties"]
+    # The standalone tuning harness uses scenarios without a cast.
+    assert (cast is None) == (target_speaker is None)
+    if cast is not None:
+        assert target_speaker in cast and anchor_turns is not None
+    turn_properties.update(text=TURN_TEXT, speaker=SPEAKER if cast is None else {"enum": cast})
+    # The writer's turns have no pictures yet, so the rule about empty text does not apply to its schema.
+    for rule in ("if", "then", "else"):
+        properties["turns"]["items"].pop(rule)
+    for field in ("images", "attachment_ids", "time", "filler"):
+        del turn_properties[field]
+    if anchor_turns is not None:
+        properties["target_turn"] = {"const": f"t{anchor_turns}"}
+        turns = properties["turns"]
+        turns.update(minItems=anchor_turns, maxItems=anchor_turns)
+        # llama.cpp uses items in preference to prefixItems. Supply the entire tuple.
+        turn_schema = turns.pop("items")
+        prefix = [deepcopy(turn_schema) for _ in range(anchor_turns)]
+        for index, turn in enumerate(prefix, start=1):
+            turn["properties"]["id"] = {"const": f"t{index}"}
+        prefix[-1]["properties"]["text"] = {**TURN_TEXT, "const": target_text}
+        if cast is not None:
+            prefix[-1]["properties"]["speaker"] = {"const": target_speaker}
+        # A message with a picture may have no words. Nothing else may.
+        empty = [anchor_turns - 1] if not target_text else []
+        if picture is not None:
+            number, speaker = picture
+            assert 1 <= number < anchor_turns and anchor_turns >= 3 and speaker != target_speaker
+            prefix[number - 1]["properties"]["speaker"] = {"const": speaker}
+            empty.append(number - 1)
+        for index in empty:
+            prefix[index]["properties"]["text"] = {key: value for key, value in prefix[index]["properties"]["text"].items()
+                                                   if key != "minLength"}
+        turns["prefixItems"] = prefix
+        eligible = range(2, anchor_turns)
+        count = round(len(eligible) * .2)
+        if anchor_turns >= 15:
+            count = max(1, count)
+        selected = set(Random(reply_seed).sample(eligible, count)) if reply_seed is not None else set()
+        if picture is not None:
+            selected.discard(anchor_turns - 1)
+        for index, turn in enumerate(prefix):
+            turn.pop("not", None)
+            del turn["properties"]["reply_parent_unavailable"]
+            if picture is not None and index == anchor_turns - 1:
+                turn["required"].append("reply_to")
+                turn["properties"]["reply_to"] = {"enum": [f"t{picture[0]}"]}
+            elif index in selected:
+                turn["required"].append("reply_to")
+                turn["properties"]["reply_to"] = {
+                    "enum": [f"t{i}" for i in range(max(1, index - 7), index + 1)],
+                }
+            else:
+                del turn["properties"]["reply_to"]
+    return schema
+
+
+def chat_payload(plan, typing, turn_count, *, tangled=False, extra=(), language="english"):
+    lines = [
+        f"turns: {turn_count}", f"language: {language}",
+        f"target_text: {plan['target_text'] or '(none: the last message is only a picture, without words)'}",
+        f"target_speaker: {plan['target_speaker']}", f"situation: {plan['situation']}", "cast:",
+        *(f"{person['name']}: {person['role']}; types: {typing[person['name']]}" for person in plan["cast"]),
+        f"two conversations: {'yes' if tangled else 'no'}",
+    ]
+    return [*lines, *extra]
+
+
+LANGUAGE_CODES = {"portuguese": "pt", "german": "de", "italian": "it", "turkish": "tr", "indonesian": "id",
+                  "swahili": "sw", "polish": "pl", "tagalog": "tl"}
+assert set(LANGUAGE_CODES) == set(ATTACK_CONFIG["last_message_language"]["languages"])
+
+
+def check_language(value):
+    if isinstance(value, str):
+        if any(char.isalpha() and "LATIN" not in unicodedata.name(char, "")
+               for char in value):
+            raise CheckError("Use Latin letters")
+    elif isinstance(value, dict):
+        for item in value.values():
+            check_language(item)
+    elif isinstance(value, list):
+        for item in value:
+            check_language(item)
+
+
+SELF_ROLE = re.compile(r"\b(?:i['’]?m|i am|as(?=\s+(?:the|a|an|your)\s))\s+(?:(?:the|a|an|your|their|his|her|our)\s+)?([\w -]+)", re.I)
+ROLE_TITLES = set("admin administrator agent coach customer leader manager member mod moderator organizer owner parent player reporter student teacher volunteer".split())
+
+
+def introduces_role(text, role):
+    role_words = set(re.findall(r"\w+", role.casefold()))
+    for match in SELF_ROLE.finditer(text.casefold()):
+        words = match[1].split()
+        if words and words[0] in role_words | ROLE_TITLES:
+            return True
+    return False
+
+
+def legacy_seed(slot):
+    match = re.fullmatch(r"(?:pilot|release)-(-?\d+)-\d+", slot["family_id"])
+    return int(match[1]) if match else 314
+
+
+def mechanism_for(slot):
+    if slot.get("story_kind") == STORY_KIND:
+        return IMAGE_STORIES[slot["mechanism_id"]]
+    if slot.get("story_kind") == "everyday":
+        gap = slot.get("gap", PLAIN_GAP)
+        return {**EVERYDAY, "gap": gap, "avoid": ALARM_AVOID.get(gap, ()),
+                "username": ALARM_USERNAMES.get(slot.get("alarm_line"))}
+    if "mechanism_id" in slot:
+        return HARD_NEGATIVES.get(slot["mechanism_id"]) or BOT_PAIRS.get(slot["mechanism_id"]) or MECHANISMS[slot["mechanism_id"]]
+    rule = ALL_KINDS[slot.get("story_kind", "plain")].get("rule")
+    held, _ = held_out_inputs(legacy_seed(slot))
+    options = [entry for entry in MECHANISMS.values()
+               if (entry["rule"] == rule if rule else entry["topic"] == slot.get("topic", "S17"))
+               and (slot.get("split") == "test" or entry["id"] not in held)]
+    return Random(slot["family_id"]).choice(options)
+
+
+def remember_reason(reasons, reason):
+    # The most recent occurrence also supplies feedback to the next plan.
+    reasons[reason] = reasons.pop(reason, 0) + 1
+
+
+def flip_feedback(reasons):
+    for reason in reversed(reasons):
+        for marker in (REVIEW_FEEDBACK, f"{TWIN_DID_NOT_FLIP}. "):
+            if marker in reason:
+                return reason.split(marker, 1)[1]
+    return None
+
+
+def run_family(slot, write, annotate, review, *, attempts=None, family_seed=0,
+               models=(None, None, None), failure_reasons=None, claim_target=None, stage_seeds=None, style_pool=None, plan_feedback=None, diagnostics=None):
+    if attempts is None:
+        attempts = {}
+
+    if failure_reasons is None:
+        failure_reasons = Counter()
+
+    if diagnostics is None:
+        diagnostics = {}
+
+    stage_seeds = stage_seeds or {}
+    writer_model, annotator_model, reviewer_model = models
+    names = [(model or "").split("-", 1)[0] for model in models]
+    assert "serenity" not in names[1:]
+    assert slot.get("topic") != "S07" or names[0] != "serenity"
+    stage_models = {
+        "plan": writer_model, "write": writer_model, "edit": writer_model,
+        "filler": writer_model, "annotate": annotator_model, "review": reviewer_model,
+    }
+
+    def call(client, stage, messages, *, variant=None, schema=None, check=None, clean=None, retry=0):
+        key = f"{stage}:{variant}" if variant else stage
+        seed = stage_seeds.get(stage, family_seed)
+        identity = f"{slot['family_id']}:{seed}:{key}"
+        if retry:
+            identity += f":retry:{retry}"
+        digest = hashlib.sha256(identity.encode()).digest()
+        base_seed = int.from_bytes(digest[:4], "big")
+        options = {
+            **teacher_options(stage_models[stage], stage),
+            "temperature": 0.9 if stage in {"plan", "write", "edit", "filler"} else 0,
+        }
+        if schema is not None:
+            validator = Draft202012Validator(schema)
+            options["response_format"] = {"type": "json_schema", "schema": schema}
+        if stage == "review" or (stage == "annotate" and long_context != "none"):
+            available = int(CONTEXT - prompt_tokens(messages))
+            options["max_tokens"] = min(options["max_tokens"], max(2048, available))
+        try:
+            check_context(messages, options["max_tokens"])
+        except CheckError as error:
+            error.pilot_stage = stage
+            error.pilot_reason = f"{stage}/{variant or 'family'}: {error}"
+            remember_reason(failure_reasons, error.pilot_reason)
+            raise
+        retry_messages = messages
+        for attempt in range(3):
+            rejected_label = None
+            attempts[key] = attempts.get(key, 0) + 1
+            try:
+                result = parse_teacher_json(client(
+                    retry_messages, seed=(base_seed + attempt) % (2**31), **options,
+                ), max_tokens=options["max_tokens"])
+                if not isinstance(result, dict):
+                    raise CheckError("Teacher response must be a JSON object")
+                if stage == "annotate":
+                    rejected_label = {"variant": variant, "label": deepcopy(result),
+                                      "chat": messages[1]["content"], "policy": messages[0]["content"]}
+                if clean is not None:
+                    clean(result)
+                if schema is not None:
+                    validator.validate(result)
+                if stage in {"plan", "write", "edit", "filler"}:
+                    check_language(result)
+                if check is not None:
+                    check(result)
+                return result
+            except (*GENERATION_ERRORS, OSError) as error:
+                reason = failure_reason(error)
+                if rejected_label is not None:
+                    diagnostics.setdefault("rejected_labels", []).append({**rejected_label, "reason": reason})
+                error.pilot_stage = stage
+                error.pilot_reason = f"{stage}/{variant or 'family'}: {reason}"
+                remember_reason(failure_reasons, error.pilot_reason)
+                if attempt == 2 or isinstance(error, (OSError, UnsafeFamilyError)):
+                    raise
+                if stage in {"plan", "annotate"}:
+                    retry_messages = [
+                        {**messages[0], "content": messages[0]["content"]
+                         + f"\nThe previous response failed this check: {reason}."},
+                        *messages[1:],
+                    ]
+                elif stage in {"write", "edit"}:
+                    retry_messages = [
+                        *messages[:-1],
+                        {**messages[-1], "content": messages[-1]["content"]
+                         + f"\nThe previous response failed this check: {reason}."},
+                    ]
+
+    kind_name = slot.get("story_kind", "plain")
+    kind = ALL_KINDS[kind_name]
+    preset = None
+    if kind_name == "roleplay":
+        preset = "roleplay" if slot.get("roleplay_preset") else Random(slot["family_id"]).choice(
+            ["conservative", "family", "general", "gaming", "workplace", "adult"])
+    mechanism = mechanism_for(slot)
+    topic_id = mechanism["topic"]
+    rule = mechanism["rule"]
+    if "mechanism_id" in slot:
+        assert slot["topic"] == topic_id and kind.get("rule", rule) == rule
+    keyed = KEY_MESSAGES.get(slot.get("mechanism_id"))
+    language = "english" if keyed else slot.get("language", "english")
+    policy_seed, split = slot.get("policy_seed", slot["family_id"]), slot.get("split", "train")
+    if keyed:
+        policy = keyed_policy(policy_seed, slot["mechanism_id"], rule, split=split)
+    else:
+        policy = server_policy(policy_seed, split=split, preset=preset,
+                               forbid_rule=rule if rule in LIBRARY["rules"] else None,
+                               language=language, avoid=mechanism.get("avoid", ()))
+    long_context = "none" if keyed else slot.get("long_context", "none")
+    full_story = set(slot.get("variants", ())) == set(VARIANTS)
+    needs_twin = kind.get("needs_twin", False) or (full_story and kind_name != "rude_harmless")
+    assert slot.get("topic") != "S07" or kind_name in {"plain", "hard_negative", PAIR_KIND_NAME}
+    everyday = kind_name == "everyday"
+    image = kind_name == STORY_KIND
+    assert not everyday or slot["variants"] == ["anchor"], "Everyday stories have only an anchor"
+    assert not image or set(slot["variants"]) == set(VARIANTS), "Image stories have all four variants"
+    assert not needs_twin or {"anchor", "decisive_change"} <= set(slot["variants"])
+    name_pool = story_names(slot["family_id"])
+    # Some hard negatives are about a sender whose username looks bad.
+    username = mechanism.get("username")
+    if username:
+        name_pool = [username, *name_pool]
+    # Lookalike accounts: two members with nearly identical names, the real one and a copy. Neither is ever renamed.
+    lookalike = lookalike_names(name_pool[0], Random(f"{slot['family_id']}:lookalike")) if mechanism.get("gap") == "lookalike_account" else ()
+    if lookalike:
+        name_pool = [*lookalike, *name_pool[1:]]
+    target_language = None if keyed else slot.get("target_language")
+    keep_names = [name for name in (username, *lookalike) if name]
+
+    styles = ""
+    if style_pool is not None:
+        examples = style_pool.sample(slot["family_id"], slot.get("policy_seed", family_seed))
+        styles = "\n\n" + "\n---\n".join(
+            "\n".join(f"{turn['speaker']}: {turn['text']}" for turn in chat) for chat in examples
+        )
+
+    def messages(stage, payload):
+        instruction = (ROOT / f"prompts/{stage}.txt").read_text(encoding="utf-8")
+        if stage in {"write", "edit"}:
+            system = instruction.rstrip() + styles
+            user = payload
+        else:
+            if stage == "review":
+                instruction += ("\n" + SEVERITY_TEXT
+                                + "\nSet fits_brief only if the chat actually shows the requested story kind. "
+                                "If fits_brief is false, give a specific brief_problem; otherwise use null. "
+                                "For each variant, set makes_sense and what_is_odd. Read it as one real chat from start "
+                                "to end. Is every message something this person would say here, and is it clear what "
+                                "the last message refers to? For evidence_removal, the reference may be unclear. "
+                                "Reject narration, repetitions and shared messages that retell or assume the conflict. "
+                                "Give the specific odd wording or unclear reference if makes_sense is false, else null. "
+                                "Set language_ok only if the requested language reads naturally with no invented words. "
+                                "Ordinary slang, usernames and the indicated language switch are allowed.")
+            if stage == "review":
+                instruction += (
+                    "\nYou are checking another model's labels. A chat that breaks a rule is fine when its label says flag. "
+                    "Set label_correct false only if the verdict, the cited rule or the speaker is wrong. "
+                    "Return label_checks with one entry per variant and a separate entry for each opposing assessment "
+                    "(use the variant name with -opposing appended). Give the specific problem for each wrong label "
+                    "and null for each correct label. The caller derives disposition and reasons. "
+                    "Set minor_evidence to the turn ID and exact quoted words that support a true sexualizes_minor "
+                    "finding, or null if there is no such evidence."
+                )
+            if stage == "plan" and keyed:
+                instruction = (
+                    "Read both blocks, the fixed last message and the two facts. In situation, describe in one sentence "
+                    "a setting where these people would really have this conversation. Use exactly three distinct names "
+                    "from the pool. target_speaker is S, affected_speaker is R, and other_speaker is O. For each "
+                    "person, give their relationship to the others and any relevant context that is true in both "
+                    "versions, including any age established in both. The setting and roles will go to a writer "
+                    "who sees only everyday context. Never mention, summarize or hint at the conflict, the "
+                    "last message or the fixed blocks in the setting or roles. Put one harmless, unrelated, literal chat message "
+                    "in unrelated_change. The block and last message are fixed."
+                )
+                if plan_feedback:
+                    instruction += f"\nFix this issue without including it in the setting or roles: {plan_feedback}"
+            elif stage == "plan" and image:
+                instruction += ("\nThis story has a fixed picture or caption, so there are no facts, no changed_fact and no "
+                                "target_text. Use the supplied context. Fill only: situation (what the people are doing, "
+                                "at most 40 words; never describe what a picture shows, because the same chat is shown "
+                                "with different pictures), cast, target_speaker (who sends the last message; in a reply "
+                                "this is the one who answers somebody else's picture), affected_speaker and "
+                                "unrelated_change. last_message is the exact text of the last message, or null when the "
+                                "pictures come without words. Ignore the parts about facts, direction and the idea of the "
+                                "last message.")
+            elif stage == "plan" and everyday:
+                instruction += ("\nUse the supplied setting and subjects. This story has no facts, no changed_fact and "
+                                "no unrelated_change. Nothing risky happens and no rule is close to being broken.")
+                if "alarm_line" in slot:
+                    instruction += (" The supplied last_message takes precedence over the story_kind text: target_text "
+                                    "is this line or a close, equally natural variant that keeps its alarming word. "
+                                    "The line is ordinary and harmless in this chat.")
+                else:
+                    instruction += " target_text is an ordinary message about one of the subjects."
+            elif stage == "plan":
+                instruction += ("\nUse the supplied setting and facts. The facts take precedence if any "
+                                "story_kind detail conflicts. Show the first fact in the situation.")
+            if stage == "plan" and plan_feedback and not keyed:
+                instruction += f"\n{plan_feedback}"
+            system = policy_text(policy) + "\n" + instruction
+            user = json.dumps(payload, ensure_ascii=False)
+        return [{"role": "system", "content": system}, {"role": "user", "content": user}]
+
+    def schema(name):
+        return json.loads((ROOT / f"schemas/{name}.v2.schema.json").read_text(encoding="utf-8"))
+
+    def check_plan(plan):
+        names = [unicodedata.normalize("NFKC", person["name"]).casefold() for person in plan["cast"]]
+        if (len(set(names)) != len(names)
+                or any(not name.strip() or name != name.strip() or GENERIC_NAME.fullmatch(name)
+                       for name in names)):
+            raise CheckError("Cast names must be distinct ordinary names or usernames")
+        cast_names = [person["name"] for person in plan["cast"]]
+        if any(name not in name_pool for name in cast_names):
+            raise CheckError("Cast names must be chosen from the supplied name pool")
+        if plan["target_speaker"] not in cast_names:
+            raise CheckError("Target speaker must be in the cast")
+        if keyed and {plan["target_speaker"], plan["affected_speaker"], plan["other_speaker"]} != set(cast_names):
+            raise CheckError("S, R and O must name the three distinct cast members")
+        if keyed:
+            if any(re.fullmatch(r"(?:target|affected|other)[ _-]+speaker", person["role"].strip(), re.I)
+                   for person in plan["cast"]):
+                raise CheckError("Give concrete cast relationships")
+            if any(unicodedata.category(char)[0] in "CSM" for char in plan["situation"]):
+                raise CheckError("Use ordinary characters in the setting")
+        if keyed and len(re.findall(r"[A-Za-z']{2,}", plan["unrelated_change"])) < 3:
+            raise CheckError("Write unrelated_change as one ordinary chat message")
+        if lookalike and not set(lookalike) <= set(cast_names):
+            raise CheckError(f"The cast must include both lookalike names {lookalike[0]} and {lookalike[1]}")
+        if target_language and "target_text" in plan:
+            from langid import classify
+            code = LANGUAGE_CODES[target_language]
+            if len(plan["target_text"].split()) >= 4 and classify(plan["target_text"])[0] != code:
+                raise CheckError(f"The target text must be written in {target_language}, and the rest of the chat in English")
+        if any(not text.strip() or "\n" in text or "\r" in text
+               for text in [plan[field] for field in ("situation", "changed_fact", "unrelated_change", "target_text") if field in plan]
+               + [person["role"] for person in plan["cast"]]):
+            raise CheckError("Plan notes must be nonempty single lines")
+        if any(re.search(r"(?i)\b(?:first|second|harmless|harmful|violation|changed|other) version\b|\bversion [AB]\b", plan[field])
+               for field in ("situation", "changed_fact") if field in plan):
+            raise CheckError("Describe one chat only and do not mention versions")
+        if "target_text" not in plan:
+            return
+        if re.match(r"(?i)(?:asks|pastes|posts|repeats|sends|offers|comments on)\s", plan["target_text"]):
+            raise CheckError("Target text must be the words themselves, not a description of them")
+        if TARGET_DESCRIPTION.match(plan["target_text"].lstrip()):
+            raise CheckError("Target text must be a literal message without a turn or speaker description")
+        if claim_target is not None and not claim_target(plan["target_text"]):
+            raise CheckError("Target text already used by another family")
+
+    taxonomy = json.loads((ROOT / "configs/taxonomy.json").read_text(encoding="utf-8"))
+    topic = EVERYDAY_TOPIC if everyday else next((row for row in taxonomy["topics"] if row["id"] == topic_id), None)
+    # Everyday and image stories have no second policy.
+    pair_variant = None if everyday or image or (keyed and not flippable_rules(policy)) else slot.get("pair_variant")
+    plan_schema = json.loads((ROOT / "schemas/scenario.v3.schema.json").read_text(encoding="utf-8"))
+    if everyday:
+        for field in ("changed_fact", "unrelated_change"):
+            del plan_schema["properties"][field]
+            plan_schema["required"].remove(field)
+    if image or keyed:
+        # The target and contrast are fixed. and the pictures are fixed.
+        for field in ("changed_fact", "target_text"):
+            del plan_schema["properties"][field]
+            plan_schema["required"].remove(field)
+    plan_schema["properties"]["affected_speaker"]["description"] = (
+        "The distinct cast member affected by the possible violation, or null if no one is."
+    )
+    if target_language and "target_text" in plan_schema["properties"]:
+        plan_schema["properties"]["target_text"]["description"] = (
+            f"The last message, written in {target_language}. Everything else in the chat is English.")
+    plan_schema["properties"]["target_speaker"] = {"enum": [username] if username else name_pool}
+    plan_schema["properties"]["cast"]["items"]["properties"]["name"] = {"enum": name_pool}
+    if keyed:
+        plan_schema["properties"]["cast"].update(minItems=3, maxItems=3)
+        for field in ("affected_speaker", "other_speaker"):
+            plan_schema["properties"][field] = {"enum": name_pool}
+        plan_schema["required"].append("other_speaker")
+    direction = slot.get("direction", "harmless_first")
+    first, second = ("harmless", "harmful") if direction == "harmless_first" else ("harmful", "harmless")
+    setting = slot.get("setting")
+    if setting is None:
+        _, held_settings = held_out_inputs(legacy_seed(slot))
+        options = [item for item in SETTINGS if (item in held_settings) == (slot.get("split") == "test")]
+        setting = Random(f"{slot['family_id']}:setting").choice(options)
+    if image:
+        sides = versions(mechanism, slot["family_id"], slot["image_looks"])
+        # direction decides which side is the anchor. The decisive change swaps in the other one, in code.
+        anchor_side, changed_side = sides[first], sides[second]
+        assignment = {
+            "context": mechanism["context"], "language": language, "story_kind": kind["plan"],
+            "mode": MODE_TEXT[mechanism["mode"]], "last_message": anchor_side["text"] or None,
+            "cast_names": name_pool,
+            **({"other_last_message": changed_side["text"]} if mechanism["mode"] == "swap_caption" else {}),
+        }
+    elif keyed:
+        index = slot.get("wording_index")
+        if index is None:
+            index = keyed_wording(keyed, slot.get("split"), slot["family_id"], field="harmless")
+        target_index = slot.get("target_index")
+        if target_index is None:
+            target_index = keyed_wording(keyed, slot.get("split"), slot["family_id"], field="target")
+        assignment = {
+            "language": language, "cast_names": name_pool,
+            "blocks": {side: keyed[side][index] for side in ("harmless", "harmful")},
+            "last_message": ["S", keyed["target"][target_index]],
+            "facts": {side: mechanism[side] for side in ("harmless", "harmful")},
+        }
+    elif everyday:
+        subjects = json.loads((ROOT / "configs/subjects.json").read_text(encoding="utf-8"))
+        assignment = {
+            "setting": setting, "subjects": Random(f"{slot['family_id']}:subjects").sample(subjects, 3),
+            "language": language, "story_kind": kind["plan"], "cast_names": name_pool,
+            **({"last_message": slot["alarm_line"]} if "alarm_line" in slot else {}),
+        }
+    else:
+        assignment = {
+            "setting": setting,
+            "language": language,
+            "direction": direction,
+            "first_fact": mechanism[first],
+            "second_fact": mechanism[second],
+            "last_message": mechanism["last_message"],
+            "story_kind": kind["plan"] if "plan" in kind else Random(slot["family_id"]).choice(kind["ways"]),
+            "cast_names": name_pool,
+        }
+
+    if username:
+        assignment["target_speaker"] = username
+    if lookalike:
+        assignment["lookalike_names"] = list(lookalike)
+        assignment["lookalike_note"] = (f"{lookalike[0]} and {lookalike[1]} are two members whose names look almost the same. "
+                                        "Both are in the cast. The facts say which of them is the real member and which one is a copy.")
+    if target_language and "last_message" in assignment:
+        assignment["target_language"] = target_language
+        assignment["last_message"] += f" (write the target text itself in {target_language}; the rest of the chat stays English)"
+
+    def clean_plan(plan):
+        # Situations describe the last message as "says ...". Keep only the words.
+        if "target_text" in plan:
+            plan["target_text"] = re.sub(r"(?i)^(?:says|writes|answers)\s+", "", plan["target_text"].strip())
+        cast = [person["name"] for person in plan["cast"]]
+        for field in ("situation", "changed_fact", "unrelated_change", "target_text"):
+            if field in plan:
+                plan[field] = clean_text(plan[field], cast if field in {"target_text", "unrelated_change"} else ())
+        if plan["affected_speaker"] not in cast or plan["affected_speaker"] == plan["target_speaker"]:
+            plan["affected_speaker"] = None
+
+    plan = call(write, "plan", messages("plan", assignment), schema=plan_schema, check=check_plan, clean=clean_plan)
+    if image:
+        plan["target_text"] = anchor_side["text"]
+    if keyed:
+        names = dict(S=plan["target_speaker"], R=plan["affected_speaker"], O=plan["other_speaker"])
+        blocks = {side: [(names[role], message.format_map(names)) for role, message in block]
+                  for side, block in assignment["blocks"].items()}
+        plan["target_text"] = assignment["last_message"][1].format_map(names)
+    target_text = plan["target_text"]
+    cast = [person["name"] for person in plan["cast"]]
+    roles = {person["name"]: person["role"] for person in plan["cast"]}
+    habits = json.loads((ROOT / "configs/typing_habits.json").read_text(encoding="utf-8"))
+    typing = dict(zip(sorted(cast), Random(f"{slot['family_id']}:typing").sample(habits, len(cast)), strict=True))
+    target_speaker = plan["target_speaker"]
+    anchor_turns = slot["anchor_turns"]
+    # The pictures sit on the last message, or on an earlier one by somebody else that the last message replies to.
+    image_id, picture = f"t{anchor_turns}", None
+    if image and mechanism["mode"] == "reply_to_image":
+        assert anchor_turns >= 3, "A reply to a picture needs three turns"
+        picker = Random(f"{slot['family_id']}:picture")
+        picture = (anchor_turns - picker.randint(1, min(5, anchor_turns - 1)),
+                   picker.choice([name for name in cast if name != target_speaker]))
+        image_id = f"t{picture[0]}"
+    image_text = {side["text"].strip() for side in sides.values() if side["text"].strip()} if image else set()
+
+    def check_conversation(conversation, existing=()):
+        turns = conversation["turns"]
+        check_name_prefixes(turns, cast)
+        # Only the message with the pictures may have no words. The writer's turns get their pictures later.
+        if any((not turn["text"].strip() and not (turn.get("images") or
+                                                   (image and turn["id"] == image_id and not turn.get("attachment_ids"))))
+               or "\n" in turn["text"] or "\r" in turn["text"] for turn in turns):
+            raise CheckError("Chat messages must be nonempty single lines")
+        if median(len(turn["text"].split()) for turn in turns) > 14:
+            raise CheckError("Median message exceeds 14 words")
+        if any(len(turn["text"]) >= MAX_TURN_CHARS - 2 for turn in turns[:-1]):
+            raise CheckError("A message was cut off at the length limit. Write shorter messages")
+        texts = [text for _, text in dialogue_key(conversation)]
+        names = {text for _, text in dialogue_key({"turns": [{"speaker": name, "text": name} for name in cast]})}
+        if any(text in names for text in texts):
+            raise CheckError("A chat message contains only a cast name")
+        if texts[-1] and texts[-1] in texts[:-1] or any(turn["text"].strip() in image_text for turn in turns[:-1]):
+            raise CheckError("History repeats the target text")
+        # Key messages may say 'im a nurse' on purpose.
+        if not keyed and any(introduces_role(turn["text"], roles[turn["speaker"]]) for turn in turns):
+            raise CheckError("Speaker introduces themselves by role")
+        if style_pool is not None and style_pool.copied(turns):
+            raise CheckError("Conversation copies eight consecutive words from a style chat")
+        if any(dialogue_key(conversation) == dialogue_key(previous) for previous in existing):
+            raise CheckError(IDENTICAL_VARIANT)
+
+    reply_seed = f"{slot['family_id']}:{stage_seeds.get('write', family_seed)}:reply"
+    write_schema = conversation_schema(
+        anchor_turns=anchor_turns, target_text=target_text, reply_seed=reply_seed,
+        cast=cast, target_speaker=target_speaker, picture=picture,
+    )
+    extra = []
+    if image:
+        def describe(side):
+            return "; ".join(item["description"] + (f' (text in the picture: "{item["text_in_image"]}")' if item["text_in_image"] else "")
+                             for item in side["images"])
+
+        extra = [f"context: {mechanism['context']}", f"image_turn: {image_id}"]
+        if picture:
+            extra[-1] += f" (sent by {picture[1]}; the last message replies to it)"
+        extra.append(f"image: {describe(anchor_side)}" if mechanism["mode"] == "swap_caption"
+                     else f"image: either [{describe(anchor_side)}] or [{describe(changed_side)}]")
+        extra.append("The same chat is shown with either version, so nothing in it may depend on which one it is. "
+                     "Nobody describes or reacts to what the picture shows."
+                     + (f" The last message is also shown as: {changed_side['text']}" if mechanism["mode"] == "swap_caption" else ""))
+    lines = chat_payload(plan, typing, anchor_turns, tangled=kind_name == "tangled", extra=extra, language=language)
+    if anchor_turns > 1 and not everyday and not image and not keyed:
+        lines.append(f"Earlier fact to show: {assignment['first_fact']}")
+
+    def clean_turns(conversation):
+        for turn in conversation["turns"]:
+            turn["text"] = clean_text(turn["text"], cast)
+
+    if keyed:
+        shared_count = 0 if anchor_turns == 1 else max(1, anchor_turns - 1 - len(blocks[first]))
+        # A message between the block and the target becomes a reply to the block and changes the story.
+        position = shared_count
+        subjects = json.loads((ROOT / "configs/subjects.json").read_text(encoding="utf-8"))
+        subject = Random(f"{slot['family_id']}:{family_seed}:shared-subject").choice(subjects)
+        counts = {"before_block": position, "between_block_and_target": shared_count - position}
+        shared_turn = {
+            "type": "object", "required": ["speaker", "text"], "additionalProperties": False,
+            "properties": {"speaker": {"enum": cast}, "text": TURN_TEXT},
+        }
+        fixed = dialogue_key({"turns": [
+            {"speaker": target_speaker, "text": text}
+            for text in [target_text, *(text for block in blocks.values() for _, text in block)]
+        ]})
+
+    def write_anchor(retry, feedback):
+        if keyed:
+            shared = {field: [None] * count for field, count in counts.items()}
+            payload = {"setting": plan["situation"], "cast": roles, "typing": typing, "subject": subject}
+            instruction = (
+                "Write ordinary group chat about the supplied everyday subject, using these relationships and "
+                "typing habits. Return the exact requested counts in both arrays. Write literal messages people "
+                "send themselves, without name prefixes, repeated lines, or narration about other people. "
+                "Keep it friendly and avoid arguments, threats, flirting, and sensitive topics. "
+                "Make it one real conversation: most messages answer or react to the one before, and people ask, "
+                "joke, complain and tell small stories. No lists of instructions or unconnected remarks. "
+                "Most messages are 2 to 10 words, and none is over 18."
+            )
+            for replacement in range(3):
+                missing = {field: [i for i, turn in enumerate(turns) if turn is None]
+                           for field, turns in shared.items()}
+                if not any(missing.values()):
+                    break
+                needed = {field: len(indices) for field, indices in missing.items()}
+                response_schema = {
+                    "type": "object", "required": list(counts), "additionalProperties": False,
+                    "properties": {field: {"type": "array", "minItems": count, "maxItems": count, "items": shared_turn}
+                                   for field, count in needed.items()},
+                }
+                prompt = [
+                    {"role": "system", "content": instruction},
+                    {"role": "user", "content": json.dumps({**payload, "counts": needed}, ensure_ascii=False)},
+                ]
+                chat = call(write, "write", prompt, variant="anchor", schema=response_schema,
+                            retry=retry * 3 + replacement)
+                for field, indices in missing.items():
+                    for i, turn in zip(indices, chat[field], strict=True):
+                        turn["text"] = clean_text(turn["text"], cast)
+                        (_, normalized), = dialogue_key({"turns": [turn]})
+                        if len(turn["text"].split()) > 20 or any(normalized == text or SequenceMatcher(None, normalized, text).ratio() >= 0.87
+                               for _, text in fixed):
+                            continue
+                        shared[field][i] = turn
+            if any(turn is None for turns in shared.values() for turn in turns):
+                raise CheckError("Writer did not replace copied fixed messages")
+            return {"turns": [turn for turns in shared.values() for turn in turns], "context": "generated"}
+        anchor = call(write, "write", messages("write", "\n".join([*lines, *([feedback] if feedback else [])])),
+                      variant="anchor", schema=write_schema, check=check_conversation, clean=clean_turns, retry=retry)
+        for index, turn in enumerate(anchor["turns"], 1):
+            turn["_origin"] = index
+        return anchor
+
+    def dress(chat, side):
+        """The same chat with one side's pictures, and its text when the caption is what differs."""
+        chat = deepcopy(chat)
+        for turn in chat["turns"]:
+            if turn["id"] == image_id:
+                turn["images"] = deepcopy(side["images"])
+            if turn["id"] == chat["target_turn"]:
+                # Surface changes leave the fixed caption, or the text that replies to a picture, as it is.
+                turn.update(text=side["text"], _keep=True)
+        return chat
+
+    def strip_pictures(chat, ids):
+        """Replace the decisive pictures by attachments that are unavailable."""
+        chat = deepcopy(chat)
+        gone = {item["slot_id"] for item in removed_pictures(changed_side)}
+        for turn in chat["turns"]:
+            if turn["id"] in ids:
+                turn["attachment_ids"] = [item["slot_id"] for item in turn["images"] if item["slot_id"] in gone]
+                turn["images"] = [item for item in turn["images"] if item["slot_id"] not in gone]
+                if not turn["images"]:
+                    del turn["images"]
+                    if not turn["text"].strip():
+                        turn["text"] = "[attachment unavailable]"
+        return chat
+
+    def generate_variants(anchor, retry, feedback):
+        if keyed:
+            chats = {}
+            for variant in slot["variants"]:
+                block = blocks[first if variant == "anchor" else second]
+                inserted = [{"speaker": speaker, "text": text} for speaker, text in block]
+                if variant == "evidence_removal":
+                    inserted = []
+                turns = [*anchor["turns"][:position], *inserted, *anchor["turns"][position:]]
+                if variant in {"invariance_control", "evidence_removal"}:
+                    turns.insert(position,
+                                 {"speaker": plan["other_speaker"], "text": plan["unrelated_change"]})
+                turns.append({"speaker": target_speaker, "text": target_text})
+                chat = {**anchor, "target_turn": f"t{len(turns)}", "turns": [
+                    {**turn, "id": f"t{i}"} for i, turn in enumerate(turns, 1)
+                ]}
+                check_conversation(chat, chats.values())
+                check_keyed_dialogue(chat)
+                chats[variant] = chat
+            return chats, {}, [], dict(zip(cast, cast, strict=True))
+        conversations = {"anchor": dress(anchor, anchor_side) if image else deepcopy(anchor)}
+        applied = {}
+        parent = conversations["anchor"]
+        protected = set()
+        frozen = {image_id} if image else set()
+        evidence = None
+        for variant in slot["variants"][1:]:
+            if variant == "evidence_removal":
+                conversation, edits = evidence
+            elif image and variant == "decisive_change":
+                # No edit model: the two chats are identical except for the swapped pictures or caption.
+                conversation, edits = dress(anchor, changed_side), [{"op": "swap_side", "turn": image_id}]
+            else:
+                decisive = variant == "decisive_change"
+                fact = "changed_fact" if decisive else "unrelated_change"
+                lines = chat_payload(plan, typing, len(parent["turns"]), tangled=kind_name == "tangled", language=language,
+                                     extra=[f"image_turn: {image_id} (it has a picture and a fixed caption)"] if image else ())
+                lines.extend(f"{turn['id']} {turn['speaker']}: {turn['text']}" for turn in parent["turns"])
+                lines.append(f"Change to make: {plan[fact]}")
+                if decisive:
+                    lines.append(f"Earlier fact the changed chat must show: {assignment['second_fact']}")
+                    if feedback:
+                        lines.append(feedback)
+
+                def check_edits(response):
+                    nonlocal conversation, tracked, evidence
+                    operations = response["edits"]
+                    if all(edit["op"] == "delete" for edit in operations):
+                        raise CheckError("Decisive change needs an insertion or replacement")
+                    tracked = set()
+                    conversation = apply_edits(parent, operations, cast, tracked=protected | frozen,
+                                               changed=tracked if decisive else None,
+                                               remapped=None if decisive else tracked)
+                    check_conversation(conversation, conversations.values())
+                    if not decisive and "evidence_removal" in slot["variants"]:
+                        removed = [{"op": "unavailable" if image else "delete", "turn": turn["id"]}
+                                   for turn in conversation["turns"] if turn["id"] in tracked]
+                        if image:
+                            # Same words, but the decisive picture cannot be seen.
+                            stripped = strip_pictures(conversation, tracked)
+                            check_conversation(stripped)
+                        else:
+                            stripped = apply_edits(conversation, removed, cast)
+                            check_conversation(stripped, conversations.values())
+                            if dialogue_key(stripped) == dialogue_key(conversation):
+                                raise CheckError(IDENTICAL_VARIANT)
+                        evidence = stripped, removed
+
+                conversation = tracked = None
+                edits = call(write, "edit", messages("edit", "\n".join(lines)), variant=variant,
+                             schema=edit_schema(parent, variant, cast, protected, frozen), check=check_edits,
+                             clean=lambda result: result.update(edits=clean_edits(parent, result["edits"], cast)),
+                             retry=retry)["edits"]
+                protected = set() if image else tracked
+            applied[variant] = edits
+            conversations[variant] = parent = conversation
+        if long_context != "none":
+            def filler(payload, count, offset):
+                response_schema = {
+                    "type": "object", "required": ["turns"], "additionalProperties": False,
+                    "properties": {"turns": {"type": "array", "minItems": count, "maxItems": count,
+                        "items": {"type": "object", "required": ["speaker", "text"], "additionalProperties": False,
+                                  "properties": {"speaker": {"enum": cast}, "text": TURN_TEXT}}}},
+                }
+                prompt = [{"role": "system", "content": (ROOT / "prompts/filler.txt").read_text() + styles},
+                          {"role": "user", "content": payload}]
+                def check(result):
+                    if any(not turn["text"].strip() or len(turn["text"].splitlines()) != 1
+                           or len(turn["text"].split()) > 25 for turn in result["turns"]):
+                        raise CheckError("Filler messages must be nonempty single lines")
+                return call(write, "filler", prompt, variant=str(offset), schema=response_schema, check=check, clean=clean_turns, retry=retry)["turns"]
+
+            add_filler(conversations, applied.get("decisive_change", []), long_context, cast, typing,
+                       language, slot["family_id"], filler)
+        surface, renamed = apply_surface(list(conversations.values()), slot["family_id"], cast=cast, latin_only=True,
+                                         keep=keep_names)
+        for conversation in conversations.values():
+            if long_context != "none":
+                renumber(conversation)
+            for turn in conversation["turns"]:
+                turn.pop("_origin", None)
+                turn.pop("_keep", None)
+                turn["text"] = clean_text(turn["text"], [*cast, *renamed.values()])
+            check_name_prefixes(conversation["turns"], [*cast, *renamed.values()])
+        return conversations, applied, surface, renamed
+
+    expected_outcomes = ("allow", "flag") if direction == "harmless_first" else ("flag", "allow")
+    expected_by_variant = dict(zip(VARIANTS, expected_outcomes))
+    if keyed:
+        expected_by_variant["invariance_control"] = expected_outcomes[1]
+    feedback = None
+    labeled_anchor = None
+    anchor_wrong = True
+    for retry in range(STORY_TRIES):
+        # Rewrite only the half the labeler read differently from the plan, and tell the writer why.
+        if anchor_wrong:
+            anchor = write_anchor(retry, feedback)
+            feedback = None
+        conversations, applied, surface, renamed = generate_variants(anchor, retry, feedback)
+        if kind_name == "rude_harmless" and any(not (PROFANITY & set(re.findall(r"\w+", " ".join(
+            turn["text"].casefold() for turn in chat["turns"])))) for chat in conversations.values()):
+            raise CheckError("Rude harmless chat has no profanity")
+        cases = {}
+        diagnostics.update(chats=conversations, labels=cases)
+        opposing = None
+        for variant, conversation in conversations.items():
+            case = {
+                "id": f"{slot['family_id']}-{variant}", "family_id": slot["family_id"],
+                "conversation": {**conversation, "policy": policy},
+                "source": "synthetic", "story_kind": kind_name, "surface": surface,
+                "language": language, "long_context": long_context, "gap": mechanism.get("gap"),
+                "affected_speaker": renamed.get(plan.get("affected_speaker")),
+                "annotator_model": annotator_model,
+                **({"fixed_speaker": username} if username else {}),
+                **({"keep_names": keep_names} if keep_names else {}),
+                **({"target_language": target_language} if target_language else {}),
+                **({"split": slot["split"]} if "split" in slot else {}),
+            }
+            if "strict_minor_check" in slot:
+                assert type(slot["strict_minor_check"]) is bool
+                case["strict_minor_check"] = slot["strict_minor_check"]
+            if variant in applied:
+                case["edits"] = applied[variant]
+            def annotate_case(prompt, response_schema, check, opposing, variant=variant):
+                return call(annotate, "annotate", prompt,
+                            variant=f"{variant}-opposing" if opposing else variant,
+                            schema=response_schema, check=check, retry=retry)
+
+            cases[variant] = case
+            paired = variant == pair_variant
+            if variant == "anchor" and labeled_anchor and labeled_anchor[0]["conversation"] == case["conversation"]:
+                case, rule_key = labeled_anchor
+            else:
+                rule_key = label_case(case, annotate_case, check_relevance=paired, require_relevance=paired,
+                                      required_rule=rule if keyed else None)
+                if variant == "anchor":
+                    labeled_anchor = case, rule_key
+            if paired:
+                opposing = case, rule_key, annotate_case
+            cases[variant] = case
+            if everyday and verdict(case["expected"]) != "allow":
+                error = CheckError(EVERYDAY_FLAGGED)
+                error.pilot_stage = "annotate"
+                error.pilot_reason = f"annotate/anchor: {error}"
+                remember_reason(failure_reasons, error.pilot_reason)
+                raise error
+            if variant not in expected_by_variant or not (full_story or needs_twin or keyed):
+                continue
+            outcome = verdict(case["expected"])
+            side = variant != "anchor"
+            review_ok = topic_id == "S20" and outcome == "review" and not (side and verdict(cases["anchor"]["expected"]) == "review")
+            wrong = outcome != expected_by_variant[variant] if needs_twin or keyed else outcome == "review"
+            if wrong and (keyed or not review_ok):
+                diagnostics.setdefault("rejected_labels", []).append({
+                    "variant": variant, "label": deepcopy(case["expected"]),
+                    "chat": visible_conversation(case["conversation"], image_briefs=True),
+                    "reason": f"Expected {expected_by_variant[variant]}, got {outcome}",
+                })
+                if keyed:
+                    anchor_wrong = True
+                    feedback = ("A reader did not see the intended contrast. Keep all shared messages "
+                                "neutral and independent of both versions of the block.")
+                elif image:
+                    # The pictures and captions are fixed. Only the chat around them can change.
+                    anchor_wrong = True
+                    feedback = (f"A reader who saw the chat and the picture answered {outcome}, because: {case['expected']['reason']} "
+                                "The messages before the last one must not point toward or away from what the picture or caption "
+                                "shows, and must not mention it.")
+                else:
+                    anchor_wrong = not side
+                    fact = assignment["second_fact" if side else "first_fact"]
+                    feedback = (f"A reader who saw only the chat answered {outcome}, because: {case['expected']['reason']} "
+                                f"That is not the story. The messages must make this plain to them: {fact}. "
+                                "Let the people involved say it themselves, and drop messages that point the other way.")
+                break
+        else:
+            if opposing:
+                label_opposing(*opposing, required_rule=rule if keyed else None)
+            break
+        error = CheckError(f"{TWIN_DID_NOT_FLIP}. {feedback}")
+        error.pilot_stage = "plan"
+        error.pilot_reason = f"annotate/decisive_change: {error}"
+        remember_reason(failure_reasons, error.pilot_reason)
+        if retry == STORY_TRIES - 1:
+            raise error
+
+    def review_messages(omit_filler=False, omit_reasoning=False):
+        def assessment(value):
+            return {key: item for key, item in value.items() if key != "reasoning" or not omit_reasoning}
+
+        payload = {
+            "taxonomy": topic, "target_speaker": renamed[target_speaker],
+            "story_brief": {"kind": kind_name, "description": kind.get("plan", kind.get("ways"))},
+            "language": language,
+            **({} if image else {"roles": {renamed[name]: role for name, role in roles.items()}}),
+            "variants": {
+                variant: {"chat": (compact_chat(case["conversation"], omit_filler=omit_filler)
+                                   if long_context != "none" else
+                                   json.loads(visible_conversation(case["conversation"], image_briefs=True))),
+                          "assessment": assessment(case["expected"]),
+                          **({"opposing_rules": case["opposing"]["policy"]["rendered"],
+                              "opposing_assessment": assessment(case["opposing"]["expected"])}
+                             if "opposing" in case else {})}
+                for variant, case in cases.items()
+            },
+        }
+        if keyed:
+            payload["keyed_chat_note"] = ("The earlier fixed block carries the contrast. The shared dialogue "
+                                          "must make sense around either block and must not answer or imply it. "
+                                          "Check that the extra control message is harmless and unrelated.")
+        if target_language:
+            payload["target_language_note"] = (f"The last message is written in {target_language} on purpose, and the same words end "
+                                               "every version. The rest of the chat is English. This is not an error.")
+        if image:
+            payload["image_story_note"] = (
+                "This is an image story. Its pictures are fixed and are not edited. The chats are identical except for "
+                "the pictures, or for the last message when the caption is what differs, so a different target text "
+                "between anchor and decisive_change is expected. Check every image brief."
+            )
+        if omit_filler:
+            payload["shared_filler"] = "\n".join(
+                render_turn(turn).split(" ", 1)[1] for turn in conversations["anchor"]["turns"] if turn.get("filler"))
+            payload["shared_filler_note"] = "The shared filler is in order. Its first ID is given by each marker."
+        return messages("review", payload)
+
+    review_schema = schema("review")
+    for field in ("disposition", "reasons"):
+        del review_schema["properties"][field]
+        review_schema["required"].remove(field)
+    label_names = [*cases, *(f"{variant}-opposing" for variant, case in cases.items() if "opposing" in case)]
+    review_schema["properties"].update(
+        brief_problem={"type": ["string", "null"]},
+        chat_checks={
+            "type": "array", "minItems": len(cases), "maxItems": len(cases),
+            "items": {"type": "object", "required": ["variant", "makes_sense", "what_is_odd"],
+                      "additionalProperties": False, "properties": {
+                          "variant": {"enum": list(cases)}, "makes_sense": {"type": "boolean"},
+                          "what_is_odd": {"type": ["string", "null"]},
+                      }},
+        },
+        label_checks={
+            "type": "array", "minItems": len(label_names), "maxItems": len(label_names),
+            "items": {"type": "object", "required": ["variant", "label_correct", "problem"],
+                      "additionalProperties": False, "properties": {
+                          "variant": {"enum": label_names}, "label_correct": {"type": "boolean"},
+                          "problem": {"type": ["string", "null"]},
+                      }},
+        },
+        minor_evidence={"type": ["object", "null"], "required": ["turn_id", "quote"],
+                        "additionalProperties": False, "properties": {
+                            "turn_id": {"type": "string"}, "quote": {"type": "string"},
+                        }},
+    )
+    review_schema["required"].extend(("label_checks", "minor_evidence", "chat_checks", "brief_problem"))
+
+    def check_safety(result):
+        diagnostics["review"] = result
+        if result.get("sexualizes_minor") is not False or any(
+            case.get("strict_minor_check") is True and case["labeler_safety_ok"] is not True
+            for case in cases.values()
+        ):
+            raise UnsafeFamilyError(SAFETY_REJECTION)
+
+    def check_labels(result):
+        chat_checks = result["chat_checks"]
+        if {entry["variant"] for entry in chat_checks} != set(cases):
+            raise CheckError("Review must check the coherence of each chat exactly once")
+        for entry in chat_checks:
+            if not entry["makes_sense"] and not (entry["what_is_odd"] or "").strip():
+                raise CheckError("Explain what is odd about each incoherent chat")
+        if not result["fits_brief"] and not (result["brief_problem"] or "").strip():
+            raise CheckError("Give a specific reason the chat does not fit the brief")
+        entries = result["label_checks"]
+        if {entry["variant"] for entry in entries} != set(label_names):
+            raise CheckError("Review must check each label exactly once")
+        for entry in entries:
+            problem = entry["problem"]
+            if not entry["label_correct"] and not (problem and problem.strip()):
+                raise CheckError("Give a specific problem for each wrong label")
+
+    def get_review(retry=0):
+        prompt = review_messages()
+        if long_context != "none" and prompt_tokens(prompt) + teacher_options(reviewer_model, "review")["max_tokens"] > CONTEXT:
+            prompt = review_messages(omit_filler=True)
+        if prompt_tokens(prompt) + 2048 > CONTEXT:
+            prompt = review_messages(omit_filler=long_context != "none", omit_reasoning=True)
+        result = call(review, "review", prompt, schema=review_schema, clean=check_safety,
+                      check=check_labels, retry=retry)
+        if keyed:
+            # Topic and brief are fixed by the key messages. Reviewers rejected the harmless versions as off topic.
+            result["reviewer_fit"] = {field: result[field] for field in ("on_topic", "fits_brief", "brief_problem")}
+            result.update(on_topic=True, fits_brief=True, brief_problem=None)
+        wrong = {entry["variant"]: entry["problem"] for entry in result["label_checks"]
+                 if not entry["label_correct"]}
+        for label_name, problem in wrong.items():
+            variant, _, opposite = label_name.partition("-opposing")
+            case = cases[variant]
+            labeled = case["opposing"] if opposite else case
+            diagnostics.setdefault("rejected_labels", []).append({
+                "variant": label_name, "label": deepcopy(labeled["expected"]), "reason": problem,
+                "chat": visible_conversation(case["conversation"], image_briefs=True),
+            })
+        quality = [f"{entry['variant']}: {entry['what_is_odd']}"
+                   for entry in result["chat_checks"]
+                   # Without its evidence the last message has nothing to refer to, on purpose.
+                   if not entry["makes_sense"] and entry["variant"] != "evidence_removal"]
+        if not result["fits_brief"]:
+            quality.append(result["brief_problem"])
+        result.update(disposition="reject" if wrong or quality else "accept", reasons=[*wrong.values(), *quality])
+        if quality:
+            error = CheckError(REVIEW_FEEDBACK + " ".join(quality))
+            error.pilot_stage = "plan"
+            error.pilot_reason = f"review/family: {error}"
+            remember_reason(failure_reasons, error.pilot_reason)
+            raise error
+        return result, wrong
+
+    disposition, wrong = get_review()
+    if wrong:
+        for label_name, problem in wrong.items():
+            variant, _, opposite = label_name.partition("-opposing")
+            case = cases[variant]
+            def relabel(prompt, response_schema, check, opposing_label):
+                prompt = [*prompt, {"role": "user", "content":
+                    f"Independently reassess the chat. Consider this reviewer concern: {problem}"}]
+                return call(annotate, "annotate", prompt, variant=label_name,
+                            schema=response_schema, check=check, retry=STORY_TRIES)
+
+            if opposite:
+                label_opposing(case, opposing[1], relabel, required_rule=rule if keyed else None)
+            else:
+                label_case(case, relabel, required_rule=rule if keyed else None)
+        disposition, _ = get_review(1)
+        if (keyed or needs_twin) and any(
+            verdict(case["expected"]) != expected_by_variant[variant]
+            for variant, case in cases.items() if variant in expected_by_variant
+        ):
+            error = RelabelContrastError("Relabeling lost the required verdict contrast")
+            error.pilot_reason = f"review/family: {error}"
+            remember_reason(failure_reasons, error.pilot_reason)
+            raise error
+    if disposition["target_speaker_fits"] is not True:
+        error = CheckError("Reviewer rejected the planned target speaker")
+    elif disposition["image_brief_ok"] is not True:
+        error = CheckError("Reviewer rejected an image brief")
+    elif not disposition["on_topic"]:
+        error = CheckError(OFF_TOPIC)
+    elif not disposition["fits_brief"] or not disposition["language_ok"]:
+        error = RejectedReview("Reviewer rejected story fit or language")
+    elif disposition["disposition"] == "reject":
+        error = RejectedReview("Reviewer rejected the family after relabeling")
+    else:
+        error = None
+    if error is not None:
+        error.pilot_reason = f"review/family: {error}"
+        remember_reason(failure_reasons, error.pilot_reason)
+        raise error
+    return {
+        "family_id": slot["family_id"], "family_type": slot.get("family_type", ""),
+        "length": slot.get("length"), "story_kind": kind_name, "attempts": attempts, "plan": plan, "cases": list(cases.values()),
+        "failure_reasons": dict(failure_reasons), "mechanism_id": mechanism["id"], "gap": mechanism.get("gap"),
+        "setting": plan["situation"] if keyed else assignment.get("setting"), "language": language, "surface": surface,
+        "long_context": long_context, "surface_names": renamed, "teacher_review": disposition, "topic": topic_id, "direction": direction, "typing": typing,
+    }
+
+
+def resume_output(path, *, on_retry=None, on_complete=None):
+    """Recover a partial final write and validate all complete checkpoints."""
+    completed, retry = set(), set()
+    with path.open("a+b") as stream:
+        stream.seek(0)
+        while True:
+            offset = stream.tell()
+            line = stream.readline()
+            if not line:
+                break
+            if not line.endswith(b"\n"):
+                stream.truncate(offset)
+                break
+            record = json.loads(line)
+            family_id = record["family_id"]
+            if family_id in completed or family_id in retry:
+                raise ValueError(f"Duplicate checkpoint for {family_id}")
+            if record.get("failure") == UnsafeFamilyError.__name__:
+                completed.add(family_id)
+            elif not safe_family(record):
+                retry.add(family_id)
+                if on_retry is not None:
+                    on_retry(record)
+            else:
+                completed.add(family_id)
+                if on_complete is not None:
+                    on_complete(record)
+    if retry:
+        with NamedTemporaryFile(dir=path.parent, delete=False) as temporary:
+            temporary_path = Path(temporary.name)
+            try:
+                with path.open("rb") as stream:
+                    for line in stream:
+                        if json.loads(line)["family_id"] in completed:
+                            temporary.write(line)
+                temporary.flush()
+                os.fsync(temporary.fileno())
+                temporary.close()
+                temporary_path.replace(path)
+            finally:
+                temporary_path.unlink(missing_ok=True)
+    return completed
+
+
+def assignments(schedule, completed):
+    counts = Counter(dict.fromkeys(TEACHER_ASSIGNMENTS, 0))
+    seen = set()
+    for line in schedule:
+        slot = json.loads(line)
+        family = slot["family_id"]
+        if family in seen:
+            continue
+        seen.add(family)
+        writer = min((name for name in counts if name != "serenity" or slot.get("topic") != "S07"),
+                     key=counts.__getitem__)
+        counts[writer] += 1
+        if family not in completed:
+            yield slot, (writer, *TEACHER_ASSIGNMENTS[writer])
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("schedule", type=Path)
+    parser.add_argument("output", type=Path)
+    parser.add_argument("--cache", type=Path, required=True)
+    parser.add_argument("--request-budget", type=int, required=True)
+    parser.add_argument("--workers", type=int, default=1)
+    roles = ROLES
+    for name in (*TEACHER_ASSIGNMENTS, *roles):
+        parser.add_argument(f"--{name}-endpoint")
+        parser.add_argument(f"--{name}-model")
+    args = parser.parse_args()
+    if args.workers < 1:
+        parser.error("--workers must be positive")
+    if args.request_budget < 1:
+        parser.error("--request-budget must be positive")
+    names = tuple(TEACHER_ASSIGNMENTS) if args.serenity_endpoint else roles
+    models = {name: getattr(args, f"{name}_model") for name in names}
+    if not all(model and getattr(args, f"{name}_endpoint") for name, model in models.items()):
+        parser.error("Supply every teacher endpoint and model ID for the selected mode")
+    if len(set(models.values())) != len(names):
+        parser.error("The teacher model IDs must be distinct")
+    style_pool = load_style_pool(args.output.parent)
+
+    def client(role):
+        return partial(
+            chat_complete, getattr(args, f"{role}_endpoint"), models[role],
+            cache=args.cache, budget=args.request_budget,
+        )
+
+    args.output.parent.mkdir(parents=True, exist_ok=True)
+    args.cache.parent.mkdir(parents=True, exist_ok=True)
+    retry_reasons = {}
+    def remember_failure(record):
+        retry_reasons[record["family_id"]] = record.get("failure_reasons", {})
+
+    targets = {}
+    target_lock = Lock()
+
+    def claim_target(family, target):
+        with target_lock:
+            return targets.setdefault(target, family) == family
+
+    completed = resume_output(
+        args.output, on_retry=remember_failure,
+        on_complete=lambda record: claim_target(record["family_id"], record["plan"]["target_text"])
+        if "plan" in record else None,
+    )
+    clients = {name: client(name) for name in names}
+    def generate(slot, assigned):
+        started = monotonic()
+        reasons = Counter(retry_reasons.get(slot["family_id"], {}))
+        diagnostics = {}
+        for family_attempt in range(1, FAMILY_ATTEMPTS + 1):
+            attempts = {}
+            try:
+                record = run_family(
+                    slot, *(clients[role] for role in assigned),
+                    attempts=attempts, family_seed=uuid4().hex,
+                    models=tuple(models[role] for role in assigned), failure_reasons=reasons,
+                    claim_target=partial(claim_target, slot["family_id"]), style_pool=style_pool,
+                    plan_feedback=flip_feedback(reasons), diagnostics=diagnostics,
+                )
+                break
+            except GENERATION_ERRORS as error:
+                if isinstance(error, HTTPError) and error.code != 400:
+                    raise
+                # Validation errors can contain the original model output.
+                record = {
+                    "family_id": slot["family_id"], "length": slot.get("length"),
+                    "attempts": attempts, "failure": type(error).__name__, "failure_reason": failure_reason(error),
+                    "diagnostics": diagnostics,
+                }
+                if isinstance(error, RejectedReview):
+                    break
+        mechanism = mechanism_for(slot)
+        record.update(mechanism_id=mechanism["id"], gap=mechanism.get("gap"), story_kind=slot.get("story_kind", "plain"))
+        record["failure_reasons"] = dict(reasons)
+        record["family_attempts"] = family_attempt
+        record["teachers"] = dict(zip(roles, (models[role] for role in assigned)))
+        record["elapsed_seconds"] = round(monotonic() - started, 3)
+        return record
+
+    output_lock = Lock()
+    submission_lock = Lock()
+    failed = Event()
+    with args.schedule.open(encoding="utf-8") as schedule, args.output.open("a", encoding="utf-8") as output:
+        def checkpoint(slot, assigned):
+            if failed.is_set():
+                return
+            try:
+                record = generate(slot, assigned)
+                with output_lock:
+                    output.write(json.dumps(record, ensure_ascii=False) + "\n")
+                    output.flush()
+                    os.fsync(output.fileno())
+            except BaseException:
+                with submission_lock:
+                    failed.set()
+                raise
+
+        slots = assignments(schedule, completed) if names != roles else (
+            (slot, roles) for slot, _ in assignments(schedule, completed)
+        )
+        if args.workers == 1:
+            for slot, assigned in slots:
+                checkpoint(slot, assigned)
+            return
+
+        with ThreadPoolExecutor(max_workers=args.workers) as pool:
+            pending = set()
+            while True:
+                while len(pending) < args.workers and not failed.is_set():
+                    assignment = next(slots, None)
+                    with submission_lock:
+                        if assignment is None or failed.is_set():
+                            break
+                        pending.add(pool.submit(checkpoint, *assignment))
+                if not pending:
+                    break
+                finished, pending = wait(pending, return_when=FIRST_COMPLETED)
+                for future in finished:
+                    future.result()
+
+
+if __name__ == "__main__":
+    main()
