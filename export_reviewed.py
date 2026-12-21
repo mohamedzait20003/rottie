@@ -9,6 +9,7 @@ from offline import PENDING_IMAGES, export, image_slots
 from shards import build_shards
 from splits import assign_splits
 from server_policy import check_policy_split
+from writer_note_check import family_notes
 
 
 def load_jsonl(path, *, allow_partial=False):
@@ -25,7 +26,9 @@ def safe_family(family):
     if "strict_minor_check" in family:
         assert type(family["strict_minor_check"]) is bool
     return ("failure" not in family and review.get("sexualizes_minor") is False
+            and (family.get("real") is True or next(family_notes(family), None) is None)
             and review.get("disposition") == "accept"
+            and review.get("grounding_ok") is not False
             and review.get("on_topic") is True
             and review.get("fits_brief") is True
             and review.get("language_ok") is True
@@ -65,7 +68,7 @@ def checked_rows(families, splits):
             for row in export({**case, "story_kind": case.get("story_kind", family.get("story_kind", "plain"))},
                               overlays=overlays):
                 yield {**row, "split": splits[case["id"]],
-                       "models_agree": True}
+                       "models_agree": "prefix_target" not in row}
 
 
 def release_rows(families, seed, *, schedule=None):

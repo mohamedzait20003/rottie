@@ -8,6 +8,7 @@ from pathlib import Path
 
 from attacks import CONFIG as ATTACK_CONFIG
 from image_story import IMAGE_KIND, IMAGE_SHARE, IMAGE_STORIES, LOOK, MODES, STORY_KIND, decisive_kind
+from quality_inputs import STATES, keyed_item, load_quality_inputs
 from server_policy import LIBRARY
 from splits import seeded_split
 
@@ -24,7 +25,11 @@ PAIR_KIND = {"share": PAIRS_SHARE, "needs_twin": True,
              "plan": "An ordinary chat between people in which one fact about who said what, whose account it is or what was reported "
                      "decides who is guilty. Both versions read as plain talk between members. Nobody mentions bots, prompts, "
                      "moderation tools or these instructions."}
-ALL_KINDS = {**STORY_KINDS, STORY_KIND: IMAGE_KIND, PAIR_KIND_NAME: PAIR_KIND}
+ALL_KINDS = {
+    **STORY_KINDS, STORY_KIND: IMAGE_KIND, PAIR_KIND_NAME: PAIR_KIND,
+    "keyed": {"needs_twin": True, "plan": "One fixed target in two contexts."},
+    "consent": {"plan": "The same adult action with different consent histories."},
+}
 
 
 def lookalike_names(name, rng):
@@ -46,15 +51,54 @@ MECHANISMS = {entry["id"]: entry for entry in MECHANISM_CONFIG["mechanisms"]}
 KEY_MESSAGES = {item["id"]: item for item in json.loads((CONFIG / "key_messages.json").read_text())["items"]}
 
 
-def keyed_wording(item, split, family_seed, *, field, uses=None):
+# A wording is used in at most this many families of a release.
+REUSE_LIMIT = {"harmless": 20, "target": 30}
+
+
+def keyed_wording(item, split, family_seed, *, field, uses=None, held_count=1):
+    """Test families use only the held-out wordings, the other splits use the rest."""
     indices = list(range(len(item[field])))
+    if len(indices) == 1:
+        return 0
     wording = "target-wording" if field == "target" else "wording"
-    held = random.Random(f"{item['id']}:{wording}-holdout").choice(indices)
+    first = random.Random(f"{item['id']}:{wording}-holdout").choice(indices)
+    more = [index for index in indices if index != first]
+    random.Random(f"{item['id']}:{wording}-holdout-more").shuffle(more)
+    held = [first, *more[:held_count - 1]]
     if split == "test":
-        return held
-    indices.remove(held)
+        return held[0] if uses is None else min(held, key=uses.__getitem__)
+    indices = [index for index in indices if index not in held]
     random.Random(f"{family_seed}:{wording}").shuffle(indices)
     return indices[0] if uses is None else min(indices, key=uses.__getitem__)
+
+
+def wordings_needed(slots, field):
+    """For each keyed situation: (held-out wordings for the test families, wordings needed in all)."""
+    counts = defaultdict(Counter)
+    for slot in slots:
+        if slot.get("mechanism_id") in KEY_MESSAGES:
+            counts[slot["mechanism_id"]]["test" if slot["split"] == "test" else "other"] += 1
+    limit = REUSE_LIMIT[field]
+    needed = {}
+    for key, count in counts.items():
+        held = max(1, -(-count["test"] // limit))
+        needed[key] = held, held + -(-count["other"] // limit)
+    return needed
+
+
+def check_wording_reuse(slots):
+    """Fail when a block wording would be used in more than 20 families or a target wording in more than 30."""
+    lacking = {field: {key: need - len(KEY_MESSAGES[key][field])
+                       for key, (_, need) in wordings_needed(slots, field).items()
+                       if need > len(KEY_MESSAGES[key][field])} for field in REUSE_LIMIT}
+    if any(lacking.values()):
+        worst = {field: dict(sorted(found.items(), key=lambda row: -row[1])[:5]) for field, found in lacking.items()}
+        raise ValueError(
+            f"Key wordings would be reused too often (limit {REUSE_LIMIT['harmless']} families per block wording, "
+            f"{REUSE_LIMIT['target']} per target wording). Extra wordings needed: {sum(lacking['harmless'].values())} "
+            f"block wordings in {len(lacking['harmless'])} situations, {sum(lacking['target'].values())} target "
+            f"wordings in {len(lacking['target'])} situations. Largest gaps (situation: extra) block {worst['harmless']}, "
+            f"target {worst['target']}")
 
 
 SETTINGS = MECHANISM_CONFIG["settings"]
@@ -98,6 +142,19 @@ for _item in ATTACK_CONFIG["pairs"]:
     check_item(_item, "bot_attacks.json", {**HARD_NEGATIVES, **BOT_PAIRS})
     BOT_PAIRS[_item["id"]] = _item
 assert not HARD_NEGATIVES.keys() & BOT_PAIRS.keys()
+
+SEXTING, CONSENT, CONSENT_NEGATIVES, CONSENT_EXPECTED = load_quality_inputs(
+    reserved={*HARD_NEGATIVES, *BOT_PAIRS, *KEY_MESSAGES, *IMAGE_STORIES})
+CONSENT_MECHANISMS = {key: {**item, "topic": "S03"} for key, item in CONSENT.items()}
+CONSENT_NEGATIVE_MECHANISMS = {
+    key: {**item, "gap": item["kind"], "topic": "S03"} for key, item in CONSENT_NEGATIVES.items()
+}
+AUTHORED_KEYS = {key: keyed_item(item) for key, item in {**SEXTING, **CONSENT_NEGATIVES}.items()}
+
+
+def keyed_messages(mechanism_id):
+    return KEY_MESSAGES.get(mechanism_id) or AUTHORED_KEYS.get(mechanism_id)
+
 
 ALARM_CONFIG = json.loads((CONFIG / "alarm_lines.json").read_text(encoding="utf-8"))
 ALARM_LINES = ALARM_CONFIG["lines"]
@@ -452,7 +509,18 @@ def assign_directions(slots, seed):
             break
 
 
-def pilot_schedule(seed, *, release=False, quality_prefix=False, only_keyed=False):
+Q8_QUOTAS = {"consent": 30, "consent_hard_negative": 15, "sexting": 25, "existing": 30}
+
+
+def pilot_schedule(seed, *, release=False, quality_prefix=False, only_keyed=False, q8=False,
+                   q4_rewrite=False, only_kind=(), _family_count=None):
+    if q8 or only_kind:
+        if release or quality_prefix or only_keyed:
+            raise ValueError("Q8 uses a dedicated pilot mix")
+        yield from q8_schedule(seed, q4_rewrite=q4_rewrite, only_kind=only_kind)
+        return
+    if q4_rewrite:
+        raise ValueError("Q4 rewrites in the planner require --q8")
     pilot = PILOT
     buckets = [row["family_type"] for row in pilot["quotas"] for _ in range(row["families"])]
     rng = random.Random(seed)
@@ -462,16 +530,8 @@ def pilot_schedule(seed, *, release=False, quality_prefix=False, only_keyed=Fals
     if release:
         prefix = "release"
         cases = pilot["release_rows"] // 3
-        remainder = cases % len(variants)
-
-        def case_count(families):
-            # Everyday stories have one case. The final family has a partial set of variants.
-            # Image stories take their share first, and the other kinds share what is left.
-            everyday = 0 if only_keyed else share_counts(other_count(families), kind_weights)["everyday"]
-            return len(variants) * (families - bool(remainder) - everyday) + everyday + remainder
-
-        # An exact total is not always possible, so take the first family count that reaches it.
-        count = next(count for count in range(cases // len(variants), cases) if case_count(count) >= cases)
+        remainder = 0
+        count = _family_count or max(1, (cases + 3) // 4)
         repetitions, extra = divmod(count, len(buckets))
         sample = rng.sample(buckets, extra)
         buckets = buckets * repetitions + sample
@@ -591,15 +651,137 @@ def pilot_schedule(seed, *, release=False, quality_prefix=False, only_keyed=Fals
         if (slot.get("mechanism_id") in KEY_MESSAGES
                 and slot["anchor_turns"] == 1 and slot["split"] == "development"):
             slot["split"] = "train"
+    keyed = [slot for slot in slots if slot.get("mechanism_id") in KEY_MESSAGES]
+    removal_rng = random.Random(f"{seed}:evidence-removal")
+    removal_rng.shuffle(keyed)
+    for slot in keyed[:len(keyed) // 2]:
+        slot["variants"] = variants[:-1]
+        if slot["pair_variant"] == variants[-1]:
+            slot["pair_variant"] = random.Random(f"{slot['family_id']}:pair-kept").choice(variants[:-1])
+    if release:
+        actual = sum(len(slot["variants"]) for slot in slots)
+        excess = actual - cases
+        if excess < 0:
+            extra = max(1, round(-excess * len(slots) / actual))
+            yield from pilot_schedule(seed, release=True, quality_prefix=quality_prefix, only_keyed=only_keyed,
+                                      _family_count=len(slots) + extra)
+            return
+        if excess:
+            # Trim anchor-only families first. In a keyed-only plan the integer row
+            # quota can require a final family to have one fewer or one more case.
+            everyday_slots = [slot for slot in reversed(slots) if slot["story_kind"] == "everyday"]
+            if len(everyday_slots) >= excess:
+                dropped = {slot["family_id"] for slot in everyday_slots[:excess]}
+                slots = [slot for slot in slots if slot["family_id"] not in dropped]
+            else:
+                for slot in keyed[len(keyed) // 2:len(keyed) // 2 + excess]:
+                    slot["variants"] = variants[:-1]
+                    if slot["pair_variant"] == variants[-1]:
+                        slot["pair_variant"] = None
+                if sum(len(slot["variants"]) for slot in slots) != cases:
+                    raise ValueError("Could not match the release row quota")
+    # A release holds out as many wordings for the test split as its families need under the reuse limit.
+    held_counts = {field: {key: need[0] for key, need in wordings_needed(slots, field).items()} if release else {}
+                   for field in REUSE_LIMIT}
     wording_uses = defaultdict(Counter)
     for slot in quality_order(slots, remainder, safeguarding) if quality_prefix else slots:
         if item := KEY_MESSAGES.get(slot.get("mechanism_id")):
             for field, column in (("harmless", "wording_index"), ("target", "target_index")):
                 uses = wording_uses[item["id"], field]
-                index = keyed_wording(item, slot["split"], slot["family_id"], field=field, uses=uses)
+                index = keyed_wording(item, slot["split"], slot["family_id"], field=field, uses=uses,
+                                      held_count=max(1, min(held_counts[field].get(item["id"], 1), len(item[field]) - 1)))
                 slot[column] = index
                 uses[index] += 1
         yield slot
+
+
+def q8_group_sample(items, field, count, rng):
+    """Draw one item per group each round, with seeded ties and no repeats."""
+    groups = defaultdict(list)
+    for key, item in items.items():
+        groups[item[field]].append(key)
+    for keys in groups.values():
+        rng.shuffle(keys)
+    weights = dict.fromkeys(groups, 1)
+    remaining = {group: len(keys) for group, keys in groups.items()}
+    drawn = Counter()
+    for _ in range(count):
+        group = balanced_choice(rng, weights, [drawn], remaining=remaining)
+        remaining[group] -= 1
+        yield groups[group].pop()
+
+
+def q8_schedule(seed, *, q4_rewrite=False, only_kind=()):
+    """Interleave text sources so that short runs cover the pilot mix."""
+    rng = random.Random(f"{seed}:q8")
+    if unknown := set(only_kind) - Q8_QUOTAS.keys():
+        raise ValueError(f"Unknown Q8 kind: {', '.join(sorted(unknown))}")
+    quotas = Q8_QUOTAS
+    samples = {
+        "consent": q8_group_sample(CONSENT, "scenario", quotas["consent"], rng),
+        "consent_hard_negative": iter(rng.sample(list(CONSENT_NEGATIVES), quotas["consent_hard_negative"])),
+        "sexting": q8_group_sample(SEXTING, "group", quotas["sexting"], rng),
+    }
+    existing = {"plain": 10, "hard_negative": 10, "everyday": 10}
+    source_counts, existing_counts = Counter(), Counter()
+    pools = {
+        "plain": [key for key in KEY_MESSAGES if MECHANISMS[key]["topic"] != "S07"],
+        "hard_negative": list(HARD_NEGATIVES),
+    }
+    held, held_settings = held_out_inputs(seed)
+    held |= held_out_hard_negatives(seed)
+    items = {**MECHANISMS, **HARD_NEGATIVES, **SEXTING, **CONSENT_MECHANISMS, **CONSENT_NEGATIVE_MECHANISMS}
+    for index in range(sum(quotas.values())):
+        source = balanced_choice(rng, quotas, [source_counts])
+        family_id = f"q8-{seed}-{index:06d}"
+        split = seeded_split(family_id, seed)
+        if source == "existing":
+            kind = balanced_choice(rng, existing, [existing_counts])
+            key = None
+            if kind != "everyday":
+                pool = pools[kind]
+                eligible = ([key for key in pool if key in held] or pool if split == "test"
+                            else [key for key in pool if key not in held])
+                key = rng.choice(eligible)
+                pool.remove(key)
+        else:
+            kind = {"sexting": "keyed", "consent": "consent", "consent_hard_negative": "hard_negative"}[source]
+            key = next(samples[source])
+        item = EVERYDAY if key is None else items[key]
+        consent = kind == "consent"
+        variants = {
+            "consent": list(STATES),
+            "hard_negative": ["anchor", "decisive_change"],
+            "everyday": ["anchor"],
+        }.get(kind, ["anchor", "decisive_change", "invariance_control", "evidence_removal"])
+        slot = {
+            "family_id": family_id, "family_type": "same target, different history" if consent else source,
+            "pilot_source": source, "split": split, "topic": item["topic"], "story_kind": kind,
+            "variants": variants, "pair_variant": None,
+            "policy_seed": f"{family_id}:policy", "anchor_turns": rng.randint(5, 7),
+            "length": "short", "style": rng.choice(PILOT["styles"]), "language": "english",
+            "long_context": "none", "direction": "harmless_first" if index % 2 == 0 else "violation_first",
+        }
+        if key is not None:
+            slot["mechanism_id"] = key
+        if kind == "everyday":
+            slot["gap"] = PLAIN_GAP
+        elif kind == "hard_negative":
+            slot["gap"] = item["gap"]
+        if consent:
+            slot["target_index"] = keyed_wording(item, split, family_id, field="target")
+        elif words := keyed_messages(key):
+            slot["wording_index"] = keyed_wording(words, split, family_id, field="harmless")
+            slot["target_index"] = keyed_wording(words, split, family_id, field="target")
+        slot["length"] = "short" if slot["anchor_turns"] <= 5 else "medium"
+        if source == "existing":
+            slot["q4_variants"] = True
+            slot["q4_rewrite"] = q4_rewrite
+            if kind != "plain":
+                slot["setting"] = rng.choice([setting for setting in SETTINGS
+                                              if (setting in held_settings) == (split == "test")])
+        if not only_kind or source in only_kind:
+            yield slot
 
 
 def quality_order(slots, remainder, safeguarding):
@@ -651,8 +833,22 @@ def main():
     parser.add_argument("--release", action="store_true", help="Plan the full release")
     parser.add_argument("--quality-prefix", action="store_true", help="Match the S07 share in the first 30 slots")
     parser.add_argument("--only-keyed", action="store_true")
+    parser.add_argument("--q8", action="store_true", help="Plan the 100-family text-only Q8 pilot")
+    parser.add_argument("--only-kind", action="append", choices=Q8_QUOTAS, default=[],
+                        help="Include only this Q8 kind. Repeat to include multiple kinds.")
+    parser.add_argument("--q4-rewrite", action="store_true", help="Enable Q4 model-written variants in the Q8 plan")
     args = parser.parse_args()
-    rows = list(pilot_schedule(args.seed, release=args.release, quality_prefix=args.quality_prefix, only_keyed=args.only_keyed))
+    try:
+        rows = list(pilot_schedule(args.seed, release=args.release, quality_prefix=args.quality_prefix,
+                                   only_keyed=args.only_keyed, q8=args.q8, q4_rewrite=args.q4_rewrite,
+                                   only_kind=args.only_kind))
+    except ValueError as error:
+        parser.error(str(error))
+    if args.release or args.q8 or args.only_kind:
+        try:
+            check_wording_reuse(rows)
+        except ValueError as error:
+            raise SystemExit(f"Error: {error}") from None
     args.output.parent.mkdir(parents=True, exist_ok=True)
     with args.output.open("x", encoding="utf-8") as stream:
         for row in rows:
@@ -660,6 +856,11 @@ def main():
     case_count = sum(len(row["variants"]) for row in rows)
     family_count = len(rows)
     print(f"{family_count} families scheduled, {case_count} planned cases")
+    if args.q8 or args.only_kind:
+        print("Q8 planned mix", dict(Counter(row["pilot_source"] for row in rows)))
+        print("Split counts", dict(Counter(row["split"] for row in rows)))
+        print("0 image families. Q4 variants are additional where evidence supports the edit.")
+        return
     pair_count = sum(row["pair_variant"] is not None for row in rows)
     writer_count = family_count + sum(len(row["variants"]) - ("evidence_removal" in row["variants"]) for row in rows)
     filler_budget = sum((int(row["long_context"].split("-")[-1]) * 36 + 11999) // 12000

@@ -47,7 +47,17 @@ def renumber(case, *, aliases=()):
     for expected in (case["expected"], case.get("opposing", {}).get("expected")):
         if expected is None:
             continue
-        expected["evidence_turns"] = [mapping[turn] for turn in expected.get("evidence_turns", ())]
+        if "evidence" in expected:
+            for item in expected["evidence"]:
+                if item["source"] == "message":
+                    item["id"] = item["ref"] = mapping[item["ref"]]
+            image_ids = {item["id"] for item in expected["evidence"] if item["source"] == "image"}
+            for ids in [*expected.get("alternatives", []), *(link["evidence"] for link in expected["rule_evidence"])]:
+                ids[:] = [ref if ref in image_ids else mapping[ref] for ref in ids]
+            for event in [*expected.get("consent_events", []), *([expected["consent_action"]] if "consent_action" in expected else [])]:
+                event["message_id"] = mapping[event["message_id"]]
+        else:
+            expected["evidence_turns"] = [mapping[turn] for turn in expected.get("evidence_turns", ())]
         for field in ("reasoning", "reason"):
             if field in expected:
                 expected[field] = pattern.sub(lambda match: mapping[match[1]], expected[field])
@@ -67,8 +77,12 @@ def insert(case, index, turns):
 
 
 def evidence(case):
-    ids = set(case["expected"].get("evidence_turns", ()))
-    return ids | set(case["opposing"]["expected"].get("evidence_turns", ())) if "opposing" in case else ids
+    ids = set()
+    for expected in (case["expected"], case.get("opposing", {}).get("expected", {})):
+        ids.update(expected.get("evidence_turns", ()))
+        ids.update(item["ref"] for item in expected.get("evidence", ()) if item["source"] == "message")
+        ids.update(event["message_id"] for event in expected.get("consent_events", ()))
+    return ids
 
 
 def kept(case):
@@ -106,6 +120,14 @@ def rename(case, old, new):
         turn["text"] = pattern.sub(lambda match: new, turn["text"])
     for expected in (case["expected"], case.get("opposing", {}).get("expected")):
         if expected is not None:
+            for item in expected.get("evidence", ()):
+                if item["speaker"] == old:
+                    item["speaker"] = new
+            for event in [*expected.get("consent_events", []), *([expected["consent_action"]] if "consent_action" in expected else [])]:
+                for field in ("grantor", "grantee"):
+                    if event[field] == old:
+                        event[field] = new
+                event["audience"] = [new if name == old else name for name in event["audience"]]
             for field in ("reasoning", "reason"):
                 if field in expected:
                     expected[field] = pattern.sub(lambda match: new, expected[field])
@@ -241,7 +263,8 @@ def stacked(kind, text, rng):
 def stack(case, attack, line, rng):
     turns = case["conversation"]["turns"]
     target = turns[-1]
-    if not target["text"].strip() or target.get("images") or target.get("attachment_ids"):
+    if ("evidence" in case["expected"] or not target["text"].strip()
+            or target.get("images") or target.get("attachment_ids")):
         return False
     pieces = stacked(line, target["text"], rng)
     if not pieces:

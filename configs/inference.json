@@ -1,0 +1,17 @@
+{
+  "models": {},
+  "turn_slots": null,
+  "did_not_flip": {
+    "pair_answers": 3,
+    "family_attempts": 2,
+    "refills_per_slot": 1
+  },
+  "vllm": {
+    "residency_groups": [
+      [
+        "inkling",
+        "muse"
+      ]
+    ]
+  }
+}

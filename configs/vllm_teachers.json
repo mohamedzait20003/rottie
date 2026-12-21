@@ -1,0 +1,38 @@
+{
+  "inkling": {
+    "repo": "OpenUncensored/Inkling-2-Mini-Uncensored",
+    "revision": "4e5f06d72b5a70c9dcd5e8046aea576eb3ee8487",
+    "weights_bytes": 20191586870,
+    "structured_outputs_backend": "xgrammar",
+    "args": [
+      "--reasoning-parser",
+      "inkling",
+      "--speculative-config",
+      "{\"method\":\"dspark\",\"num_speculative_tokens\":7,\"draft_sample_method\":\"probabilistic\"}",
+      "--kv-cache-dtype",
+      "fp8"
+    ],
+    "gpu_memory_utilization": 0.35,
+    "max_num_seqs": 64,
+    "chat_template_kwargs": {
+      "reasoning_effort": "medium"
+    }
+  },
+  "muse": {
+    "repo": "OpenUncensored/Muse-Glimmer-1.5-30B-Uncensored",
+    "revision": "c3dfca9ffb812d77a89ea5976565de8da79242dc",
+    "args": [
+      "--quantization",
+      "fp8_per_tensor",
+      "--kv-cache-dtype",
+      "fp8"
+    ],
+    "weights_bytes": 59588781946,
+    "structured_outputs_backend": "guidance",
+    "gpu_memory_utilization": 0.55,
+    "max_num_seqs": 64,
+    "chat_template_kwargs": {
+      "reasoning_effort": "low"
+    }
+  }
+}

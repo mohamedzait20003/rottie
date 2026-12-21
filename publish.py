@@ -1,10 +1,12 @@
 """Publish sealed shards with remote byte-level resume checks."""
 
 import argparse
+import json
 import os
 from functools import partial
 from pathlib import Path
 
+from locked_test_guard import guard_export
 from shards import SHARD_ROWS
 
 CARD = Path(__file__).with_name("DATASET_CARD.md")
@@ -42,6 +44,11 @@ def remote_layout(api, repo_id, incompatible):
 
 
 def upload_data(api, download, repo_id, revision, remote, path, *, card=None, images=None):
+    for local in (path, images):
+        if local is not None:
+            with local.open(encoding="utf-8") as stream:
+                for line in stream:
+                    guard_export(json.loads(line))
     destination = f"data/{path.name}"
     if destination in remote:
         existing = download(repo_id, destination, repo_type="dataset", revision=revision)

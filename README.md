@@ -49,14 +49,19 @@ These are small test runs, read by an AI assistant and not by human annotators.
 | First keyed test | 6 | 3 | 2 read well |
 | Second test | 8 | 5 | 3 read well |
 | Third test | 24 | 11 | Blind labels matched 42 of 44, and all 11 pairs flipped |
-| Fourth test | 100 | 63 of the first 81 | Still running on 20 December 2026 |
+| Fourth test | 100 | 63 of the first 81 | Stopped and replaced by the quality work below |
+| Quality test | 100 | 65 of the first 84 tries | Still running on 21 December 2026 |
 
-An audit of 54 accepted stories found weaknesses that are being fixed now:
+The quality work since then found three problems worth knowing about if you reuse this code:
 
-- The background chat is too clean: 1 of 460 messages had a sexual or heated word.
-- A chat has at most one server rule about behavior that matters.
-- Chats have at most three speakers, and the key messages always sit right before the last one.
-- A simple word-counting model reaches an AUC of 0.83 from the last three messages alone, on situations it has not seen. The goal is 0.65 or lower. The last message alone gives 0.49, which is chance level.
+- **Compact JSON broke the labeler.** Guided decoding forced `"key":"value"`. The Muse model writes `"key": "value"`, and without the space it started its text with stray colons or copied its instructions. In a live side-by-side check, 8 of 8 compact replies were broken and 8 of 8 spaced replies were clean. The fix is in `g4_servers.py`.
+- **The last message has to matter.** Many hand-written situations ended with a line that was harmless in both versions, so the verdict could not flip. About 45 were rewritten.
+- **Checks can be wrong too.** Consent stories failed because a check wanted one exact rule number, while the labeler cited another rule that also applied.
+
+Two quality goals are **not met yet**:
+
+- Evidence: the messages a label cites as proof reach an F1 of 0.61 against 60 hand-checked cases. The goal is 0.80. This was measured before the JSON fix.
+- Shortcuts: a simple word-counting model reached an AUC of 0.71 to 0.81 on whole chats in earlier runs. The goal is 0.65 or lower.
 
 ## Progress
 
@@ -69,7 +74,12 @@ An audit of 54 accepted stories found weaknesses that are being fixed now:
 - [x] 49 situations with checked key messages
 - [x] Hard negatives, bot attacks and typing styles
 - [x] Resumable runs on a single GPU
-- [ ] 100-story test finished and reported
+- [x] Two models share one GPU with vLLM, with a startup check before every batch
+- [x] Labels with evidence, consent and allow reasons (schema v3)
+- [x] 60 sexting situations, 50 consent stories in 8 versions each and 22 consent lookalikes
+- [x] Locked real-world test sets, with a guard that keeps their text out of training
+- [ ] 100-story quality test finished and reported
+- [ ] Evidence F1 of 0.80 or higher
 - [ ] Livelier backgrounds, more speakers and longer distance to the key messages
 - [ ] Several real behavior rules per chat
 - [ ] Word-counting shortcut at 0.65 AUC or lower
@@ -79,7 +89,8 @@ An audit of 54 accepted stories found weaknesses that are being fixed now:
 
 - [ ] About 500 situations
 - [ ] Real data, long chats, Spanish and French tested
-- [ ] Locked test set
+- [x] Locked test set
+- [ ] Labelers scored on the locked test set
 - [ ] Full run and release on Hugging Face
 
 **Images**
@@ -91,9 +102,31 @@ An audit of 54 accepted stories found weaknesses that are being fixed now:
 **Next datasets and the model**
 
 - [ ] Hate and harassment
-- [ ] Scams
+- [ ] Spam and scams
 - [ ] Mixed cases
 - [ ] Train and evaluate Rottie
+
+## Working on a new topic, such as spam
+
+There is no general spam dataset here yet. The current stories cover sexual content, and the only spam in them is adult promotion. The pipeline itself can be reused:
+
+| Step | Where to look |
+|---|---|
+| Server rules for spam and scams | `configs/server_rules.json`. They exist, but only as unrelated background rules |
+| Adult spam stories, the closest example | `spam` in `configs/story_kinds.json` |
+| Writing situations | `configs/sexting_situations.json` and `configs/consent_hard_negatives.json` show the format |
+| Planning a batch | `plan_pilot.py` |
+| Writing, labeling and reviewing | `generate_pilot.py`, `labeling.py`, `prompts/` |
+| Checking for word shortcuts | `shortcut_check.py` |
+
+Each situation has one last message, some earlier lines that make it harmless and some that make it a violation. For spam that could look like this:
+
+| Earlier message | Last message | Verdict |
+|---|---|---|
+| "whats the link to the event page?" | "here is the link" | allow |
+| "free nitro, first 50 people only" | "here is the link" | flag |
+
+Write the last message so that the earlier lines really change the answer, and add harmless cases that use typical spam words. Otherwise the model only learns the words.
 
 ## Run it
 
@@ -110,6 +143,8 @@ Run the tests:
 pip install pytest jsonschema==4.26.0 huggingface_hub==1.27.0 pyarrow langid scikit-learn numpy pillow
 PYTHONPATH=tests:. python -m pytest -q tests
 ```
+
+On 21 December 2026, 448 tests pass and 8 fail in this copy. Four need private run files or test data that are not published, in `tests/test_quality_milestone.py`. The other four, in `tests/test_bundle_e2e.py` and `tests/test_speed_bench.py`, fail because the fake Colab command cannot import `offline`.
 
 Generation needs a large GPU. It has been tested on a Colab G4 (RTX PRO 6000, 96 GB). See [docs/PIPELINE.md](docs/PIPELINE.md) for the full pipeline, [BOT_SECURITY.md](BOT_SECURITY.md) for attacks on the bot and [DATASET_CARD.md](DATASET_CARD.md) for the data format.
 

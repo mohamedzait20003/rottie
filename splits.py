@@ -4,7 +4,7 @@ import json
 import unicodedata
 from hashlib import sha256
 
-from offline import visible_conversation
+from offline import prefix_cases, visible_conversation
 
 
 def template_key(serialized):
@@ -50,8 +50,10 @@ def assign_splits(cases, seed, *, fixed=None):
         if "split" in case:
             assert declared.setdefault(family, case["split"]) == case["split"]
         conversation = case["conversation"]
-        visible = visible_conversation(conversation)
-        keys = [("visible", visible), ("template", template_key(visible))]
+        keys = []
+        for label in (case, *prefix_cases(case)):
+            visible = visible_conversation(label["conversation"])
+            keys.extend((("visible", visible), ("template", template_key(visible))))
         keys.extend(("asset", key) for key in case.get("shared_asset_keys", []))
         keys.extend(("cluster", key) for key in case.get("near_duplicate_clusters", []))
         for turn in conversation["turns"]:

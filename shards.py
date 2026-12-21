@@ -5,6 +5,8 @@ from itertools import count, islice
 from pathlib import Path
 from tempfile import NamedTemporaryFile
 
+from locked_test_guard import guard_export
+
 
 TARGET_ROWS = 1_000_002
 SHARD_ROWS = 5_000
@@ -31,6 +33,8 @@ def build_shards(rows, directory, *, final=False, target_rows=TARGET_ROWS):
             raise ValueError(f"Final stream ended before the target at shard {index}")
         if index * SHARD_ROWS + len(batch) == target_rows and next(rows, None) is not None:
             raise ValueError("Stream exceeds target")
+        for row in batch:
+            guard_export(row)
         assert all(row.get("config") != "pending_images" for row in batch)
         path = directory / f"part-{index:05d}.jsonl"
         payload = "".join(

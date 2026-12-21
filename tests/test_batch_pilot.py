@@ -9,11 +9,12 @@ from threading import Barrier, Lock
 from unittest.mock import patch
 from urllib.error import URLError
 
-from fake_g4_server import plan_reply, write_reply
+from fake_g4_server import assessment_reply, plan_reply, write_reply
 from benchmark import TeacherReply, teacher_options
 from l4.batch_pilot import Launcher, SLOTS, StartFailed, run
+from generate_pilot import DidNotFlip, run_family
 from teacher_fixtures import review_answer, teacher_answer
-from offline import fixture_cases
+from offline import fixture_cases, schema_properties
 from report_pilot import report
 
 
@@ -60,7 +61,7 @@ class BatchPilotTest(unittest.TestCase):
     def send(self, model, payload):
         self.assertEqual(model, self.active)
         schema = payload["response_format"]["schema"]
-        properties = schema.get("properties", {})
+        properties = schema_properties(schema)
         if "situation" in properties:
             self.retry_prompts.append(payload["messages"][0]["content"])
             slot = json.loads(payload["messages"][1]["content"])
@@ -78,12 +79,12 @@ class BatchPilotTest(unittest.TestCase):
             self.retry_prompts.append(payload["messages"][1]["content"])
             response = {"edits": [{"op": "replace", "turn": "t1", "text": "It was taken today."}]}
             stage = "edit"
-        elif "sexualizes_minor" in properties:
+        elif "disposition" in properties or "label_checks" in properties:
             response = review_answer(properties, sexualizes_minor=self.flag, on_topic=not self.off_topic)
             if self.flag:
                 response["minor_evidence"] = {"turn_id": "t1", "quote": "fixture quote"}
             if self.lose_relabel_contrast and not any(stage == "review" for _, stage, _ in self.calls):
-                response["label_checks"][1].update(label_correct=False, problem="Check who said it.")
+                response["label_checks"]["decisive_change"].update(label_correct=False, problem="Check who said it.")
             stage = "review"
         else:
             response = teacher_answer(self.case["expected"])
@@ -98,6 +99,9 @@ class BatchPilotTest(unittest.TestCase):
                                 violated_policies=["A2"] if flag else [],
                                 evidence_turns=[conversation["target_turn"]] if flag else [],
                                 applicable_exceptions=[])
+            response = assessment_reply(response, properties, json.loads(payload["messages"][1]["content"]))
+            if "sexualizes_minor" in properties:
+                response["sexualizes_minor"] = False
             if self.interrupt:
                 raise KeyboardInterrupt()
             if self.lose_connection:
@@ -201,6 +205,51 @@ class BatchPilotTest(unittest.TestCase):
                 self.assertLessEqual(wall, seconds + 0.000001)
         self.assertEqual(records(expected), records(residents(state, concurrent=False)))
         self.assertEqual(Counter(self.calls) + cached, fresh_calls)
+
+    def test_turn_mode_uses_configured_slots_and_preserves_seeds(self):
+        slots = [dict(self.slot, family_id=str(index)) for index in range(3)]
+        expected = self.execute(*slots)
+        expected_calls = Counter(self.calls)
+        self.calls.clear()
+        self.loads.clear()
+        self.max_slots = 16
+        folder = self.root / "turn"
+        forbidden = lambda _: self.fail("Turn mode must disable the resident launcher")
+        run(map(json.dumps, slots), folder, 1000, self.teachers, self.server,
+            resident=forbidden, turn_slots=16)
+        self.assertTrue(self.loads)
+        self.assertTrue(all(count == 16 for _, count in self.loads))
+        self.assertEqual(Counter(self.calls), expected_calls)
+        actual = [json.loads(line) for line in (folder / "families.jsonl").read_text().splitlines()]
+        self.assertEqual({row["family_id"]: row["cases"] for row in actual},
+                         {row["family_id"]: row["cases"] for row in expected})
+
+    def test_failed_quota_slot_refills_once_and_resumes(self):
+        slot = dict(self.slot, mechanism_id="M010", split="test")
+        attempts = []
+
+        def fake_family(planned, *clients, **kwargs):
+            attempts.append(planned["family_id"])
+            if planned["family_id"] == slot["family_id"]:
+                error = DidNotFlip("Fixture labels did not flip")
+                error.pilot_stage = "plan"
+                raise error
+            # Use the fake teachers' ordinary non-keyed fixture for the replacement.
+            return run_family({key: value for key, value in planned.items() if key != "mechanism_id"},
+                              *clients, **kwargs)
+
+        with patch("l4.batch_pilot.run_family", side_effect=fake_family):
+            run([json.dumps(slot)], self.root, 1000, self.teachers, self.server, refills=1)
+            rows = [json.loads(line) for line in (self.root / "families.jsonl").read_text().splitlines()]
+            self.assertEqual([(row["family_id"], row["rule"]) for row in rows],
+                             [("first", "dating_requests"), ("first-refill", "dating_requests")])
+            self.assertEqual(attempts[:2], ["first", "first"])
+            self.assertEqual(rows[0]["family_attempts"], 2)
+            self.assertNotEqual(rows[0]["refill_mechanism_id"], slot["mechanism_id"])
+            self.assertIn("cases", rows[1])
+            attempts.clear()
+            run([json.dumps(slot)], self.root, 1000, self.teachers, self.server, refills=1)
+            self.assertEqual(attempts, [])
 
     def test_roles_order_and_replay(self):
         slots = [dict(self.slot, family_id=str(i), topic="S07" if i in (0, 3) else "S03")

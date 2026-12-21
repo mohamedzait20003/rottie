@@ -63,7 +63,7 @@ def render(records):
             if value:
                 yield f"\n**{field.replace('_', ' ').capitalize()}**\n\n{quoted(value)}"
         yield "\n**Cast**\n"
-        for person in plan["cast"]:
+        for person in plan.get("cast", ()):
             habit = record.get("typing", {}).get(person["name"], person.get("typing", ""))
             name = record.get("surface_names", {}).get(person["name"], person["name"])
             yield f"- {name} · {person['role']} · {habit}"

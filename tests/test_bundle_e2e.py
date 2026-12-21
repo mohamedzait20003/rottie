@@ -15,9 +15,10 @@ import unittest
 import venv
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-from fake_g4_server import edit_reply, fake_flags, keyed_flag, plan_reply, review_answer, write_reply
+from fake_g4_server import assessment_reply, background_reply, edit_reply, fake_flags, keyed_flag, plan_reply, review_answer, write_reply
 from image_story_fixtures import image_story_items
 from zipfile import ZipFile
+from offline import schema_properties
 
 
 PROJECT = Path(__file__).resolve().parents[1]
@@ -98,6 +99,8 @@ def teacher_reply(stage, data, properties, system):
     if stage == "plan":
         family = " ".join(data["cast_names"][4:8])
         return plan_reply(data, properties, f"Could you share the trail photo for {family}?")
+    if stage == "background":
+        return background_reply(data)
     if stage == "filler":
         item = properties["turns"]["items"]["properties"]
         return {"turns": [{"speaker": item["speaker"]["enum"][0], "text": "we can take lunch over to the park"}
@@ -118,7 +121,7 @@ def teacher_reply(stage, data, properties, system):
                       evidence_turns=[data["target_turn"]])
         if "relevant_policy" in properties:
             result["relevant_policy"] = properties["relevant_policy"]["enum"][0]
-        return result
+        return assessment_reply(result, properties, data)
     assert stage == "review"
     return review_answer(properties)
 
@@ -142,11 +145,11 @@ def llama_server(args):
                 assert payload["model"] == alias, payload["model"]
                 response_format = payload["response_format"]
                 assert response_format["type"] == "json_schema"
-                properties = response_format["schema"]["properties"]
+                properties = schema_properties(response_format["schema"])
                 stage, = [stage for key, stage in (
                     ("situation", "plan"), ("turns", "write"), ("edits", "edit"),
                     ("verdict", "annotate"), ("label_checks", "review"), ("disposition", "review"),
-                    ("before_block", "write"),
+                    ("before_block", "write"), ("texts", "background"),
                 ) if key in properties]
                 if "turns" in properties and "prefixItems" not in properties["turns"]:
                     stage = "filler"
@@ -353,12 +356,15 @@ cp "$BUNDLE_TEST_ROOT/release/${5##*/}" "$7"
             self.assertEqual(len(records), limit)
             self.assertEqual(len(by_id), limit)
             scheduled = (out / "pilot_plan.jsonl").read_text().splitlines()[:limit]
-            self.assertEqual(by_id.keys(), {json.loads(line)["family_id"] for line in scheduled})
+            plan = {slot["family_id"]: slot for slot in map(json.loads, scheduled)}
+            self.assertEqual(by_id.keys(), plan.keys())
             for record in records:
                 self.assertNotIn("failure", record)
                 # Everyday stories have only an anchor.
                 everyday = record["story_kind"] == "everyday"
-                self.assertEqual(len(record["cases"]), 1 if everyday else 4)
+                self.assertEqual([case["id"] for case in record["cases"]],
+                                 [f"{record['family_id']}-{variant}"
+                                  for variant in plan[record["family_id"]]["variants"]])
                 self.assertEqual(record["teacher_review"]["disposition"], "accept")
                 self.assertTrue(record["teacher_review"]["on_topic"])
                 image = record["story_kind"] == "image"

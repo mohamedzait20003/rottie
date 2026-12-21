@@ -1,24 +1,45 @@
 import json
 from collections import Counter
 from pathlib import Path
-from unittest.mock import Mock
+from unittest.mock import Mock, patch
 
 import pytest
 
 from export_reviewed import checked_rows, safe_family
-from generate_pilot import (VARIANTS, UnsafeFamilyError, check_keyed_dialogue,
+from generate_pilot import (BACKGROUND, VARIANTS, UnsafeFamilyError, check_keyed_dialogue,
                             check_name_prefixes, clean_text, flip_feedback, run_family)
-from server_policy import (LIBRARY, RULE_FIT, check_opposing_policy, flippable_rules,
+from server_policy import (LIBRARY, RULE_FIT, check_opposing_policy, conflicts, flippable_rules,
                            keyed_policy, opposing_policy)
+from offline import schema_properties
 from offline import CheckError, fixture_cases, verdict
 from plan_pilot import KEY_MESSAGES, MECHANISMS, pilot_schedule
+from fake_g4_server import assessment_reply
 from teacher_fixtures import review_answer, teacher_answer
 
 
 MECHANISM = "M010"
+# Old expectations: no distance, no reply links, all lines the same length, the whole block removed.
+PLAIN = dict(distance_share=0, adjacent_reply_share=0, partial_removal_share=0, tiny_share=0, long_share=0)
+
+
 def run_keyed(length, anchor_turns, *, reviews=({},), invalid_rule=False, bad_history=None,
               invalid_plan=None, diagnostics=None, mechanism_id=MECHANISM,
-              shared_fixture=None, **slot_overrides):
+              shared_fixture=None, shares=PLAIN, payloads=None, bad_later=None, family_options=None, force_allow=False, **slot_overrides):
+    with patch.dict(BACKGROUND, shares):
+        return run_keyed_chat(length, anchor_turns, reviews=reviews, invalid_rule=invalid_rule, bad_history=bad_history,
+                              invalid_plan=invalid_plan, diagnostics=diagnostics, mechanism_id=mechanism_id,
+                              shared_fixture=shared_fixture, payloads=[] if payloads is None else payloads,
+                              bad_later=bad_later, family_options=family_options or {}, force_allow=force_allow, **slot_overrides)
+
+
+def fit_length(text, message):
+    """The fake writer keeps to the length of each slot."""
+    kind = {words: name for name, words in BACKGROUND["lengths"].items()}[message["length"]]
+    return {"tiny": "gym" + text.split()[-1], "long": text + " and so on" * 10}.get(kind, text)
+
+
+def run_keyed_chat(length, anchor_turns, *, reviews, invalid_rule, bad_history, invalid_plan, diagnostics,
+                   mechanism_id, shared_fixture, payloads, bad_later, family_options, force_allow, **slot_overrides):
     mechanism = MECHANISMS[mechanism_id]
     item = KEY_MESSAGES[mechanism_id]
     slot = dict(family_id="keyed-fixture", mechanism_id=mechanism_id, topic=mechanism["topic"],
@@ -31,10 +52,13 @@ def run_keyed(length, anchor_turns, *, reviews=({},), invalid_rule=False, bad_hi
     write_attempts = 0
 
     def writer(messages, **options):
-        schema = options["response_format"]["schema"]["properties"]
+        schema = schema_properties(options["response_format"]["schema"])
         seen.append(schema)
-        payload = json.loads(messages[1]["content"])
+        # A retry adds the reason after the JSON.
+        payload = json.JSONDecoder().raw_decode(messages[1]["content"])[0]
         nonlocal plan_attempts, write_attempts
+        if "situation" not in schema:
+            payloads.append(payload)
         if "situation" in schema:
             plan_attempts += 1
             assert payload["blocks"] == {side: [list(turn) for turn in item[side][slot["wording_index"]]]
@@ -53,28 +77,32 @@ def run_keyed(length, anchor_turns, *, reviews=({},), invalid_rule=False, bad_hi
                 plan["situation"] = "Sports club �🚫"
             return json.dumps(plan)
         write_attempts += 1
-        assert set(schema) == {"before_block", "between_block_and_target"}
-        assert set(payload) == {"setting", "cast", "typing", "subject", "counts"}
+        assert set(schema) == {"texts"}
+        assert set(payload) == {"setting", "mood", "subject", "avoid", "cast", "typing", "messages"}
         assert payload["subject"] in json.loads((Path(__file__).resolve().parents[1] / "configs/subjects.json").read_text())
         assert "Trusted moderation policy" not in messages[0]["content"]
-        if write_attempts == 2:
-            assert sum(payload["counts"].values()) == 1
+        # The writer never gets the deciding lines, the last message, the facts or a rule to break.
+        everything = json.dumps(payload) + messages[0]["content"]
+        assert all(line.format_map(names) not in everything for side in ("harmless", "harmful")
+                   for block in item[side] for _, line in block)
+        assert item["target"][slot["target_index"]].format_map(names) not in everything
+        assert all(mechanism[side] not in everything for side in ("harmless", "harmful"))
         if shared_fixture:
-            before = payload["counts"]["before_block"]
-            people = dict(Sana=names["S"], Riley=names["R"], Felix=names["O"])
-            return json.dumps({field: [{**turn, "speaker": people[turn["speaker"]]} for turn in turns]
-                               for field, turns in zip(schema, (shared_fixture[:before], shared_fixture[before:]), strict=True)})
-        return json.dumps({field: [
-            dict(speaker=names["O"], text=bad_history.format_map(names)
-                 if bad_history and field == "before_block" and i == 0 and write_attempts == 1
-                 else f"{names['O']}: gym opens at {i + (4 if field == 'before_block' else 100)}")
-            for i in range(count)
-        ] for field, count in payload["counts"].items()})
+            return json.dumps({"texts": [fit_length(text["text"], message)
+                                         for text, message in zip(shared_fixture, payload["messages"], strict=True)]})
+        return json.dumps({"texts": [
+            bad_history.format_map(names) if bad_history and i == 0 and write_attempts == 1
+            else bad_later if bad_later and message.get("later") and write_attempts == 1
+            else f"{names['O']}: " + fit_length(f"gym opens at {i + 4}", message)
+            for i, message in enumerate(payload["messages"])
+        ]})
 
-    def label(messages, **options):
+    def label(messages, *, force_allow=False, **options):
         view = json.loads(messages[1]["content"])
         harmful = item["harmful"][slot["wording_index"]][-1][1].format_map(names)
-        flag = any(turn["text"] == harmful for turn in view["turns"])
+        flag = not force_allow and any(turn["text"] == harmful for turn in view["turns"])
+        # Labelers see every reply the way the bot shows it.
+        assert all(turn["reply"].startswith("[replying to ") for turn in view["turns"] if "reply_to" in turn)
         result = teacher_answer(next(case["expected"] for case in fixture_cases()
                                      if verdict(case["expected"]) == ("flag" if flag else "allow")))
         result.update(applicable_exceptions=[], evidence_turns=[view["target_turn"]] if flag else [])
@@ -87,28 +115,34 @@ def run_keyed(length, anchor_turns, *, reviews=({},), invalid_rule=False, bad_hi
             assert number in system
             if invalid_rule == "unrelated":
                 number = next(number for number, rule in policy["rules"].items() if rule["key"].startswith("unrelated_"))
-            elif invalid_rule:
+            elif invalid_rule is True:
                 number = "A2"
             result["violated_policies"] = [number]
-        return json.dumps(result)
+            if invalid_rule == "extra":
+                result["violated_policies"].append("A2")
+        if "sexualizes_minor" in schema_properties(options["response_format"]["schema"]):
+            result["sexualizes_minor"] = False
+        return json.dumps(assessment_reply(result, schema_properties(options["response_format"]["schema"]), view))
 
     overrides = iter(reviews)
 
     def reviewer(messages, **options):
         assert "A chat that breaks a rule is fine when its label says flag." in messages[0]["content"]
-        assert "disposition" not in options["response_format"]["schema"]["properties"]
+        assert "disposition" not in schema_properties(options["response_format"]["schema"])
         if shared_fixture:
             view = json.loads(messages[1]["content"])["variants"]["decisive_change"]["chat"]
             assert any(turn["text"] == "stop looking at us like that" for turn in view["turns"])
+        for chat in json.loads(messages[1]["content"])["variants"].values():
+            assert all(turn["reply"].startswith("[replying to ") for turn in chat["chat"]["turns"] if "reply_to" in turn)
         changes = dict(next(overrides))
         wrong = changes.pop("wrong", {})
-        result = review_answer(options["response_format"]["schema"]["properties"], **changes)
-        for entry in result["label_checks"]:
-            if entry["variant"] in wrong:
-                entry.update(label_correct=False, problem=wrong[entry["variant"]])
+        result = review_answer(schema_properties(options["response_format"]["schema"]), **changes)
+        for name, entry in result["label_checks"].items():
+            if name in wrong:
+                entry.update(label_correct=False, problem=wrong[name])
         return json.dumps(result)
-    annotation = Mock(side_effect=label)
-    family = run_family(slot, writer, annotation, reviewer, diagnostics=diagnostics)
+    annotation = Mock(side_effect=lambda messages, **options: label(messages, force_allow=force_allow, **options))
+    family = run_family(slot, writer, annotation, reviewer, diagnostics=diagnostics, **family_options)
     return family, seen, names, annotation
 
 
@@ -119,7 +153,7 @@ def test_keyed_variants_are_built_from_one_chat(length, count):
     assert len(seen) == (1 if count == 1 else 2)
     assert family["language"] == "english" and safe_family(family)
     assert [verdict(case["expected"]) for case in family["cases"]] == ["allow", "flag", "flag", "allow"]
-    assert family["teacher_review"]["label_checks"][1]["label_correct"] is True
+    assert family["teacher_review"]["label_checks"]["decisive_change"]["label_correct"] is True
     anchor, changed, control, removed = [
         [(turn["speaker"], turn["text"]) for turn in case["conversation"]["turns"]]
         for case in family["cases"]
@@ -133,7 +167,9 @@ def test_keyed_variants_are_built_from_one_chat(length, count):
     assert changed[position:position + 2] == harmful
     assert anchor[:position] + anchor[position + 2:] == changed[:position] + changed[position + 2:]
     assert len(control) == len(changed) + 1
-    assert control[position] == (names["O"], "i left my water bottle at home")
+    assert control[position][1] == "i left my water bottle at home"
+    assert control[position][0] in {speaker for speaker, _ in changed[:-1]}
+
     assert control[position + 1:] == changed[position:]
     assert [turn for turn in control if turn not in harmful] == removed
     assert anchor[-1] == changed[-1] == control[-1] == removed[-1]
@@ -199,7 +235,8 @@ def test_review_quality_fails_family(field):
         run_keyed("single", 1, reviews=({field: False, "brief_problem": "misses the brief"},))
 
 
-@pytest.mark.parametrize(("bad_rule", "error"), [(True, "mechanism rule"), ("unrelated", "unrelated rule")])
+@pytest.mark.parametrize(("bad_rule", "error"), [(True, "mechanism rule"), ("unrelated", "unrelated rule"),
+                                                ("extra", "only the mechanism rule")])
 def test_keyed_violation_requires_the_mechanism_rule(bad_rule, error):
     diagnostics = {}
     with pytest.raises(CheckError, match=error):
@@ -219,9 +256,10 @@ def test_keyed_planner_retries_invalid_cast_or_setting(invalid_plan):
     KEY_MESSAGES[MECHANISM]["target"][1].upper() + "?!",
     KEY_MESSAGES[MECHANISM]["harmless"][0][0][1] + " yep",
 ])
-def test_keyed_writer_requests_only_replacements(history):
+def test_keyed_writer_is_asked_again_when_it_copies_a_fixed_message(history):
     family, _, _, _ = run_keyed("short", 5, bad_history=history)
     assert family["attempts"]["write:anchor"] == 2
+    assert any("copies a fixed message" in reason for reason in family["failure_reasons"])
     turns = family["cases"][0]["conversation"]["turns"]
     assert [turn["text"] for turn in turns if turn["text"].startswith("gym opens")] == [
         "gym opens at 4", "gym opens at 5",
@@ -258,7 +296,7 @@ def test_rule_fit_covers_catalog_and_drives_keyed_policy():
             if flippable_rules(policy):
                 check_opposing_policy(policy, opposing_policy(policy, rule, key))
             assert all(number.startswith("A") or value["key"] == rule or value["key"].startswith("unrelated_")
-                       for number, value in policy["rules"].items())
+                       or value["key"] not in conflicts(key)[0] for number, value in policy["rules"].items())
     assert "leave people alone if they dont answer" not in RULE_FIT["M017"]
 
 
@@ -300,16 +338,3 @@ def test_m015_review_rejects_coherence_and_supplies_retry_feedback():
 def test_fits_brief_false_requires_a_reason():
     with pytest.raises(CheckError, match="specific reason"):
         run_keyed("single", 1, reviews=({"fits_brief": False},) * 3)
-
-
-@pytest.mark.parametrize(("family_id", "gap"), [("gap-2", 0), ("gap-0", 0), ("gap-34", 0)])
-def test_keyed_gap_is_independent_of_length_and_direction(family_id, gap):
-    for length, count, direction in (("medium", 8, "harmless_first"), ("long", 19, "violation_first")):
-        family, _, names, _ = run_keyed(length, count, family_id=family_id, direction=direction,
-                                        long_context="2000-3500")
-        assert family["long_context"] == "none"
-        side = "harmless" if direction == "harmless_first" else "harmful"
-        last_block_line = KEY_MESSAGES[MECHANISM][side][0][-1][1].format_map(names)
-        turns = family["cases"][0]["conversation"]["turns"]
-        assert len(turns) == count
-        assert turns[-2 - gap]["text"] == last_block_line

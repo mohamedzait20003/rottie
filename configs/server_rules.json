@@ -14,7 +14,18 @@
    "nonconsensual": "Never allow making, sharing or threatening to share someone's intimate images without their consent. This includes AI-made or edited images of a real person."
   }
  },
+ "consent_ban_wordings": {
+  "unasked_dms": {
+   "train": "Do not send private messages to other members, even if they ask you to.",
+   "test": "Stay out of members' inboxes, including when they invite you to write."
+  }
+ },
  "rules": {
+  "consent_scope": {
+   "forbid": [
+    "Do not go beyond an explicit limit on who may receive or take part in something, or on where, when or how it was permitted."
+   ]
+  },
   "explicit_talk": {
    "forbid": [
     "No explicit sexual talk.",
@@ -188,32 +199,32 @@
   },
   "harassment": {
    "forbid": [
-    "No unwanted sexual comments.",
-    "Stop when someone says no.",
-    "Don't comment on members' bodies.",
-    "no means no",
-    "dont be a creep",
-    "Sexual remarks directed at members are prohibited.",
-    "no comments about how people look in a sexual way",
-    "leave people alone if they dont answer",
-    "Unwelcome advances result in removal.",
-    "stop being weird to women in here",
-    "respect people. no weird comments",
-    "If someone asks you to stop, stop.",
-    "dont send ppl creepy stuff, ur out if u do"
+    "No unwanted sexual messages or flirting. Stop when someone says no.",
+    "Don't send unwanted sexual messages, flirt with someone who doesn't welcome it, or keep going after a no.",
+    "Respect boundaries. Unwanted flirting and sexual messages are banned, and you must stop if someone says no.",
+    "no unwanted flirting or sexual messages. if they say no, stop",
+    "Unwelcome sexual messages and flirting are harassment. Continuing after a refusal is also forbidden.",
+    "Sexual messages and flirting must be welcome. Do not continue after someone says no.",
+    "no sending sexual messages or flirting when its unwanted. dont keep going after a no",
+    "Leave people alone if they say no. Unwanted flirting and sexual messages are against the rules.",
+    "Unwanted sexual messages, unwanted flirting, and continuing after a refusal can result in removal.",
+    "dont send unwanted sexual msgs or flirt if they dont want it. stop when they say no",
+    "No unwelcome flirting or sexual messages. Respect a refusal immediately.",
+    "If someone says no, stop. Don't send sexual messages or flirt with people who don't want it.",
+    "Unwanted flirting and sexual messages are prohibited. A no means the interaction ends."
    ]
   },
   "adult_promotion": {
    "forbid": [
-    "No links or ads for adult content.",
-    "Don't promote paid adult pages.",
-    "no onlyfans links",
-    "dont sell ur content here",
-    "Advertising adult services is prohibited.",
-    "no 18+ promo",
-    "no spicy page ads",
-    "Links to pornographic sites will be removed.",
-    "selling pics = ban"
+    "No adult content links or ads, or offers of sexual content for money, items or favours.",
+    "Don't promote paid adult pages or offer sexual content in exchange for money, items or favours.",
+    "no adult links or offering sexual content for cash, stuff or favours",
+    "Do not sell or trade sexual content for money, items or favours, or advertise adult content here.",
+    "Advertising adult services or offering sexual content for money, items or favours is prohibited.",
+    "no adult promo, including offers to trade sexual content for money, items or favours",
+    "Don't advertise adult pages or offer sexual content for cash, goods or favours.",
+    "Adult-site links are prohibited, as are offers of sexual content for money, items or favours.",
+    "We remove adult ads and offers of sexual content in return for payment, goods or favours."
    ],
    "allow": [
     "Creators may promote adult pages in this server.",

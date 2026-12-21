@@ -57,7 +57,7 @@ def test_compare_passes_the_fixed_speaker(monkeypatch):
 
     seen = []
     monkeypatch.setattr(counterfactual, "swap_names", lambda conversation, category, seed, **kwargs: seen.append(kwargs) or conversation)
-    monkeypatch.setattr(counterfactual, "label_case", lambda case, annotate: case.update(expected={"violation": False, "needs_human_review": False}))
+    monkeypatch.setattr(counterfactual, "label_case", lambda case, annotate, **kwargs: case.update(expected={"violation": False, "needs_human_review": False}))
     case = {"id": "x", "conversation": chat(), "expected": {"violation": False, "needs_human_review": False}, "fixed_speaker": USERNAME}
     compare([case], None, 0)
     assert len(seen) == 4 and all(kwargs["keep"] == (USERNAME,) for kwargs in seen)

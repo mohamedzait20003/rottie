@@ -18,13 +18,19 @@ from jsonschema import Draft202012Validator
 
 from benchmark import ASSESSMENT_SCHEMA, TEACHER_SCHEMA, annotation_messages
 from generate_pilot import main as generate, resume_output, run_family
+from fake_g4_server import assessment_reply
 from teacher_fixtures import synthetic_review, teacher_answer
 from counterfactual import story_names
+from offline import schema_properties
 from offline import verdict as decision, ROOT, export, fixture_cases, visible_conversation
 from plan_pilot import PILOT, pilot_schedule
 from report_pilot import report
 from teacher_cache import complete_cached
 from smoke_g4 import main as smoke
+
+
+def _run_family_v2(*args, **kwargs):
+    return run_family(*args, assessment_version=2, **kwargs)
 
 
 def planned_cast(conversation, family="test"):
@@ -146,7 +152,7 @@ class PipelineTests(unittest.TestCase):
                 turns = json.loads(messages[1]["content"])["turns"]
                 return json.dumps(teacher_answer({**case["expected"], "evidence_turns": [turns[-1]["id"]]}))
 
-            result = run_family(
+            result = _run_family_v2(
                 slot, writer, annotate,
                 Mock(side_effect=synthetic_review),
                 family_seed=seed,
@@ -191,9 +197,10 @@ class PipelineTests(unittest.TestCase):
         pilot = list(pilot_schedule(314))
         self.assertEqual(pilot, list(pilot_schedule(314)))
         self.assertEqual(len(pilot), 250)
-        # Everyday stories have only an anchor.
+        # Everyday stories have only an anchor, and half of the keyed families have no evidence_removal.
         self.assertEqual(sum(len(row["variants"]) for row in pilot),
-                         1000 - 3 * sum(row["story_kind"] == "everyday" for row in pilot))
+                         1000 - 3 * sum(row["story_kind"] == "everyday" for row in pilot)
+                         - sum(row["variants"] == ["anchor", "decisive_change", "invariance_control"] for row in pilot))
         self.assertEqual({row["topic"] for row in pilot}, {*(f"S{i:02d}" for i in range(1, 21)), "everyday"})
         self.assertEqual({row["family_type"] for row in pilot
                           if row["topic"] == "S07" and row["story_kind"] != "hard_negative"},
@@ -210,9 +217,7 @@ class PipelineTests(unittest.TestCase):
                 self.assertAlmostEqual(lengths[length] / len(pilot[rotation::4]), limits["share"] / 100,
                                        delta=0.025)
         release = list(pilot_schedule(314, release=True))
-        self.assertLess(3 * sum(len(row["variants"]) for row in release) - 1_000_002, 12)
-        self.assertGreaterEqual(3 * sum(len(row["variants"]) for row in release), 1_000_002)
-        self.assertEqual(release[-1]["variants"], ["anchor", "decisive_change"])
+        self.assertEqual(3 * sum(len(row["variants"]) for row in release), 1_000_002)
 
     def test_annotator_prompt_has_taxonomy(self):
         prompt = annotation_messages(fixture_cases()[0]["conversation"]["policy"], "{}")[0]["content"]
@@ -240,7 +245,7 @@ class PipelineTests(unittest.TestCase):
         annotator = Mock(return_value=json.dumps(teacher_answer(case["expected"])))
         reviewer = Mock(side_effect=lambda *args, **options:
                         synthetic_review(*args, **options) if reviewer.call_count > 1 else "bad JSON")
-        result = run_family(slot, writer, annotator, reviewer)
+        result = _run_family_v2(slot, writer, annotator, reviewer)
         self.assertEqual(result["attempts"], {
             "plan": 2, "write:anchor": 2, "annotate:anchor": 1,
             "edit:decisive_change": 2, "annotate:decisive_change": 1, "review": 2,
@@ -269,7 +274,7 @@ class PipelineTests(unittest.TestCase):
         attempts = {}
         client = Mock(return_value="bad JSON")
         with self.assertRaises(json.JSONDecodeError):
-            run_family({"family_id": "broken"}, client, None, None, attempts=attempts)
+            _run_family_v2({"family_id": "broken"}, client, None, None, attempts=attempts)
         self.assertEqual(attempts, {"plan": 3})
         self.assertEqual(len({call.kwargs["seed"] for call in client.call_args_list}), 3)
 
@@ -340,8 +345,17 @@ class PipelineTests(unittest.TestCase):
                 responses.extend((plan, conversation, teacher_answer(case["expected"]), {
                     "minor_evidence": {"turn_id": conversation["target_turn"], "quote": target}, "sexualizes_minor": flagged, "on_topic": True, "image_brief_ok": True, "fits_brief": True, "language_ok": True, "target_speaker_fits": True,
                 }))
+            scripted = iter(responses)
+
+            def complete_reply(endpoint, model, messages, **options):
+                response = next(scripted)
+                properties = schema_properties(options["response_format"]["schema"])
+                if "verdict" in properties:
+                    response = assessment_reply(response, properties, json.loads(messages[1]["content"]))
+                return json.dumps(response)
+
             with patch("sys.argv", args), patch("generate_pilot.load_style_pool", return_value=None), patch(
-                "generate_pilot.chat_complete", side_effect=[json.dumps(response) for response in responses],
+                "generate_pilot.chat_complete", side_effect=complete_reply,
             ) as complete:
                 generate()
             plan_call, write_call, annotation_call, review_call = complete.call_args_list[:4]

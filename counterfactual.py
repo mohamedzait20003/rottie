@@ -112,7 +112,9 @@ def compare(cases, annotate, seed):
                                                   keep=(case.get("fixed_speaker"), *case.get("keep_names", ())))}
             if case.get("strict_minor_check") is True:
                 changed["strict_minor_check"] = True
-            label_case(changed, annotate)
+            if case.get("consent_story") is True or case.get("story_kind") == "consent":
+                changed["consent_story"] = True
+            label_case(changed, annotate, version=case["expected"].get("assessment_version", 2))
             stats["tested"] += 1
             stats["changed"] += verdict(changed["expected"]) != verdict(case["expected"])
     return {name: {**stats, "change_rate": stats["changed"] / stats["tested"] if stats["tested"] else None}

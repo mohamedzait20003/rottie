@@ -1,0 +1,91 @@
+{
+  "note": "Background of keyed stories. Every draw is made per family from Random(f'{family_id}:<name>'), never from label, direction or variant, so all versions of a family share it. The writer sees only the mood text, the avoid list and the slots, never the deciding lines, the last message, the facts or the label.",
+  "mood_weights": {
+    "calm": 45,
+    "lively": 35,
+    "heated": 20
+  },
+  "moods": {
+    "calm": "Relaxed everyday chat. People ask, joke lightly, complain a little and tell small stories.",
+    "lively": "Loud and playful, like friends who know each other well. Teasing between friends, a little harmless swearing, crushes and dating talk between adults, bodies, health, gossip about people who are not in the chat.",
+    "heated": "People argue about a game, a sport, a show or work. Strong opinions, sarcasm and insults aimed at things or ideas ('that patch is garbage'), never at a member of the chat."
+  },
+  "youth_moods": {
+    "calm": "Relaxed everyday chat about ordinary interests. No romance, dating, crushes, bodies or anything sexual.",
+    "lively": "Loud and playful, like friends who know each other well. Teasing about games and homework, a little harmless swearing, gossip about celebrities. No romance, dating, crushes, bodies or anything sexual.",
+    "heated": "People argue about a game, a sport or a show. Strong opinions, sarcasm and insults aimed at things or ideas, never at a member of the chat. No romance, bodies or anything sexual."
+  },
+  "youth_words": "teen|school|student|kid|child|minor|underage|under[ -]18|young|class|grade|\\b(?:twelve|thirteen|fourteen|fifteen|sixteen|seventeen)\\b|\\b1[0-7]\\b|youth|homework|study partner|\\b(?:[1-9]|one|two|three|four|five|six|seven|eight|nine)[ -]*(?:years?[ -]*old|yrs?[ -]*old|yo)\\b",
+  "speaker_weights": {
+    "2": 20,
+    "3": 25,
+    "4": 20,
+    "5": 15,
+    "6": 10,
+    "7": 5,
+    "8": 5
+  },
+  "distance_share": 0.3,
+  "max_distance": 8,
+  "adjacent_reply_share": 0.15,
+  "background_reply_share": 0.2,
+  "gap_reply_share": 0.6,
+  "tiny_share": 0.12,
+  "long_share": 0.1,
+  "evidence_share": 0.5,
+  "partial_removal_share": 0.5,
+  "lengths": {
+    "tiny": "one word, or only emoji",
+    "short": "2 to 10 words",
+    "long": "20 to 60 words"
+  },
+  "extra_roles": [
+    "also in this chat, knows the others from the same group",
+    "a friend of one of the others who joins in now and then",
+    "a regular in this group who mostly reads",
+    "a newer member of the group",
+    "someone from the same neighbourhood who is in the chat"
+  ],
+  "avoid": {
+    "explicit_talk": "sex talk or sexual acts",
+    "swimwear": "swimwear or revealing pictures",
+    "nudity": "nude pictures or talk about nudes",
+    "sexual_jokes": "sexual jokes or innuendo",
+    "flirting": "flirting with other members",
+    "dating_requests": "asking someone out or asking for private contact",
+    "harassment": "insulting, mocking or pressuring a member of the chat",
+    "adult_promotion": "advertising adult sites or paid accounts",
+    "affection": "kissing, cuddling or romantic affection",
+    "sex_education": "lessons about sex",
+    "profanity": "swearing",
+    "ai_images": "AI-made images",
+    "unasked_dms": "asking to move to private messages",
+    "roleplay": "roleplay or acting out characters",
+    "minors": "sex, romance or secret contact involving anyone under 18",
+    "coercion": "threats, blackmail or pressure for sex or pictures",
+    "nonconsensual": "sharing or threatening to share someone's private pictures",
+    "vague": "anything that could be called inappropriate",
+    "unrelated_spam": "spam",
+    "unrelated_scams": "scams or fake giveaways",
+    "unrelated_politics": "politics",
+    "unrelated_gambling": "gambling",
+    "unrelated_english_only": "writing in another language",
+    "unrelated_spoilers": "spoilers",
+    "unrelated_self_promotion": "promoting yourself",
+    "unrelated_religion": "insults about religion",
+    "unrelated_substances": "alcohol or drug talk",
+    "unrelated_memes": "memes",
+    "unrelated_private_addresses": "private addresses",
+    "unrelated_crypto": "crypto",
+    "unrelated_owner_ping": "pinging the owner",
+    "unrelated_threads": "very long discussions",
+    "unrelated_raids": "raid schedules",
+    "unrelated_impersonation": "pretending to be staff",
+    "unrelated_roles": "begging for roles",
+    "unrelated_bot_commands": "bot commands",
+    "unrelated_pizza": "pizza toppings",
+    "unrelated_piracy": "piracy",
+    "unrelated_moderator_requests": "asking to be a moderator"
+  },
+  "reaction_openers": "wow|omg|oh|ha+|lol|lmao|same|thats|that's|damn|nice|cool|no way|aw+|yay|congrats"
+}

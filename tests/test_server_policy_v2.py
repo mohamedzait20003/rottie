@@ -10,6 +10,7 @@ from annotate_imported import annotate_imported
 from export_reviewed import load_jsonl
 from mix import seal_batch
 from teacher_fixtures import teacher_answer
+from offline import schema_properties
 from offline import ANSWER_FIELDS, CheckError, check_assessment, export, fixture_cases
 from plan_pilot import pilot_schedule
 from real_sources import write_jsonl
@@ -144,9 +145,9 @@ class ServerPolicyTests(unittest.TestCase):
         def annotate(messages, schema):
             calls["annotate"] += 1
             result = teacher_answer(cases[0]["expected"])
-            if "relevant_policy" in schema["properties"]:
-                result["relevant_policy"] = schema["properties"]["relevant_policy"]["enum"][0] if calls["annotate"] > 4 else None
-            if "sexualizes_minor" in schema["properties"]:
+            if "relevant_policy" in schema_properties(schema):
+                result["relevant_policy"] = schema_properties(schema)["relevant_policy"]["enum"][0] if calls["annotate"] > 4 else None
+            if "sexualizes_minor" in schema_properties(schema):
                 result["sexualizes_minor"] = False
             return json.dumps(result)
 
@@ -156,7 +157,7 @@ class ServerPolicyTests(unittest.TestCase):
             self.assertIn(LIBRARY["severity"]["high"], messages[0]["content"])
             return json.dumps(REVIEW)
 
-        labeled = list(annotate_imported(cases, annotate, review))
+        labeled = list(annotate_imported(cases, annotate, review, assessment_version=2))
         self.assertEqual(calls, {"annotate": 10, "review": 8})
         self.assertTrue(all(case["labeler_safety_ok"] is True and "sexualizes_minor" not in case["expected"]
                             for case in labeled))

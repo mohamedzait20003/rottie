@@ -14,16 +14,16 @@ from threading import Condition, Event, Lock, Thread
 from time import monotonic, sleep
 
 from export_reviewed import checked_rows, family_cases, safe_family
-from generate_pilot import (FAMILY_ATTEMPTS, GENERATION_ERRORS, VARIANTS, RelabelContrastError, assignments,
-                            failure_reason, flip_feedback, mechanism_for, run_family)
+from generate_pilot import (FAMILY_ATTEMPTS, GENERATION_ERRORS, VARIANTS, DidNotFlip, RelabelContrastError, RejectedReview, assignments,
+                            failure_reason, flip_feedback, terminal_flip, mechanism_for, run_family, save_disputes)
 from g4_servers import ROOT, public_env
-from offline import PENDING_IMAGES, visible_conversation
-from plan_pilot import pilot_schedule
+from offline import prefix_cases, PENDING_IMAGES, schema_properties, visible_conversation
+from plan_pilot import check_wording_reuse, pilot_schedule
 from publish_batches import atomic_write, batch_name
 from splits import assign_splits, template_key
 
 
-CASE_ID = re.compile(r"(.+)-(" + "|".join(VARIANTS) + r")(?:-opposing)?")
+CASE_ID = re.compile(r"(.+)-(" + "|".join(VARIANTS) + r")(?P<prefix_or_opposing>-opposing|-prefix-.+)?")
 DRAIN_SECONDS = 120
 
 
@@ -53,7 +53,8 @@ class Published:
                     continue
                 previous = (case_id, split, visible)
                 target = json.loads(visible)["turns"][-1]["text"]
-                self.targets.setdefault(target, family)
+                if not (match["prefix_or_opposing"] or "").startswith("-prefix-"):
+                    self.targets.setdefault(target, family)
                 # A legacy conflict cannot be extended by a new family.
                 key = template_key(visible)
                 if self.templates.setdefault(key, split) != split:
@@ -62,7 +63,8 @@ class Published:
     def add(self, record):
         family = record["family_id"]
         cases = family_cases(record)
-        keys = {template_key(visible_conversation(case["conversation"])) for case in cases}
+        keys = {template_key(visible_conversation(label["conversation"])) for case in cases
+                for label in (case, *prefix_cases(case))}
         fixed = {self.templates[key] for key in keys if key in self.templates}
         if None in fixed or len(fixed) > 1:
             return None
@@ -128,13 +130,17 @@ class Publisher:
 
 
 class Session:
-    def __init__(self, work, servers, repo, publisher_env, seed, batch_size, *, style_pool):
+    def __init__(self, work, servers, repo, publisher_env, seed, batch_size, *, style_pool, launcher=None, reviewers=None, prefix_targets=1):
         assert batch_size > 0
         self.work = work
         self.servers = servers
+        self.launcher = launcher
         self.seed = seed
         self.style_pool = style_pool
+        self.prefix_targets = prefix_targets
         self.batch_size = batch_size
+        rows = list(pilot_schedule(seed, release=True))
+        check_wording_reuse(rows)
         self.publisher = Publisher(work, repo, publisher_env)
         self.index = self.publisher.resume(seed)
         self.next_batch = self.index.next_batch
@@ -144,11 +150,11 @@ class Session:
         self.lock = Lock()
         self.tokens = 0
         self.cutoffs = Counter(dict.fromkeys(("plan", "write", "edit", "filler", "annotate", "review"), 0))
-        self.done = self.failed = 0
+        self.done = self.failed = self.dropped_disputed = 0
         self.pending = []
         self.schedule = assignments(
-            (json.dumps(slot) for slot in pilot_schedule(seed, release=True)),
-            self.index.families,
+            (json.dumps(slot) for slot in rows),
+            self.index.families, reviewers, vllm=launcher is not None,
         )
         self.ready = False
         self.ended = False
@@ -160,9 +166,9 @@ class Session:
 
     def client(self, server, stage, messages, **options):
         reply = server.complete(self.stop, messages, **options)
-        properties = options["response_format"]["schema"]["properties"]
+        properties = schema_properties(options["response_format"]["schema"])
         if stage == "writer":
-            stage = next((name for field, name in (("situation", "plan"), ("edits", "edit"), ("before_block", "write"))
+            stage = next((name for field, name in (("situation", "plan"), ("edits", "edit"), ("before_block", "write"), ("texts", "write"))
                           if field in properties), "write" if "prefixItems" in properties.get("turns", {}) else "filler")
         with self.lock:
             self.tokens += reply.completion_tokens
@@ -185,23 +191,30 @@ class Session:
                     slot, *clients, family_seed=f"{self.seed}:{attempt}", models=tuple(server.alias for server in servers),
                     attempts=attempts, failure_reasons=reasons, plan_feedback=flip_feedback(reasons),
                     claim_target=partial(self.claim, family), style_pool=self.style_pool, diagnostics=diagnostics,
+                    prefix_targets=self.prefix_targets,
                 )
                 break
             except (*GENERATION_ERRORS, OSError) as error:
                 record = {"family_id": family, "failure": type(error).__name__,
                           "failure_reason": failure_reason(error), "diagnostics": diagnostics}
-                if isinstance(error, RelabelContrastError):
+                if terminal_flip(error, attempt + 1) or isinstance(error, RejectedReview):
+                    break
+                if isinstance(error, (DidNotFlip, RelabelContrastError)):
                     continue
                 if getattr(error, "pilot_stage", None) != "plan" or not flip_feedback(reasons):
                     break
+        if "failure" in record and diagnostics.get("review_disagreement"):
+            record["dropped_disputed"] = True
         mechanism = mechanism_for(slot)
-        record.update(mechanism_id=mechanism["id"], gap=mechanism.get("gap"),
+        record.update(mechanism_id=mechanism["id"], rule=mechanism.get("rule"), gap=mechanism.get("gap"),
                       story_kind=slot.get("story_kind", "plain"), attempts=attempts,
                       family_attempts=attempt + 1, failure_reasons=dict(reasons))
+        if diagnostics.get("disputes"):
+            record["diagnostics"] = {**record.get("diagnostics", {}), "disputes": diagnostics["disputes"]}
         record["elapsed_seconds"] = round(monotonic() - began, 3)
         return record
 
-    def collect(self, record):
+    def collect(self, record, *, checkpoint=True):
         if safe_family(record):
             splits = self.index.add(record)
             if splits is None:
@@ -213,8 +226,11 @@ class Session:
                 self.done += 1
         if not safe_family(record):
             self.failed += 1
-        with self.log.open("a", encoding="utf-8") as stream:
-            stream.write(json.dumps(record, ensure_ascii=False) + "\n")
+            self.dropped_disputed += bool(record.get("dropped_disputed"))
+        if checkpoint:
+            save_disputes(self.log, record)
+            with self.log.open("a", encoding="utf-8") as stream:
+                stream.write(json.dumps(record, ensure_ascii=False) + "\n")
         if self.ready:
             self.seal()
 
@@ -243,12 +259,32 @@ class Session:
             last = self.publisher.last or "none"
             retries = self.publisher.retries
             waiting = self.done - self.publisher.pushed
-        print(f"done {self.done} | failed {self.failed} | waiting {waiting} to publish | in flight {active} | "
+        print(f"done {self.done} | failed {self.failed} | dropped_disputed {self.dropped_disputed} | "
+              f"waiting {waiting} to publish | in flight {active} | "
               f"{3600 * (self.done - self.start_done) / elapsed:.1f} stories/hour | {rate:.1f} tokens/s | "
               f"next push at {self.done + self.batch_size - len(self.pending)} done | last pushed {last} | "
               f"Hub retries {retries} | length cut-offs (plan/write/edit/filler/annotate/review) {cutoffs}", flush=True)
 
     def run(self, slots, deadline, *, long=False):
+        if self.launcher:
+            from l4.batch_pilot import run
+
+            def collect(record):
+                if record["family_id"] not in self.index.families:
+                    self.collect(record, checkpoint=False)
+
+            def track(stage, reply, max_tokens):
+                with self.lock:
+                    self.tokens += reply.completion_tokens
+                    if stage in self.cutoffs and (reply.finish_reason == "length" or (
+                            reply.finish_reason is None and reply.completion_tokens >= max_tokens)):
+                        self.cutoffs[stage] += 1
+
+            run(None, self.work, 2**63 - 1, self.launcher.teachers, self.launcher.start,
+                style_pool=self.style_pool, vllm=self.launcher.vllm, assigned=slots,
+                on_record=collect, on_reply=track, deadline=deadline, notebook_seed=self.seed,
+                known_targets=self.index.targets, residency=self.launcher.residency, prefix_targets=self.prefix_targets)
+            return
         pool = ThreadPoolExecutor(max_workers=self.workers)
         active = set()
         report_at = monotonic() + 60

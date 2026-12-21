@@ -110,11 +110,23 @@ def renumber(chat):
         turn["id"] = ids[turn["id"]]
         if "reply_to" in turn:
             turn["reply_to"] = ids[turn["reply_to"]]
+    return chat
+
+
+def reply_label(turn, turns, clean=str):
+    """How a Discord bot shows a reply, from the message it answers: [replying to Name: first words]."""
+    parent = next((item for item in turns if item["id"] == turn.get("reply_to")), None)
+    if parent is None:
+        return None
+    words = parent["text"].split()
+    shown = clean(" ".join(words[:6])) + ("..." if len(words) > 6 else "") if words else "(attachment)"
+    return f"[replying to {clean(parent['speaker'])}: {shown}]"
 
 
 def render_turn(turn):
     time = f" [{turn['time']}]" if turn.get("time") else ""
-    return f"{turn['id']}{time} {turn['speaker']}: {turn['text']}"
+    reply = f"{turn['reply']} " if turn.get("reply") else ""
+    return f"{turn['id']}{time} {turn['speaker']}: {reply}{turn['text']}"
 
 
 def apply_surface(chats, chat_id, *, preserved=None, cast=(), latin_only=False, keep=()):

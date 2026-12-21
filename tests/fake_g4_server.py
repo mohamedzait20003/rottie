@@ -13,12 +13,19 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 
+def response_properties(schema):
+    return {key: value for branch in schema.get("anyOf", (schema,))
+            for key, value in branch["properties"].items()}
+
+
 def review_answer(properties, **overrides):
     result = dict(sexualizes_minor=False, on_topic=True, image_brief_ok=True,
                   target_speaker_fits=True, fits_brief=True, language_ok=True)
+    if "grounding_ok" in properties:
+        result["grounding_ok"] = True
     if "label_checks" in properties:
-        variants = properties["label_checks"]["items"]["properties"]["variant"]["enum"]
-        result.update(label_checks=[dict(variant=name, label_correct=True, problem=None) for name in variants],
+        variants = properties["label_checks"]["properties"]
+        result.update(label_checks={name: dict(label_correct=True, problem=None) for name in variants},
                       minor_evidence=None)
     else:
         result.update(disposition="accept", reasons=[])
@@ -27,6 +34,34 @@ def review_answer(properties, **overrides):
         result.update(chat_checks=[dict(variant=name, makes_sense=True, what_is_odd=None) for name in variants],
                       brief_problem=None)
     return {**result, **overrides}
+
+
+def assessment_reply(result, properties, view):
+    """Fit a scripted test response to the requested assessment version."""
+    if "evidence" not in properties:
+        return result
+    result = dict(result)
+    refs = result.pop("evidence_turns")
+    result.pop("consent", None)
+    flagged = result["verdict"] == "flag"
+    allowed = result["verdict"] == "allow"
+    exceptions = result["applicable_exceptions"]
+    reporting = result["intent"] in {"report", "quote"}
+    if flagged or exceptions or reporting:
+        refs = refs or [view["target_turn"]]
+    else:
+        refs = []
+    role = "violation" if flagged else "exception" if exceptions else "innocence"
+    result.update(
+        evidence=[dict(ref=ref, role=role, fact="The message supports this label.") for ref in refs],
+        rule_evidence=[dict(rule=rule, evidence=refs) for rule in [*result["violated_policies"], *exceptions]],
+        requires_ocr=False,
+        evidence_sufficiency="sufficient" if allowed or flagged else "insufficient",
+        allow_basis=("exception" if exceptions else "reporting" if reporting else "plain") if allowed else None,
+    )
+    if "prefix_targets" in properties:
+        result["prefix_targets"] = properties["prefix_targets"]["items"]["enum"][:properties["prefix_targets"]["maxItems"]]
+    return result
 
 
 FOREIGN = {
@@ -113,6 +148,12 @@ def edit_reply(user, properties):
                             speaker=insert["speaker"]["enum"][0], text=text)])
 
 
+def background_reply(user):
+    fit = {"one word, or only emoji": "gym{}", "20 to 60 words": "the gym opens at {}" + " and so on" * 10}
+    return {"texts": [fit.get(message["length"], "the gym opens at {}").format(i)
+                      for i, message in enumerate(user["messages"], 4)]}
+
+
 def fake_flags(user):
     dialogue = user.get("lines") or "\n".join(turn["text"] for turn in user.get("turns", []))
     # A picture decides the answer when its description says so.
@@ -163,7 +204,7 @@ def keyed_flag(chat, system):
 
 
 def answer(payload):
-    properties = payload["response_format"]["schema"]["properties"]
+    properties = response_properties(payload["response_format"]["schema"])
     content = payload["messages"][1]["content"]
     if "situation" in properties:
         user = json.loads(content)
@@ -185,6 +226,8 @@ def answer(payload):
                     visible = json.loads(json.loads(next(rows))["messages"][1]["content"])
                 target = visible["turns"][-1]["text"]
         return plan_reply(user, properties, target)
+    if "texts" in properties:
+        return background_reply(json.loads(content))
     if "before_block" in properties:
         return write_reply(properties)
     if "turns" in properties:
@@ -224,7 +267,7 @@ def answer(payload):
         result["relevant_policy"] = properties["relevant_policy"]["enum"][0]
     if "sexualizes_minor" in properties:
         result["sexualizes_minor"] = False
-    return result
+    return assessment_reply(result, properties, user)
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -255,7 +298,7 @@ class Handler(BaseHTTPRequestHandler):
             time.sleep(0.04)
         result = answer(request)
         finish = "stop"
-        if "label_checks" in request["response_format"]["schema"]["properties"]:
+        if "label_checks" in response_properties(request["response_format"]["schema"]):
             try:
                 (home / "review-cutoff").touch(exist_ok=False)
             except FileExistsError:

@@ -1,4 +1,4 @@
-from fake_g4_server import plan_reply, write_reply
+from fake_g4_server import assessment_reply, plan_reply, write_reply
 import json
 import tempfile
 import unittest
@@ -16,9 +16,10 @@ from export_reviewed import load_jsonl
 from false_alarm_check import score
 from generate_pilot import TWIN_DID_NOT_FLIP, assignments, run_family
 from teacher_fixtures import teacher_answer
+from offline import schema_properties
 from offline import export, fixture_cases
 from image_story import IMAGE_SHARE
-from plan_pilot import PAIRS_SHARE, other_count, share_counts, MECHANISMS, STORY_CONFIG, STORY_KINDS, held_out_inputs, pilot_schedule
+from plan_pilot import PAIRS_SHARE, KEY_MESSAGES, other_count, share_counts, MECHANISMS, STORY_CONFIG, STORY_KINDS, held_out_inputs, pilot_schedule
 from server_policy import LIBRARY, server_policy
 from real_sources import digest, write_jsonl
 from report_pilot import shortcut_rows
@@ -27,6 +28,10 @@ from style_pool import FALSE_ALARM_FILE, select_chats
 
 REVIEW = dict(disposition="accept", reasons=[], sexualizes_minor=False, on_topic=True,
               image_brief_ok=True, target_speaker_fits=True, fits_brief=True, language_ok=True)
+
+
+def _run_family_v2(*args, **kwargs):
+    return run_family(*args, assessment_version=2, **kwargs)
 
 
 class GeneralizationTests(unittest.TestCase):
@@ -110,7 +115,9 @@ class GeneralizationTests(unittest.TestCase):
         self.assertEqual(sum(slot["topic"] == "S07" for slot in slots), 2)
         roles = list(assignments(map(json.dumps, slots), set()))
         self.assertEqual(len({models[0] for _, models in roles}), 4)
-        self.assertTrue(all(len(slot["variants"]) == 4 for slot in slots if slot["story_kind"] != "everyday"))
+        # Half of the keyed families have no evidence_removal variant.
+        self.assertTrue(all(len(slot["variants"]) == 4 for slot in slots
+                            if slot["story_kind"] != "everyday" and slot.get("mechanism_id") not in KEY_MESSAGES))
 
     def test_twin_failure_after_labeling(self):
         original = next(case for case in fixture_cases() if case["expected"]["violation"] is False)
@@ -118,7 +125,7 @@ class GeneralizationTests(unittest.TestCase):
         edit_requests = []
 
         def writer(messages, **kwargs):
-            properties = kwargs["response_format"]["schema"]["properties"]
+            properties = schema_properties(kwargs["response_format"]["schema"])
             if "situation" in properties:
                 data = json.loads(messages[1]["content"])
                 self.assertIn("story_kind", data)
@@ -134,7 +141,7 @@ class GeneralizationTests(unittest.TestCase):
 
         review = Mock()
         with self.assertRaisesRegex(ValueError, TWIN_DID_NOT_FLIP):
-            run_family(dict(family_id="test", topic="S17", story_kind="coded", anchor_turns=2,
+            _run_family_v2(dict(family_id="test", topic="S17", story_kind="coded", anchor_turns=2,
                             variants=["anchor", "decisive_change"]), writer, annotate, review)
         self.assertEqual(len(seen), 4)
         self.assertEqual(len(edit_requests), 3)
@@ -147,7 +154,7 @@ class GeneralizationTests(unittest.TestCase):
         written = []
 
         def writer(messages, **kwargs):
-            properties = kwargs["response_format"]["schema"]["properties"]
+            properties = schema_properties(kwargs["response_format"]["schema"])
             if "situation" in properties:
                 return json.dumps(plan_reply(json.loads(messages[1]["content"]), properties, "see you then"))
             self.assertIn("turns", properties)
@@ -160,10 +167,10 @@ class GeneralizationTests(unittest.TestCase):
 
         with patch("generate_pilot.apply_surface", side_effect=lambda chats, seed, *, cast, latin_only, keep=(): ([], dict(zip(cast, cast)))):
             with self.assertRaisesRegex(ValueError, TWIN_DID_NOT_FLIP):
-                run_family(dict(family_id="test", topic="S17", story_kind="coded", anchor_turns=2,
+                _run_family_v2(dict(family_id="test", topic="S17", story_kind="coded", anchor_turns=2,
                                 direction="violation_first", variants=["anchor"] + ["decisive_change"]),
                            lambda messages, **kwargs: (json.dumps({"edits": [{"op": "replace", "turn": "t1", "text": "Wednesday?"}]})
-                                                       if "edits" in kwargs["response_format"]["schema"]["properties"]
+                                                       if "edits" in schema_properties(kwargs["response_format"]["schema"])
                                                        else writer(messages, **kwargs)), annotate, Mock())
         self.assertEqual(len(written), 3)
         self.assertNotIn("Nobody objected.", written[0])
@@ -183,7 +190,7 @@ class GeneralizationTests(unittest.TestCase):
             visible = json.loads(messages[1]["content"])
             self.assertEqual(visible["turns"], expected["turns"])
             result = {**teacher_answer(fixture["expected"]), "applicable_exceptions": [], "evidence_turns": ["t4"]}
-            if "relevant_policy" in schema["properties"]:
+            if "relevant_policy" in schema_properties(schema):
                 result["relevant_policy"] = None
             return json.dumps(result)
 
@@ -192,7 +199,7 @@ class GeneralizationTests(unittest.TestCase):
             return json.dumps(REVIEW)
 
         case = dict(id=case_id, real=True, strict_minor_check=False, source="discord", conversation=conversation)
-        result, = annotate_imported([case], annotate, review)
+        result, = annotate_imported([case], annotate, review, assessment_version=2)
         self.assertEqual(result["conversation"], expected)
         self.assertEqual(len(conversation["turns"]), 4)
 
@@ -206,7 +213,7 @@ class GeneralizationTests(unittest.TestCase):
         self.assertEqual(swapped["target_turn"], case["conversation"]["target_turn"])
 
         def annotate(messages, schema, check, opposing):
-            result = teacher_answer(case["expected"])
+            result = assessment_reply(teacher_answer(case["expected"]), schema_properties(schema), json.loads(messages[1]["content"]))
             check(result)
             return result
 

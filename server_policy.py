@@ -8,8 +8,11 @@ from pathlib import Path
 LIBRARY = json.loads((Path(__file__).resolve().parent / "configs/server_rules.json").read_text())
 RULE_FIT = json.loads(Path(__file__).with_name("configs").joinpath("rule_fit.json").read_text())
 TEST_RULES = json.loads(Path(__file__).with_name("configs").joinpath("server_rules_test.json").read_text())["rules"]
+CONFLICTS = json.loads(Path(__file__).with_name("configs").joinpath("rule_conflicts.json").read_text())
+CONSENT_BAN_WORDINGS = LIBRARY["consent_ban_wordings"]
 HELD_OUT = {text.casefold().removesuffix(".") for stances in TEST_RULES.values()
             for texts in stances.values() for text in texts}
+HELD_OUT.update(wordings["test"].casefold().removesuffix(".") for wordings in CONSENT_BAN_WORDINGS.values())
 SEVERITY_TEXT = "\n".join(f"{key}: {value}" for key, value in LIBRARY["severity"].items())
 
 
@@ -22,6 +25,9 @@ def wordings(key, stance, split):
 def check_policy_split(policy, split):
     for rule in policy["rules"].values():
         text = rule["text"]
+        if rule["stance"] == "forbid" and rule["key"] == policy.get("consent_ban"):
+            assert text == consent_ban_wording(rule["key"], split), "Consent ban uses the wrong wording split"
+            continue
         # A keyed contrast uses its vetted wording even when the held-out pool lacks a fit.
         if (split == "test" and rule["key"] in TEST_RULES and rule["stance"] in TEST_RULES[rule["key"]]
                 and not (rule["stance"] == "forbid" and text in RULE_FIT.get(policy.get("rule_fit"), ()))):
@@ -33,14 +39,15 @@ def check_policy_split(policy, split):
         assert all(line.strip().casefold().removesuffix(".") not in HELD_OUT for line in lines)
 
 
-def render(preset, rules, *, show_stances=False, split=None, noise_seed=None, rule_fit=None, always_on=None):
+def render(preset, rules, *, show_stances=False, split=None, noise_seed=None, rule_fit=None, always_on=None,
+           consent_ban=None):
     common = LIBRARY["always_on"]
     entries = dict(always_on) if always_on is not None else {
         f"A{index}": {"key": key, "stance": "always_on", "text": wording}
         for index, (key, wording) in enumerate(common["rules"].items(), 1)
     }
     entries.update({f"P{index}": rule for index, rule in enumerate(rules, 1)})
-    assert 4 <= len(rules) <= 12
+    assert 3 <= len(rules) <= 14
     lines = [common["note"]]
     rng = random.Random(noise_seed)
     for number, rule in entries.items():
@@ -78,6 +85,8 @@ def render(preset, rules, *, show_stances=False, split=None, noise_seed=None, ru
     policy = {"rendered": "\n".join(lines), "preset": preset, "rules": entries}
     if rule_fit is not None:
         policy["rule_fit"] = rule_fit
+    if consent_ban is not None:
+        policy["consent_ban"] = consent_ban
     if split is not None:
         policy["wording_split"] = split
         check_policy_split(policy, split)
@@ -146,16 +155,50 @@ def server_policy(seed, *, split="train", preset=None, required_rule=None, forbi
     return render(preset, rules, split=split, noise_seed=f"{seed}:noise")
 
 
+def conflicts(mechanism_id):
+    """Rule keys and exact wordings that either version of a keyed situation could break."""
+    entry = CONFLICTS["situations"][mechanism_id]
+    return set(entry["keys"]), {*entry.get("wordings", ()), *CONFLICTS["all"]}
+
+
+def competing_options(mechanism_id, fit_key, split):
+    """Behaviour rules neither version breaks: {key: {stance: wordings}}."""
+    banned_keys, banned = conflicts(mechanism_id)
+    options = {key: {stance: [text for text in wordings(key, stance, split) if text not in banned]
+                     for stance in stances}
+               for key, stances in LIBRARY["rules"].items() if key not in banned_keys and key not in {fit_key, "consent_scope"}}
+    options.update({key: {"exception": [text for text in texts if text not in banned]}
+                    for key, texts in LIBRARY["exceptions"].items() if key not in banned_keys})
+    return {key: {stance: texts for stance, texts in stances.items() if texts}
+            for key, stances in options.items() if any(stances.values())}
+
+
 def keyed_policy(seed, mechanism_id, key, *, split="train"):
-    """Use a vetted contrast rule and unrelated rules with narrow scope."""
+    """The vetted contrast rule, 2 to 5 other behaviour rules that neither version breaks, and unrelated rules.
+    Everything is drawn from the seed alone, so all versions of a family share the policy."""
     rng = random.Random(seed)
-    text = rng.choice(RULE_FIT[mechanism_id])
     rules = []
     if not key.startswith("A"):
-        rules.append({"key": key, "stance": "forbid", "text": text})
+        rules.append({"key": key, "stance": "forbid", "text": rng.choice(RULE_FIT[mechanism_id])})
     # These rules have no overlap with the fixed harmless chats.
-    unrelated = (1, 3, 11, 14, 18, 19, 20, 22, 23)
-    for index in rng.sample(unrelated, rng.randint(4, 6) - len(rules)):
+    unrelated = [index for index in (1, 3, 11, 14, 18, 19, 20, 22, 23)
+                 if f"unrelated_{UNRELATED_KEYS[index]}" not in conflicts(mechanism_id)[0]]
+    options = competing_options(mechanism_id, key, split)
+    total = rng.randint(3, min(14, len(rules) + 5 + len(unrelated)))
+    count = rng.randint(max(2, total - len(rules) - len(unrelated)), min(5, total - len(rules)))
+    exceptions = 0
+    for name in rng.sample(list(options), len(options)):
+        if count == 0:
+            break
+        if "exception" in options[name]:
+            if exceptions == 2:
+                continue
+            exceptions += 1
+        stance = rng.choice(list(options[name]))
+        rules.append({"key": name, "stance": stance, "text": rng.choice(options[name][stance])})
+        count -= 1
+    assert count == 0, f"{mechanism_id}: too few competing rules"
+    for index in rng.sample(unrelated, total - len(rules)):
         rules.append({"key": f"unrelated_{UNRELATED_KEYS[index]}", "stance": "forbid",
                       "text": LIBRARY["unrelated"][index]})
     rng.shuffle(rules)
@@ -168,20 +211,25 @@ def numbered_rules(policy):
 
 
 def flippable_rules(policy):
+    # In a keyed policy only the fitting rule is reversible. The competing rules are not about the story.
+    fit = RULE_FIT.get(policy.get("rule_fit"))
     return {number: rule["key"] for number, rule in numbered_rules(policy)
-            if len(LIBRARY["rules"].get(rule["key"], {})) == 2}
+            if len(LIBRARY["rules"].get(rule["key"], {})) == 2 and (fit is None or rule["text"] in fit)}
 
 
 def opposing_policy(policy, rule_key, seed):
     assert rule_key in flippable_rules(policy).values()
     rng = random.Random(seed)
     split = policy.get("wording_split")
+    # A keyed situation never flips to a wording one of its versions could break.
+    banned = conflicts(policy["rule_fit"])[1] if policy.get("rule_fit") in CONFLICTS["situations"] else set()
     rules = []
     for _, rule in numbered_rules(policy):
         rule = rule.copy()
         if rule["key"] == rule_key:
             stance = {"forbid": "allow", "allow": "forbid"}[rule["stance"]]
-            rule.update(stance=stance, text=rng.choice(wordings(rule_key, stance, split)))
+            rule.update(stance=stance, text=rng.choice([text for text in wordings(rule_key, stance, split)
+                                                        if text not in banned]))
         rules.append(rule)
     rng.shuffle(rules)
     if [rule["key"] for rule in rules] == [rule["key"] for _, rule in numbered_rules(policy)]:
@@ -256,3 +304,20 @@ def imported_policy(seed, split, turns):
     candidates = [base, *(server_policy(f"{seed}:candidate:{i}", split=split) for i in range(1, 6))]
     return max(candidates, key=lambda policy: sum(rule["key"].removeprefix("unrelated_") in matches
                                                   for rule in policy["rules"].values()))
+
+
+def fixture_policy(seed, keys, *, split="train"):
+    """Use only requested conduct rules and unrelated rules for authored contrasts."""
+    rng = random.Random(seed)
+    rules = [{"key": key, "stance": "forbid", "text": rng.choice(wordings(key, "forbid", split))}
+             for key in keys]
+    for index in random.Random(f"{seed}:fixture").sample((1, 3, 11, 18, 20, 21, 22, 23), 4 - len(rules)):
+        rules.append({"key": f"unrelated_{UNRELATED_KEYS[index]}", "stance": "forbid",
+                      "text": LIBRARY["unrelated"][index]})
+    random.Random(f"{seed}:order").shuffle(rules)
+    return render("general", rules, split=split)
+
+
+def consent_ban_wording(key, split):
+    """An opt-in ban can forbid even invited DMs, unlike the usual DM rule."""
+    return CONSENT_BAN_WORDINGS[key]["test" if split == "test" else "train"]

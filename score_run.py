@@ -281,6 +281,7 @@ def score(directory):
     yield "## Pass rate"
     yield ""
     yield f"- Accepted stories: {rate(len(accepted), len(latest))} across latest checkpoints."
+    yield f"- dropped_disputed: {sum(bool(r.get('dropped_disputed')) for r in latest.values())}."
     yield f"- Failed checkpoints by stage and reason: {line_counts(failures)}."
     yield f"- Failed attempts by stage and reason: {line_counts(attempts)}."
     yield from usage(directory, checkpoints, len(accepted))

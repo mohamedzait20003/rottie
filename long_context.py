@@ -19,8 +19,17 @@ def check_context(messages, output_tokens):
         raise CheckError("Teacher prompt exceeds the context budget")
 
 
-def compact_chat(chat, *, omit_filler=False):
-    visible = json.loads(visible_conversation(chat, image_briefs=True))
+def fit_review_prompt(render, output_tokens, *, long_context):
+    prompt = render()
+    if long_context and prompt_tokens(prompt) + output_tokens > CONTEXT:
+        prompt = render(omit_filler=True)
+    if prompt_tokens(prompt) + output_tokens > CONTEXT:
+        prompt = render(omit_filler=long_context, omit_reasoning=True)
+    return prompt
+
+
+def compact_chat(chat, *, omit_filler=False, grounded_ids=False):
+    visible = json.loads(visible_conversation(chat, image_briefs=True, grounded_ids=grounded_ids))
     lines = []
     skipping = False
     filler = {turn["id"] for turn in chat["turns"] if turn.get("filler")}

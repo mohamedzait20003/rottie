@@ -82,11 +82,14 @@ def fill(rows, results, pictures):
         assert row.get("config") == PENDING_IMAGES, row.get("case_id")
         family_id = row["family_id"]
         reasons.setdefault(family_id, set()).update(row_problems(row, results, pictures))
-        if row.get("story_kind") == "image":
+        if row.get("story_kind") == "image" and "prefix_target" not in row:
             group = groups.setdefault(family_id, set())
-            group.add((row["case_id"], row["mode"]))
+            group.add((row["case_id"], row["mode"], row.get("assessment_version", 2)))
     for family_id, found in groups.items():
-        required = {(f"{family_id}-{variant}", mode) for mode in MODES
+        versions = {version for _, _, version in found}
+        version = next(iter(versions))
+        modes = ("standard",) if version == 3 else MODES
+        required = {(f"{family_id}-{variant}", mode, version) for mode in modes
                     for variant in ("anchor", "decisive_change", "invariance_control", "evidence_removal")}
         if found != required:
             reasons[family_id].add("Missing or unexpected image-family rows")

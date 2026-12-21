@@ -11,8 +11,13 @@ import plan_pilot
 from fake_g4_server import answer
 from generate_pilot import run_family
 from image_story import IMAGE_STORIES, MODES, versions
+from offline import schema_properties
 from offline import export, image_slots, visible_conversation
 from plan_pilot import pilot_schedule
+
+def _run_family_v2(*args, **kwargs):
+    return run_family(*args, assessment_version=2, **kwargs)
+
 
 SEEDS = (0, 314, 987)
 MODELS = ("qwen4", "muse", "inkling")
@@ -33,10 +38,10 @@ def run(slot, *, role_prompts=None):
     seen = []
 
     def client(messages, **options):
-        seen.append((options["response_format"]["schema"]["properties"], messages))
+        seen.append((schema_properties(options["response_format"]["schema"]), messages))
         return json.dumps(answer({"messages": messages, "model": "qwen4", **options}))
 
-    record = run_family(slot, client, client, client, models=MODELS)
+    record = _run_family_v2(slot, client, client, client, models=MODELS)
     return record, seen
 
 

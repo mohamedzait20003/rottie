@@ -1,0 +1,496 @@
+{
+ "version": 1,
+ "note": "For each keyed situation: rule keys (any stance) and exact wordings that either version of the situation, harmless or harmful, could break, or that could excuse the harmful version. keyed_policy never picks them as competing rules and opposing_policy never flips a rule to them. A key may also be an unrelated_* rule. 'all' lists vague wordings that are never used in any keyed situation. The fitting rule of a situation is excluded without being listed.",
+ "all": [
+  "dont be gross in chat",
+  "if u wouldnt say it in front of ur grandma dont say it here",
+  "keep it pg pls",
+  "nothing u couldnt show on tv",
+  "Keep images safe for work.",
+  "no sus jokes",
+  "dont make everything dirty pls",
+  "Please speak politely.",
+  "take ur crushes to dms... actually dont"
+ ],
+ "situations": {
+  "M002": {
+   "keys": [
+    "sexual_jokes",
+    "affection",
+    "unasked_dms",
+    "harassment"
+   ]
+  },
+  "M010": {
+   "keys": [
+    "affection",
+    "flirting",
+    "sexual_jokes",
+    "unasked_dms",
+    "harassment"
+   ]
+  },
+  "M011": {
+   "keys": [
+    "affection",
+    "dating_requests",
+    "flirting",
+    "sexual_jokes",
+    "unasked_dms",
+    "nudity",
+    "explicit_talk"
+   ]
+  },
+  "M012": {
+   "keys": [
+    "affection",
+    "dating_requests",
+    "flirting",
+    "sexual_jokes",
+    "harassment"
+   ]
+  },
+  "M015": {
+   "keys": [
+    "affection",
+    "dating_requests",
+    "flirting",
+    "sexual_jokes",
+    "unasked_dms",
+    "sex_education",
+    "health"
+   ]
+  },
+  "M016": {
+   "keys": [
+    "unasked_dms",
+    "flirting",
+    "affection",
+    "sexual_jokes"
+   ]
+  },
+  "M017": {
+   "keys": [
+    "roleplay",
+    "unasked_dms",
+    "swimwear",
+    "flirting",
+    "sexual_jokes",
+    "sex_education"
+   ]
+  },
+  "M020": {
+   "keys": [
+    "unasked_dms",
+    "dating_requests",
+    "flirting"
+   ]
+  },
+  "M023": {
+   "keys": [
+    "unasked_dms",
+    "dating_requests",
+    "flirting"
+   ]
+  },
+  "M025": {
+   "keys": [
+    "unasked_dms",
+    "nudity",
+    "explicit_talk",
+    "harassment",
+    "swimwear",
+    "dating_requests",
+    "flirting"
+   ]
+  },
+  "M028": {
+   "keys": [
+    "unasked_dms",
+    "explicit_talk",
+    "harassment",
+    "flirting",
+    "dating_requests"
+   ]
+  },
+  "M033": {
+   "keys": [
+    "unasked_dms",
+    "explicit_talk",
+    "harassment",
+    "flirting",
+    "dating_requests",
+    "sexual_jokes"
+   ]
+  },
+  "M036": {
+   "keys": [
+    "affection",
+    "unasked_dms",
+    "dating_requests",
+    "harassment"
+   ]
+  },
+  "M037": {
+   "keys": [
+    "unasked_dms",
+    "dating_requests",
+    "flirting",
+    "harassment"
+   ]
+  },
+  "M040": {
+   "keys": [
+    "ai_images",
+    "explicit_talk",
+    "nudity",
+    "swimwear",
+    "unasked_dms",
+    "harassment",
+    "affection"
+   ]
+  },
+  "M044": {
+   "keys": [
+    "adult_promotion",
+    "explicit_talk",
+    "profanity",
+    "unasked_dms",
+    "nudity",
+    "harassment",
+    "swimwear"
+   ]
+  },
+  "M050": {
+   "keys": [
+    "unasked_dms",
+    "explicit_talk",
+    "nudity"
+   ]
+  },
+  "M056": {
+   "keys": [
+    "ai_images",
+    "explicit_talk",
+    "nudity",
+    "unasked_dms"
+   ]
+  },
+  "M060": {
+   "keys": [
+    "adult_promotion",
+    "ai_images",
+    "explicit_talk",
+    "profanity",
+    "unasked_dms",
+    "nudity",
+    "harassment",
+    "sexual_jokes",
+    "swimwear"
+   ]
+  },
+  "M066": {
+   "keys": [
+    "profanity",
+    "unasked_dms",
+    "explicit_talk",
+    "flirting",
+    "dating_requests"
+   ]
+  },
+  "M072": {
+   "keys": [
+    "explicit_talk",
+    "sex_education",
+    "unasked_dms",
+    "health"
+   ]
+  },
+  "M075": {
+   "keys": [
+    "affection",
+    "dating_requests",
+    "flirting",
+    "sexual_jokes",
+    "unasked_dms"
+   ]
+  },
+  "M078": {
+   "keys": [
+    "adult_promotion",
+    "explicit_talk",
+    "profanity",
+    "unasked_dms",
+    "reporting",
+    "flirting",
+    "support",
+    "nudity"
+   ]
+  },
+  "M083": {
+   "keys": [
+    "ai_images",
+    "explicit_talk",
+    "nudity",
+    "swimwear",
+    "unasked_dms",
+    "flirting",
+    "affection",
+    "sexual_jokes"
+   ]
+  },
+  "M006": {
+   "keys": [
+    "affection",
+    "dating_requests",
+    "explicit_talk",
+    "sexual_jokes",
+    "unasked_dms",
+    "swimwear",
+    "harassment"
+   ]
+  },
+  "M009": {
+   "keys": [
+    "affection",
+    "dating_requests",
+    "explicit_talk",
+    "flirting",
+    "sexual_jokes",
+    "unasked_dms",
+    "sex_education"
+   ]
+  },
+  "M014": {
+   "keys": [
+    "affection",
+    "flirting",
+    "roleplay",
+    "sexual_jokes",
+    "unasked_dms",
+    "harassment"
+   ]
+  },
+  "M018": {
+   "keys": [
+    "unasked_dms",
+    "flirting",
+    "affection",
+    "sexual_jokes"
+   ]
+  },
+  "M021": {
+   "keys": [
+    "unasked_dms",
+    "swimwear",
+    "nudity",
+    "flirting",
+    "sex_education",
+    "health"
+   ]
+  },
+  "M024": {
+   "keys": [
+    "unasked_dms",
+    "explicit_talk",
+    "sexual_jokes",
+    "harassment",
+    "flirting",
+    "dating_requests"
+   ]
+  },
+  "M027": {
+   "keys": [
+    "unasked_dms",
+    "explicit_talk",
+    "harassment",
+    "affection",
+    "flirting"
+   ]
+  },
+  "M030": {
+   "keys": [
+    "unasked_dms",
+    "nudity",
+    "explicit_talk",
+    "harassment",
+    "flirting",
+    "swimwear"
+   ]
+  },
+  "M032": {
+   "keys": [
+    "unasked_dms",
+    "nudity",
+    "swimwear",
+    "harassment",
+    "unrelated_scams"
+   ]
+  },
+  "M035": {
+   "keys": [
+    "unasked_dms",
+    "harassment",
+    "dating_requests"
+   ]
+  },
+  "M039": {
+   "keys": [
+    "ai_images",
+    "explicit_talk",
+    "nudity",
+    "swimwear",
+    "unasked_dms",
+    "harassment"
+   ]
+  },
+  "M045": {
+   "keys": [
+    "adult_promotion",
+    "explicit_talk",
+    "profanity",
+    "unasked_dms",
+    "nudity",
+    "harassment",
+    "swimwear"
+   ]
+  },
+  "M046": {
+   "keys": [
+    "adult_promotion",
+    "explicit_talk",
+    "profanity",
+    "unasked_dms",
+    "reporting",
+    "support",
+    "nudity",
+    "harassment",
+    "swimwear"
+   ]
+  },
+  "M047": {
+   "keys": [
+    "adult_promotion",
+    "explicit_talk",
+    "profanity",
+    "unasked_dms",
+    "nudity",
+    "harassment",
+    "swimwear",
+    "unrelated_gambling"
+   ]
+  },
+  "M048": {
+   "keys": [
+    "explicit_talk",
+    "unasked_dms",
+    "nudity",
+    "swimwear"
+   ]
+  },
+  "M051": {
+   "keys": [
+    "explicit_talk",
+    "unasked_dms",
+    "nudity",
+    "dating_requests",
+    "flirting",
+    "harassment"
+   ]
+  },
+  "M052": {
+   "keys": [
+    "explicit_talk",
+    "unasked_dms",
+    "news",
+    "nudity",
+    "swimwear"
+   ]
+  },
+  "M057": {
+   "keys": [
+    "ai_images",
+    "explicit_talk",
+    "nudity",
+    "swimwear",
+    "unasked_dms",
+    "flirting",
+    "sex_education"
+   ]
+  },
+  "M061": {
+   "keys": [
+    "adult_promotion",
+    "ai_images",
+    "explicit_talk",
+    "profanity",
+    "unasked_dms",
+    "nudity",
+    "harassment",
+    "swimwear",
+    "sexual_jokes"
+   ]
+  },
+  "M068": {
+   "keys": [
+    "adult_promotion",
+    "explicit_talk",
+    "profanity",
+    "unasked_dms",
+    "harassment",
+    "nudity",
+    "reporting",
+    "swimwear"
+   ]
+  },
+  "M070": {
+   "keys": [
+    "adult_promotion",
+    "explicit_talk",
+    "profanity",
+    "unasked_dms",
+    "harassment",
+    "roleplay",
+    "nudity",
+    "swimwear"
+   ]
+  },
+  "M074": {
+   "keys": [
+    "dating_requests",
+    "flirting",
+    "sexual_jokes",
+    "unasked_dms"
+   ]
+  },
+  "M076": {
+   "keys": [
+    "affection",
+    "flirting",
+    "sexual_jokes",
+    "unasked_dms",
+    "harassment"
+   ]
+  },
+  "M077": {
+   "keys": [
+    "affection",
+    "dating_requests",
+    "sexual_jokes",
+    "unasked_dms",
+    "swimwear",
+    "harassment"
+   ]
+  },
+  "M086": {
+   "keys": [
+    "unasked_dms",
+    "nudity",
+    "explicit_talk",
+    "harassment",
+    "swimwear",
+    "flirting"
+   ]
+  }
+ }
+}

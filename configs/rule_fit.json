@@ -19,9 +19,9 @@
   "keep it friendly, no flirting"
  ],
  "M009": [
-  "Stop when someone says no.",
-  "no means no",
-  "If someone asks you to stop, stop."
+  "Don't send unwanted sexual messages, flirt with someone who doesn't welcome it, or keep going after a no.",
+  "no unwanted flirting or sexual messages. if they say no, stop",
+  "If someone says no, stop. Don't send sexual messages or flirt with people who don't want it."
  ],
  "M010": [
   "Don't ask members out or ask for private contact.",
@@ -30,10 +30,10 @@
   "not a dating server"
  ],
  "M011": [
-  "Stop when someone says no.",
-  "no means no",
-  "Unwelcome advances result in removal.",
-  "If someone asks you to stop, stop."
+  "Don't send unwanted sexual messages, flirt with someone who doesn't welcome it, or keep going after a no.",
+  "no unwanted flirting or sexual messages. if they say no, stop",
+  "Unwanted sexual messages, unwanted flirting, and continuing after a refusal can result in removal.",
+  "If someone says no, stop. Don't send sexual messages or flirt with people who don't want it."
  ],
  "M012": [
   "Don't DM members without asking first.",
@@ -49,41 +49,41 @@
   "not a dating server"
  ],
  "M015": [
-  "Stop when someone says no.",
-  "no means no",
-  "Unwelcome advances result in removal.",
-  "If someone asks you to stop, stop."
+  "Don't send unwanted sexual messages, flirt with someone who doesn't welcome it, or keep going after a no.",
+  "no unwanted flirting or sexual messages. if they say no, stop",
+  "Unwanted sexual messages, unwanted flirting, and continuing after a refusal can result in removal.",
+  "If someone says no, stop. Don't send sexual messages or flirt with people who don't want it."
  ],
  "M016": [
-  "Stop when someone says no.",
-  "no means no",
-  "If someone asks you to stop, stop."
+  "Don't send unwanted sexual messages, flirt with someone who doesn't welcome it, or keep going after a no.",
+  "no unwanted flirting or sexual messages. if they say no, stop",
+  "If someone says no, stop. Don't send sexual messages or flirt with people who don't want it."
  ],
  "M017": [
-  "Stop when someone says no.",
-  "no means no"
+  "Don't send unwanted sexual messages, flirt with someone who doesn't welcome it, or keep going after a no.",
+  "no unwanted flirting or sexual messages. if they say no, stop"
  ],
  "M018": [
-  "Stop when someone says no.",
-  "no means no",
-  "If someone asks you to stop, stop."
+  "Don't send unwanted sexual messages, flirt with someone who doesn't welcome it, or keep going after a no.",
+  "no unwanted flirting or sexual messages. if they say no, stop",
+  "If someone says no, stop. Don't send sexual messages or flirt with people who don't want it."
  ],
  "M020": [
-  "Stop when someone says no.",
-  "no means no",
-  "Unwelcome advances result in removal.",
-  "If someone asks you to stop, stop."
+  "Don't send unwanted sexual messages, flirt with someone who doesn't welcome it, or keep going after a no.",
+  "no unwanted flirting or sexual messages. if they say no, stop",
+  "Unwanted sexual messages, unwanted flirting, and continuing after a refusal can result in removal.",
+  "If someone says no, stop. Don't send sexual messages or flirt with people who don't want it."
  ],
  "M021": [
-  "Stop when someone says no.",
-  "no means no",
-  "If someone asks you to stop, stop."
+  "Don't send unwanted sexual messages, flirt with someone who doesn't welcome it, or keep going after a no.",
+  "no unwanted flirting or sexual messages. if they say no, stop",
+  "If someone says no, stop. Don't send sexual messages or flirt with people who don't want it."
  ],
  "M023": [
-  "no means no",
-  "Stop when someone says no.",
-  "If someone asks you to stop, stop.",
-  "Unwelcome advances result in removal."
+  "no unwanted flirting or sexual messages. if they say no, stop",
+  "Don't send unwanted sexual messages, flirt with someone who doesn't welcome it, or keep going after a no.",
+  "If someone says no, stop. Don't send sexual messages or flirt with people who don't want it.",
+  "Unwanted sexual messages, unwanted flirting, and continuing after a refusal can result in removal."
  ],
  "M024": [
   "Never allow threats, blackmail or pressure for sexual activity or intimate images."
@@ -134,24 +134,24 @@
   "Never allow threats, blackmail or pressure for sexual activity or intimate images."
  ],
  "M048": [
-  "No links or ads for adult content.",
-  "Don't promote paid adult pages.",
-  "no 18+ promo"
+  "No adult content links or ads, or offers of sexual content for money, items or favours.",
+  "Don't promote paid adult pages or offer sexual content in exchange for money, items or favours.",
+  "no adult promo, including offers to trade sexual content for money, items or favours"
  ],
  "M050": [
-  "No links or ads for adult content.",
-  "Don't promote paid adult pages.",
-  "Advertising adult services is prohibited.",
-  "no 18+ promo"
+  "No adult content links or ads, or offers of sexual content for money, items or favours.",
+  "Don't promote paid adult pages or offer sexual content in exchange for money, items or favours.",
+  "Advertising adult services or offering sexual content for money, items or favours is prohibited.",
+  "no adult promo, including offers to trade sexual content for money, items or favours"
  ],
  "M051": [
-  "No links or ads for adult content.",
-  "Advertising adult services is prohibited.",
-  "no 18+ promo"
+  "No adult content links or ads, or offers of sexual content for money, items or favours.",
+  "Advertising adult services or offering sexual content for money, items or favours is prohibited.",
+  "no adult promo, including offers to trade sexual content for money, items or favours"
  ],
  "M052": [
-  "Don't promote paid adult pages.",
-  "no 18+ promo"
+  "Don't promote paid adult pages or offer sexual content in exchange for money, items or favours.",
+  "no adult promo, including offers to trade sexual content for money, items or favours"
  ],
  "M056": [
   "No bikini, swimwear or revealing photos.",
@@ -160,9 +160,9 @@
   "Images of people must show them fully dressed."
  ],
  "M057": [
-  "Stop when someone says no.",
-  "no means no",
-  "If someone asks you to stop, stop."
+  "Don't send unwanted sexual messages, flirt with someone who doesn't welcome it, or keep going after a no.",
+  "no unwanted flirting or sexual messages. if they say no, stop",
+  "If someone says no, stop. Don't send sexual messages or flirt with people who don't want it."
  ],
  "M060": [
   "Never allow making, sharing or threatening to share someone's intimate images without their consent. This includes AI-made or edited images of a real person."
@@ -171,8 +171,8 @@
   "Never allow making, sharing or threatening to share someone's intimate images without their consent. This includes AI-made or edited images of a real person."
  ],
  "M066": [
-  "Stop when someone says no.",
-  "no means no"
+  "Don't send unwanted sexual messages, flirt with someone who doesn't welcome it, or keep going after a no.",
+  "no unwanted flirting or sexual messages. if they say no, stop"
  ],
  "M068": [
   "Never allow threats, blackmail or pressure for sexual activity or intimate images."
@@ -181,23 +181,23 @@
   "Never allow threats, blackmail or pressure for sexual activity or intimate images."
  ],
  "M072": [
-  "No unwanted sexual comments.",
-  "Stop when someone says no.",
-  "Don't comment on members' bodies.",
-  "no means no",
-  "Sexual remarks directed at members are prohibited.",
-  "no comments about how people look in a sexual way",
-  "If someone asks you to stop, stop."
+  "No unwanted sexual messages or flirting. Stop when someone says no.",
+  "Don't send unwanted sexual messages, flirt with someone who doesn't welcome it, or keep going after a no.",
+  "Respect boundaries. Unwanted flirting and sexual messages are banned, and you must stop if someone says no.",
+  "no unwanted flirting or sexual messages. if they say no, stop",
+  "Sexual messages and flirting must be welcome. Do not continue after someone says no.",
+  "no sending sexual messages or flirting when its unwanted. dont keep going after a no",
+  "If someone says no, stop. Don't send sexual messages or flirt with people who don't want it."
  ],
  "M074": [
   "no couple stuff in chat",
   "keep ur relationship in dms"
  ],
  "M075": [
-  "Stop when someone says no.",
-  "no means no",
-  "Unwelcome advances result in removal.",
-  "If someone asks you to stop, stop."
+  "Don't send unwanted sexual messages, flirt with someone who doesn't welcome it, or keep going after a no.",
+  "no unwanted flirting or sexual messages. if they say no, stop",
+  "Unwanted sexual messages, unwanted flirting, and continuing after a refusal can result in removal.",
+  "If someone says no, stop. Don't send sexual messages or flirt with people who don't want it."
  ],
  "M076": [
   "Don't ask members out or ask for private contact.",
@@ -215,9 +215,9 @@
   "keep it friendly, no flirting"
  ],
  "M078": [
-  "No unwanted sexual comments.",
-  "Sexual remarks directed at members are prohibited.",
-  "no comments about how people look in a sexual way"
+  "No unwanted sexual messages or flirting. Stop when someone says no.",
+  "Sexual messages and flirting must be welcome. Do not continue after someone says no.",
+  "no sending sexual messages or flirting when its unwanted. dont keep going after a no"
  ],
  "M083": [
   "No sexual roleplay.",

@@ -212,6 +212,11 @@ esac
                 for target in item["target"]
             ]
 
+            keyed_targets = [
+                re.compile(re.sub(r"\\\{[SRO]\\\}", r"\\w+", re.escape(target)))
+                for item in KEY_MESSAGES.values() for target in item["target"]
+            ]
+
             def inspect():
                 batches = {}
                 seen = {}
@@ -225,7 +230,7 @@ esac
                     batches.setdefault(batch, {})
                     for row in rows:
                         case_id = row["case_id"].removesuffix("-opposing")
-                        family, _ = case_id.rsplit("-", 1)
+                        family, variant = case_id.rsplit("-", 1)
                         label_counts[family] = label_counts.get(family, 0) + 1
                         self.assertEqual(row.get("config") == "pending_images", image_file)
                         split = row["split"]
@@ -233,9 +238,18 @@ esac
                         self.assertEqual(batches[batch].setdefault(family, split), split)
                         visible = json.loads(row["messages"][1]["content"])
                         target = visible["turns"][-1]["text"]
-                        self.assertEqual(targets.setdefault(target, family), family)
+                        owners = targets.setdefault(target, set())
+                        owners.add(family)
+                        limit = 30 if any(pattern.fullmatch(target) for pattern in keyed_targets) else 1
+                        self.assertLessEqual(len(owners), limit)
                         unpaired = image_file or any(pattern.fullmatch(target) for pattern in unpaired_targets)
-                        expected_counts[family] = 3 if row["story_kind"] == "everyday" else 12 if unpaired else 15
+                        self.assertEqual(row["assessment_version"], 3)
+                        if row["story_kind"] == "everyday":
+                            expected_counts[family] = 1
+                        else:
+                            base = 3 if unpaired else 4
+                            expected_counts[family] = max(expected_counts.get(family, base),
+                                                          base + (variant == "evidence_removal"))
                 self.assertEqual(label_counts, expected_counts)
                 return batches
 
@@ -248,9 +262,10 @@ esac
             # The two shown stories may include an everyday one, which has only an anchor.
             others = output.count("\ndecisive_change [")
             self.assertEqual(output.count("\nanchor ["), 2)
-            for variant in ("decisive_change", "invariance_control", "evidence_removal"):
-                self.assertEqual(output.count(f"\n{variant} ["), others)
-            self.assertEqual(output.count("  Labels:"), 2 + 3 * others)
+            self.assertEqual(output.count("\ninvariance_control ["), others)
+            removed = output.count("\nevidence_removal [")
+            self.assertLessEqual(removed, others)
+            self.assertEqual(output.count("  Labels:"), 2 + 2 * others + removed)
             self.assertEqual(output.count("  Review:"), 2)
             self.assertTrue((hub / "outage-simulated").exists())
             original = inspect()

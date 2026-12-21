@@ -11,6 +11,11 @@ if [[ $limit == --real-sample ]]; then
 else
     shift "$(( $# >= 4 ? 4 : 3 ))"
 fi
+backend=${BACKEND:-llama}
+if [[ $backend != llama && $backend != vllm ]]; then
+    echo 'BACKEND must be llama or vllm' >&2
+    exit 2
+fi
 real_sample=
 if (( $# )); then
     [[ $# == 2 && $1 == --real-sample && $2 =~ ^[1-9][0-9]*$ ]] || exit 2
@@ -143,13 +148,18 @@ if action == "launch":
     project.mkdir()
     with tarfile.open(root.with_suffix(".tar.gz")) as archive:
         archive.extractall(project, filter="data")
-    for name in ("families.jsonl", "batch_state.sqlite", "real_input.jsonl", "real_reviewed.jsonl", "real_sample.sqlite"):
+    for name in ("families.jsonl", "disputed.jsonl", "batch_state.sqlite", "real_input.jsonl", "real_reviewed.jsonl", "real_sample.sqlite"):
         upload = Path(f"{root}-{name}")
         if upload.exists():
             upload.replace(run / name)
     (run / "families.jsonl").touch()
     command = [sys.executable, "-u", "l4/batch_pilot.py", "--schedule", f"{root}-plan.jsonl",
                "--run-dir", str(run), "--request-budget", os.environ["ROTTIE_BATCH_BUDGET"]]
+    if os.environ.get("BACKEND") == "vllm":
+        command.extend(("--backend", "vllm"))
+    reviewers = Path(f"{root}-reviewers.json")
+    if reviewers.is_file():
+        command.extend(("--reviewers", str(reviewers)))
     if limit := os.environ["ROTTIE_BATCH_LIMIT"]:
         command.extend(("--limit", limit))
     if sample := os.environ.get("ROTTIE_BATCH_REAL_SAMPLE"):
@@ -159,7 +169,12 @@ import subprocess, sys
 from pathlib import Path
 run = Path(sys.argv[1])
 try:
-    code = subprocess.call(sys.argv[2:])
+    command = sys.argv[2:]
+    code = 0
+    if "--backend" in command and command[command.index("--backend") + 1] == "vllm":
+        code = subprocess.call([sys.executable, "-u", "l4/preflight.py", "--setup", "--run-dir", str(run)])
+    if code == 0:
+        code = subprocess.call(command)
 except BaseException:
     code = 1
     raise
@@ -177,13 +192,22 @@ finally:
 elif action == "halt":
     import signal
     import time
-    try:
-        os.killpg(int((run / "pid").read_text()), signal.SIGTERM)
-    except (FileNotFoundError, ProcessLookupError):
-        pass
-    time.sleep(5)
-    subprocess.run(["pkill", "-KILL", "-f", "l4/batch_pilot.py"])
-    subprocess.run(["pkill", "-KILL", "llama-server"])
+    groups = []
+    for pid_file in (run / "pid", run / "vllm.pid", *run.glob("vllm-*.pid"),
+                     *(run / "preflight-logs").glob("vllm-*.pid")):
+        try:
+            pid = int(pid_file.read_text())
+            os.killpg(pid, signal.SIGTERM)
+            groups.append(pid)
+        except (FileNotFoundError, ProcessLookupError):
+            pass
+    if groups:
+        time.sleep(5)
+    for pid in groups:
+        try:
+            os.killpg(pid, signal.SIGKILL)
+        except ProcessLookupError:
+            pass
     print("ROTTIE_BATCH_HALTED", flush=True)
 elif action == "clear":
     for previous in root.glob("snapshot-*"):
@@ -214,6 +238,9 @@ elif action == "poll":
     with (run / "checkpoint.lock").open("a") as lock:
         flock(lock, LOCK_EX)
         shutil.copyfile(run / "families.jsonl", snapshot / "families.jsonl")
+        if (run / "disputed.jsonl").is_file():
+            shutil.copyfile(run / "disputed.jsonl", snapshot / "disputed.jsonl")
+            print("ROTTIE_BATCH_FILE disputed.jsonl", flush=True)
         db = run / "batch_state.sqlite"
         if db.exists():
             with closing(sqlite3.connect(db, timeout=30)) as source:
@@ -222,7 +249,8 @@ elif action == "poll":
                     with closing(sqlite3.connect(snapshot / db.name)) as target:
                         source.backup(target)
                     print("ROTTIE_BATCH_DB", flush=True)
-    for name in ("real_input.jsonl", "real_reviewed.jsonl", "real_sample.sqlite"):
+    for name in ("real_input.jsonl", "real_reviewed.jsonl", "real_sample.sqlite", "vllm_versions.json",
+                 "preflight.json", "preflight_rejections.jsonl"):
         if (run / name).is_file():
             if name.endswith(".sqlite"):
                 with closing(sqlite3.connect(run / name, timeout=30)) as source:
@@ -231,6 +259,11 @@ elif action == "poll":
             else:
                 shutil.copyfile(run / name, snapshot / name)
             print(f"ROTTIE_BATCH_FILE {name}", flush=True)
+    logs = run / "preflight-logs"
+    if state == "CRASHED" and logs.is_dir():
+        with tarfile.open(snapshot / "preflight-logs.tar.gz", "w:gz") as archive:
+            archive.add(logs, arcname=logs.name)
+        print("ROTTIE_BATCH_FILE preflight-logs.tar.gz", flush=True)
     shutil.copyfile(run / "progress.log", snapshot / "progress.log")
     print(f"ROTTIE_BATCH_{state}", flush=True)
 PY
@@ -239,7 +272,7 @@ remote_exec() {
     local output="$scratch/remote-$1-$poll_id"
     run_interruptibly timeout --kill-after=1 "$2" colab exec --session "$session" --timeout "$2" \
         --env "ROTTIE_BATCH_ROOT=$remote" --env "ROTTIE_BATCH_ACTION=$1" \
-        --env "ROTTIE_BATCH_SNAPSHOT=snapshot-$poll_id" \
+        --env "ROTTIE_BATCH_SNAPSHOT=snapshot-$poll_id" --env "BACKEND=$backend" \
         --env "ROTTIE_BATCH_LIMIT=$limit" --env "ROTTIE_BATCH_REAL_SAMPLE=$real_sample" \
         --env "ROTTIE_BATCH_BUDGET=${REQUEST_BUDGET:-$((49500 + 10 * ${real_sample:-0}))}" \
         --file "$scratch/remote.py" > "$output" 2>&1 || :
@@ -250,7 +283,7 @@ remote_exec() {
 poll_id=0
 state=
 pull() {
-    local result name remaining timeout_seconds=$1 end=$((SECONDS + $1))
+    local result name remaining evidence_failed=0 timeout_seconds=$1 end=$((SECONDS + $1))
     local -a files
     ((poll_id+=1))
     state=
@@ -268,11 +301,36 @@ pull() {
     else
         return 1
     fi
+    # Keep failed preflight evidence even when another checkpoint file cannot be downloaded.
+    if [[ $state == crashed ]]; then
+        for name in preflight_rejections.jsonl preflight-logs.tar.gz; do
+            if ! grep -Fxq "ROTTIE_BATCH_FILE $name" <<< "$result"; then
+                continue
+            fi
+            remaining=$((end - SECONDS))
+            if (( remaining <= 0 )) ||
+                ! run_interruptibly timeout --kill-after=1 "$remaining" colab download --session "$session" \
+                    "$remote/snapshot-$poll_id/$name" "$scratch/.$name.tmp" >> "$out/colab.log" 2>&1; then
+                evidence_failed=1
+                continue
+            fi
+            if [[ $name == preflight-logs.tar.gz ]]; then
+                python3 -m tarfile --filter data -e "$scratch/.$name.tmp" "$out" || evidence_failed=1
+            else
+                mv -f -- "$scratch/.$name.tmp" "$out/$name" || evidence_failed=1
+            fi
+        done
+        if (( evidence_failed )); then
+            echo 'Could not retrieve all preflight evidence. See colab.log' >&2
+            return 1
+        fi
+    fi
     files=(families.jsonl progress.log)
     if grep -Fxq ROTTIE_BATCH_DB <<< "$result"; then
         files+=(batch_state.sqlite)
     fi
-    for name in real_input.jsonl real_reviewed.jsonl real_sample.sqlite; do
+    for name in disputed.jsonl real_input.jsonl real_reviewed.jsonl real_sample.sqlite vllm_versions.json preflight.json preflight_rejections.jsonl; do
+        if [[ $state == crashed && $name == preflight_rejections.jsonl ]]; then continue; fi
         if grep -Fxq "ROTTIE_BATCH_FILE $name" <<< "$result"; then files+=("$name"); fi
     done
     for name in "${files[@]}"; do
@@ -314,7 +372,10 @@ if [[ ! -f $out/pilot_plan.jsonl ]]; then
     mv -- "$scratch/pilot_plan.jsonl" "$out/pilot_plan.jsonl"
 fi
 upload "$out/pilot_plan.jsonl" "$remote-plan.jsonl"
-for name in families.jsonl batch_state.sqlite real_input.jsonl real_reviewed.jsonl real_sample.sqlite; do
+if [[ -n ${REVIEWERS_FILE:-} ]]; then
+    upload "$REVIEWERS_FILE" "$remote-reviewers.json"
+fi
+for name in families.jsonl disputed.jsonl batch_state.sqlite real_input.jsonl real_reviewed.jsonl real_sample.sqlite; do
     if [[ -f $out/$name ]]; then
         upload "$out/$name" "$remote-$name"
     fi
@@ -366,8 +427,8 @@ while (( SECONDS < deadline )); do
         run_interruptibly sleep "$((remaining < 60 ? remaining : 60))"
     fi
 done
-pulled=1
 if pull 30; then
+    pulled=1
     case $state in
         finished) status=0 ;;
         crashed) status=1 ;;

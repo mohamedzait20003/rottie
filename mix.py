@@ -13,7 +13,7 @@ from pathlib import Path
 
 from attacks import family_overlays
 from export_reviewed import load_jsonl, safe_family
-from offline import PENDING_IMAGES, export, image_slots
+from offline import PENDING_IMAGES, export, image_slots, prefix_cases
 from real_sources import digest, quota_counts, write_jsonl
 from server_policy import check_policy_split
 
@@ -69,7 +69,8 @@ def seal_batch(sources, total, output):
             if "opposing" in case:
                 check_policy_split(case["opposing"]["policy"], "train")
             has_images = case.get("story_kind") == "image" or bool(image_slots(case["conversation"]))
-            labels = 1 + int("opposing" in case)
+            prefixes = list(prefix_cases(case))
+            labels = 1 + int("opposing" in case) + len(prefixes)
             if not has_images and count + labels > quota[name]:
                 continue
             review = case.get("teacher_review") or {}

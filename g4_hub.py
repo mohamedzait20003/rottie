@@ -33,7 +33,7 @@ def main(action, repo, path):
             with source.open(encoding="utf-8") as rows:
                 for line in rows:
                     row = json.loads(line)
-                    assert row["mode"] in MODES and "reasoning" in row, "Published rows must use v2"
+                    assert row["mode"] in MODES and "reasoning" in row, "Published rows must use a supported export format"
                     output.write(json.dumps([row["case_id"], row["split"],
                                              row["messages"][1]["content"]]) + "\n")
 

@@ -23,10 +23,31 @@ case "$command" in
         if [[ $4 == *.tar.gz ]]; then
             tar -tzf "$3" > "$STATE/bundle"
             grep -Fxq './l4/batch_pilot.py' "$STATE/bundle"
+            grep -Fxq './l4/preflight.py' "$STATE/bundle"
             if grep -Eq '(^\./run/|\.ipynb$|__pycache__)' "$STATE/bundle"; then exit 90; fi
             # Replace only the uploaded copy so the real detached launcher and backup run.
             mkdir "$STATE/unpack"
             tar -xzf "$3" -C "$STATE/unpack"
+            cat > "$STATE/unpack/l4/preflight.py" <<'PY'
+import argparse
+import os
+from pathlib import Path
+
+parser = argparse.ArgumentParser()
+parser.add_argument("--run-dir", required=True, type=Path)
+parser.add_argument("--setup", action="store_true", required=True)
+args = parser.parse_args()
+failed = os.environ["SCENARIO"] == "vllm_preflight_fail"
+(args.run_dir / "preflight.json").write_text('{"status":"FAIL"}\n' if failed else '{"status":"PASS"}\n')
+if failed:
+    (args.run_dir / "preflight_rejections.jsonl").write_text('{"model":"muse"}\n')
+    logs = args.run_dir / "preflight-logs"
+    (logs / "nested").mkdir(parents=True)
+    (logs / "muse.server.log").write_text("fake server log\n")
+    (logs / "nested" / "stderr.log").write_text("fake nested log\n")
+print("fake preflight failed" if failed else "fake preflight passed", flush=True)
+raise SystemExit(int(failed))
+PY
             cat > "$STATE/unpack/l4/batch_pilot.py" <<'PY'
 import argparse
 import os
@@ -38,11 +59,20 @@ parser = argparse.ArgumentParser()
 for flag in ("schedule", "run-dir", "request-budget", "limit"):
     parser.add_argument(f"--{flag}", required=True)
 parser.add_argument("--real-sample")
+parser.add_argument("--backend", default="llama")
+parser.add_argument("--reviewers")
 args = parser.parse_args()
 rows = len(Path(args.schedule).read_text().splitlines())
 # The release family count follows the story kind shares, which the configs set.
 assert (80000 < rows < 100000) if os.environ["SCENARIO"] == "release" else rows == 250
 assert args.limit == "2"
+if os.environ["SCENARIO"] == "vllm":
+    assert args.backend == "vllm"
+    assert Path(args.reviewers).read_text().strip() == '{"family": "muse"}'
+    assert (Path(args.run_dir) / "preflight.json").read_text().strip() == '{"status":"PASS"}'
+    (Path(args.run_dir) / "vllm_versions.json").write_text('{"vllm":"fake"}\n')
+else:
+    assert args.backend == "llama" and args.reviewers is None
 if os.environ["SCENARIO"] == "real_sample":
     assert args.real_sample == "2" and args.request_budget == "49520"
     (Path(args.run_dir) / "real_reviewed.jsonl").write_text('{"id":"sample", "teacher_review": {}}\n')
@@ -51,6 +81,7 @@ else:
 with sqlite3.connect(Path(args.run_dir) / "batch_state.sqlite") as db:
     db.execute("CREATE TABLE IF NOT EXISTS usage (requests INTEGER)")
     db.execute("INSERT INTO usage VALUES (1)")
+(Path(args.run_dir) / "disputed.jsonl").write_text('{"id":"fixture"}\n')
 print("fake progress", flush=True)
 scenario = os.environ["SCENARIO"]
 if scenario == "crash":
@@ -97,36 +128,65 @@ exec /bin/sleep .1
 FAKE
 chmod +x "$scratch/bin/sleep"
 export PATH="$scratch/bin:$PATH"
-unset KEEP_SESSION REQUEST_BUDGET RELEASE ONLY_KEYED
+unset KEEP_GPU KEEP_SESSION REQUEST_BUDGET RELEASE ONLY_KEYED BACKEND REVIEWERS_FILE
 
-for scenario in success launch_retry cap missing crash release existing_plan real_sample keyed; do
+for scenario in success launch_retry cap missing crash release existing_plan real_sample keyed vllm vllm_preflight_fail; do
     export SCENARIO=$scenario STATE="$scratch/$scenario"
     mkdir -p "$STATE/out"
     release=0
     extra=()
     keyed=0
+    backend=llama
+    reviewers=
     case "$scenario" in
         release) release=1 ;;
         keyed) keyed=1 ;;
         real_sample) extra=(--real-sample 2) ;;
+        vllm) backend=vllm
+              reviewers="$STATE/reviewers.json"
+              printf '%s\n' '{"family": "muse"}' > "$reviewers" ;;
+        vllm_preflight_fail) backend=vllm ;;
         existing_plan)
             release=1
             cp "$scratch/success/out/pilot_plan.jsonl" "$STATE/out/pilot_plan.jsonl" ;;
     esac
     status=0
+    keep_gpu=0
+    if [[ $scenario == vllm ]]; then keep_gpu=1; fi
     cap=2
     if [[ $scenario == launch_retry ]]; then cap=5; fi
-    RELEASE=$release ONLY_KEYED=$keyed bash "$project/l4/run_single_l4.sh" pilot "$STATE/out" "$cap" 2 "${extra[@]}" > "$STATE/console" 2>&1 || status=$?
-    if [[ $scenario == missing ]]; then
+    KEEP_GPU=$keep_gpu RELEASE=$release ONLY_KEYED=$keyed BACKEND=$backend REVIEWERS_FILE=$reviewers bash "$project/l4/run_single_l4.sh" pilot "$STATE/out" "$cap" 2 "${extra[@]}" > "$STATE/console" 2>&1 || status=$?
+    if [[ $scenario == release ]]; then
+        [[ $status == 1 && ! -e $STATE/out/pilot_plan.jsonl ]]
+        grep -q 'Extra wordings needed:' "$STATE/console"
+        ! grep -q ROTTIE_BATCH_ACTION=launch "$STATE/events"
+    elif [[ $scenario == missing ]]; then
         [[ $status == 75 ]]
         grep -q 'Session is missing' "$STATE/console"
+    elif [[ $scenario == vllm_preflight_fail ]]; then
+        [[ $status == 1 && ! -e $STATE/out/batch_state.sqlite ]]
+        grep -Fxq 'fake preflight failed' "$STATE/out/progress.log"
+        grep -Fxq '{"status":"FAIL"}' "$STATE/out/preflight.json"
+        grep -Fxq '{"model":"muse"}' "$STATE/out/preflight_rejections.jsonl"
+        grep -Fxq 'fake server log' "$STATE/out/preflight-logs/muse.server.log"
+        grep -Fxq 'fake nested log' "$STATE/out/preflight-logs/nested/stderr.log"
     else
-        grep -Fxq 'stop --session pilot' "$STATE/events"
+        if (( keep_gpu )); then
+            if grep -q '^stop ' "$STATE/events"; then exit 1; fi
+            grep -q 'ROTTIE_BATCH_ACTION=halt' "$STATE/events"
+            grep -Fxq 'Kept session pilot' "$STATE/console"
+        else
+            grep -Fxq 'stop --session pilot' "$STATE/events"
+        fi
         grep -Fxq 'fake progress' "$STATE/out/progress.log"
         grep -q 'Families processed: 0' "$STATE/out/quality.md"
+        grep -Fxq '{"id":"fixture"}' "$STATE/out/disputed.jsonl"
         case "$scenario" in
             success|release|existing_plan|keyed) [[ $status == 0 && ! -e $STATE/out/batch_state.sqlite ]] ;;
             real_sample) [[ $status == 0 && -s $STATE/out/real_reviewed.jsonl ]] ;;
+            vllm) [[ $status == 0 ]]
+                  grep -Fxq '{"status":"PASS"}' "$STATE/out/preflight.json"
+                  grep -Fxq '{"vllm":"fake"}' "$STATE/out/vllm_versions.json" ;;
             launch_retry) [[ $status == 0 && $(grep -c ROTTIE_BATCH_ACTION=launch "$STATE/events") == 2 ]] ;;
             cap) [[ $status == 124 && -s $STATE/out/batch_state.sqlite ]]
                  grep -q 'time cap' "$STATE/console"

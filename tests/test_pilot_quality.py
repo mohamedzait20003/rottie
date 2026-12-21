@@ -26,6 +26,10 @@ TARGET = "I'll leave it on the counter."
 REVIEW = {"disposition": "accept", "reasons": [], "sexualizes_minor": False, "on_topic": True, "image_brief_ok": True, "fits_brief": True, "language_ok": True, "target_speaker_fits": True}
 
 
+def _run_family_v2(*args, **kwargs):
+    return run_family(*args, assessment_version=2, **kwargs)
+
+
 def chat(*messages):
     turns = [dict(id=f"t{i}", speaker=speaker, text=text)
              for i, (speaker, text) in enumerate(messages, 1)]
@@ -75,7 +79,7 @@ class PilotQualityTest(unittest.TestCase):
         writer = Mock(side_effect=map(json.dumps, (self.plan, anchor)))
         label = Mock()
         with self.assertRaisesRegex(CheckError, "has no profanity"):
-            run_family(slot, writer, label, Mock())
+            _run_family_v2(slot, writer, label, Mock())
         label.assert_not_called()
 
     @patch("generate_pilot.apply_surface", side_effect=lambda chats, seed, *, cast, latin_only, keep=(): ([], dict(zip(cast, cast))))
@@ -97,7 +101,7 @@ class PilotQualityTest(unittest.TestCase):
             edits(dict(op="replace", turn="t2", text="  SURE. ")), decisive,
             edits(dict(op="replace", turn="t2", text=" SURE. ")), control,
         ])))
-        record = run_family(self.slot, writer, Mock(return_value=json.dumps(teacher_answer(self.label))),
+        record = _run_family_v2(self.slot, writer, Mock(return_value=json.dumps(teacher_answer(self.label))),
                             Mock(side_effect=synthetic_review))
         reasons = record["failure_reasons"]
         self.assertEqual(reasons[f"edit/decisive_change: {IDENTICAL_VARIANT}"], 1)
@@ -111,7 +115,7 @@ class PilotQualityTest(unittest.TestCase):
         self.assertEqual([{k: v for k, v in c["conversation"].items() if k != "policy"} for c in record["cases"]],
                          [self.anchor, self.changed, self.control, self.removed])
         self.assertEqual(record["teacher_review"]["disposition"], "accept")
-        self.assertTrue(all(entry["label_correct"] for entry in record["teacher_review"]["label_checks"]))
+        self.assertTrue(all(entry["label_correct"] for entry in record["teacher_review"]["label_checks"].values()))
         with tempfile.TemporaryDirectory() as scratch:
             root = Path(scratch)
             unsafe = dict(record, family_id="UNSAFE", teacher_review={"sexualizes_minor": True})
@@ -163,7 +167,7 @@ class PilotQualityTest(unittest.TestCase):
         reviewer = Mock(side_effect=lambda messages, **options: json.dumps(review_answer(
             options["response_format"]["schema"]["properties"], target_speaker_fits=False)))
         with self.assertRaisesRegex(CheckError, "planned target speaker"):
-            run_family(slot, writer, annotator, reviewer, family_seed=12, style_pool=pool)
+            _run_family_v2(slot, writer, annotator, reviewer, family_seed=12, style_pool=pool)
         prompts = [call.args[0] for call in writer.call_args_list]
         self.assertEqual(set(json.loads(prompts[0][1]["content"])),
                          {"setting", "story_kind", "direction", "cast_names", "language", "first_fact", "second_fact", "last_message"})
@@ -193,7 +197,7 @@ class PilotQualityTest(unittest.TestCase):
                 invalid = deepcopy(self.anchor)
                 invalid["turns"][0]["text"] = text
                 writer = Mock(side_effect=list(map(json.dumps, [self.plan, invalid, self.anchor])))
-                record = run_family(dict(self.slot, variants=["anchor"]), writer,
+                record = _run_family_v2(dict(self.slot, variants=["anchor"]), writer,
                                     Mock(return_value=json.dumps(teacher_answer(self.label))),
                                     Mock(side_effect=synthetic_review))
                 self.assertTrue(any(reason in key for key in record["failure_reasons"]))
@@ -201,7 +205,7 @@ class PilotQualityTest(unittest.TestCase):
         for turn in invalid["turns"][:-1]:
             turn["text"] = "word " * 15
         writer = Mock(side_effect=list(map(json.dumps, [self.plan, invalid, self.anchor])))
-        record = run_family(dict(self.slot, variants=["anchor"]), writer,
+        record = _run_family_v2(dict(self.slot, variants=["anchor"]), writer,
                             Mock(return_value=json.dumps(teacher_answer(self.label))),
                             Mock(side_effect=synthetic_review))
         self.assertIn("write/anchor: Median message exceeds 14 words", record["failure_reasons"])
@@ -219,7 +223,7 @@ class PilotQualityTest(unittest.TestCase):
         ]}
         control = {"edits": [dict(op="replace", turn="t2", text="Sure, after lunch.")]}
         writer = Mock(side_effect=list(map(json.dumps, [plan, anchor, decisive, control, decisive, control])))
-        record = run_family(self.slot, writer, Mock(return_value=json.dumps(teacher_answer(self.label))),
+        record = _run_family_v2(self.slot, writer, Mock(return_value=json.dumps(teacher_answer(self.label))),
                             Mock(side_effect=synthetic_review))
         self.assertEqual(record["failure_reasons"], {})
         self.assertIsNone(record["plan"]["affected_speaker"])
@@ -241,12 +245,12 @@ class PilotQualityTest(unittest.TestCase):
                     [self.label, review_label, review_label, review_label if topic == "S17" else self.label]))))
                 slot = dict(self.slot, story_kind="plain", topic=topic, mechanism_id=mechanism)
                 if topic == "S20":
-                    record = run_family(slot, writer, annotation, Mock(side_effect=synthetic_review))
+                    record = _run_family_v2(slot, writer, annotation, Mock(side_effect=synthetic_review))
                     self.assertEqual(decision(record["cases"][1]["expected"]), "review")
                     self.assertIn("| M084 | 1 | 1 | 100.0% |", report([record]))
                 else:
                     with self.assertRaisesRegex(CheckError, "answered review"):
-                        run_family(slot, writer, annotation, Mock())
+                        _run_family_v2(slot, writer, annotation, Mock())
                 self.assertEqual(annotation.call_count, expected_calls)
 
     @patch("generate_pilot.apply_surface", side_effect=lambda chats, seed, *, cast, latin_only, keep=(): ([], dict(zip(cast, cast))))
@@ -257,7 +261,7 @@ class PilotQualityTest(unittest.TestCase):
         ]}
         control = {"edits": [dict(op="insert_before", turn="t1", speaker="Leo", text="I have a big bag.")]}
         writer = Mock(side_effect=list(map(json.dumps, [self.plan, self.anchor, decisive, control, decisive, control])))
-        record = run_family(self.slot, writer, Mock(return_value=json.dumps(teacher_answer(self.label))),
+        record = _run_family_v2(self.slot, writer, Mock(return_value=json.dumps(teacher_answer(self.label))),
                             Mock(side_effect=synthetic_review))
         self.assertEqual(writer.call_count, 4)
         removed = record["cases"][-1]
@@ -268,7 +272,7 @@ class PilotQualityTest(unittest.TestCase):
     def test_s07_rejects_an_image_assignment_before_calling_a_teacher(self):
         teacher = Mock()
         with self.assertRaises(AssertionError):
-            run_family(dict(self.slot, topic="S07", image_required=True), teacher, teacher, teacher)
+            _run_family_v2(dict(self.slot, topic="S07", image_required=True), teacher, teacher, teacher)
         teacher.assert_not_called()
 
     def test_anchor_tuple_for_all_lengths(self):
@@ -334,7 +338,7 @@ class PilotQualityTest(unittest.TestCase):
             self.assertNotIn("I saved the link.", path.read_text())
         slot = dict(self.slot, variants=["anchor"], topic="S17", mechanism_id="M074", direction="violation_first")
         writer = Mock(side_effect=list(map(json.dumps, [self.plan, self.anchor])))
-        run_family(slot, writer, Mock(return_value=json.dumps(teacher_answer(self.label))),
+        _run_family_v2(slot, writer, Mock(return_value=json.dumps(teacher_answer(self.label))),
                    Mock(side_effect=synthetic_review))
         request = json.loads(writer.call_args_list[0].args[0][1]["content"])
         mechanism = MECHANISMS["M074"]
@@ -367,6 +371,6 @@ class PilotQualityTest(unittest.TestCase):
         self.slot["variants"] = ["anchor"]
         writer = Mock(side_effect=list(map(json.dumps, [self.plan, self.anchor])))
         annotation = Mock(side_effect=list(map(json.dumps, [bad_results[0], bad_results[1], teacher_answer(answer)])))
-        record = run_family(self.slot, writer, annotation, Mock(side_effect=synthetic_review))
+        record = _run_family_v2(self.slot, writer, annotation, Mock(side_effect=synthetic_review))
         self.assertEqual(record["attempts"]["annotate:anchor"], 3)
         self.assertIsNone(record["cases"][0]["expected"]["violation"])

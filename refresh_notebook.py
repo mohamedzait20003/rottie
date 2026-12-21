@@ -22,10 +22,13 @@ def main():
         "run_g4_smoke.sh", "bundle_project.sh", "DATASET_CARD.md", "l4/writer_tune.py",
         "l4/label_cases.py", "l4/label_tune.py", "l4/run_label_tune.sh",
     )]
+    if g4:
+        entries.extend(ROOT / name for name in ("l4/batch_pilot.py", "l4/preflight.py"))
     if (ROOT / "l4/label_prompts.py").exists():
         entries.append(ROOT / "l4/label_prompts.py")
     for folder, pattern in (
-        ("configs", "*.json"), ("configs", "*.sha256"), ("prompts", "*.txt"), ("schemas", "*.json"), ("tests/fixtures", "*.jsonl"),
+        ("configs", "*.json"), ("configs", "*.sha256"), ("prompts", "*.txt"),
+        ("schemas", "*.json"), ("tests/fixtures", "*.jsonl"), ("data_gold", "*.json"),
     ):
         entries.extend((ROOT / folder).glob(pattern))
     archive = io.BytesIO()

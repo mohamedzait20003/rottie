@@ -5,10 +5,13 @@ from random import Random
 
 import pyarrow as pa
 from pyarrow import parquet
+from offline import schema_properties
 
 from check_set import build, score
 from fake_g4_server import answer
+from g4_servers import vllm_complete
 from generate_pilot import check_language, run_family
+from inference import TeacherReply
 from long_context import add_filler, prompt_tokens
 from real_sources import write_jsonl
 from server_policy import imported_policy, server_policy
@@ -16,6 +19,10 @@ from shortcut_check import balance_report
 from source_rules import SOURCES
 from surface import METHODS, apply_surface
 from wrap_imported import select_wraps, wrap_comment
+
+
+def _run_family_v2(*args, **kwargs):
+    return run_family(*args, assessment_version=2, **kwargs)
 
 
 def test_disguises_keep_recognizable_spelling_and_survive_parquet(tmp_path):
@@ -48,15 +55,38 @@ def test_shared_surface_preserves_target_and_decisive_difference():
 
 def test_long_story_labels_final_chat_and_compacts_review():
     prompts = []
+    label_calls = []
+
     def client(messages, **options):
         prompts.append((messages, options))
         return json.dumps(answer({"messages": messages, "model": "qwen4", **options}))
 
-    record = run_family({"family_id": "offline-long-family", "topic": "S03", "anchor_turns": 15,
+    def label(messages, **options):
+        prompts.append((messages, options))
+        chat = json.loads(messages[1]["content"])
+        notes = "Read the start of the chat. " + "Review intermediate evidence. " * 1500 + "Check the target."
+
+        def send(payload):
+            if "response_format" not in payload:
+                assert payload["chat_template_kwargs"] == {"reasoning_effort": "low"}
+                return TeacherReply(f" to=self<|message|>{notes}<|eom|>", "stop", 16370, 16000)
+            assert payload["messages"][1] == messages[1]
+            assert payload["messages"][-1]["content"].endswith("Check the target.")
+            assert payload["max_tokens"] == options["max_tokens"]
+            wire = payload["response_format"]["json_schema"]["schema"]
+            assert "uniqueItems" not in wire["properties"]["evidence_turns"]
+            result = answer({"messages": messages, "model": "muse", **options})
+            result["evidence_turns"] = [chat["target_turn"]] * 2
+            label_calls.append(chat["target_turn"])
+            return TeacherReply(json.dumps(result), "stop", 200, 25000)
+
+        return vllm_complete("muse", {"messages": messages, **options}, send)
+
+    record = _run_family_v2({"family_id": "offline-long-family", "topic": "S03", "anchor_turns": 15,
                          "length": "long", "language": "french_mix", "long_context": "3500-5000",
                          "pair_variant": "anchor", "variants": ["anchor", "decisive_change",
                              "invariance_control", "evidence_removal"]},
-                        client, client, client, models=("qwen4", "muse", "inkling"))
+                        client, label, client, models=("qwen4", "muse", "inkling"))
     chats = [case["conversation"] for case in record["cases"]]
     fillers = [[(t["speaker"], t["text"], t.get("time")) for t in chat["turns"] if t.get("filler")]
                for chat in chats]
@@ -65,8 +95,10 @@ def test_long_story_labels_final_chat_and_compacts_review():
     assert len({chat["turns"][-1]["text"] for chat in chats}) == 1
     assert all(prompt_tokens(messages) + options["max_tokens"] <= 16384 for messages, options in prompts)
     label_prompts = [json.loads(messages[1]["content"]) for messages, options in prompts
-                     if "verdict" in options["response_format"]["schema"]["properties"]]
+                     if "verdict" in schema_properties(options["response_format"]["schema"])]
     assert len(label_prompts) == 5 and all("lines" in prompt for prompt in label_prompts)
+    assert len(label_calls) == 5
+    assert all(case["expected"]["evidence_turns"] == [case["conversation"]["target_turn"]] for case in record["cases"])
     assert "shared_filler" in json.loads(prompts[-1][0][1]["content"])
 
 
@@ -180,7 +212,7 @@ def test_l4_real_sample_uses_all_sources_and_replays(tmp_path, monkeypatch):
     def start(model, slots):
         def send(active, payload):
             assert active == model
-            properties = payload["response_format"]["schema"]["properties"]
+            properties = schema_properties(payload["response_format"]["schema"])
             requests.append(next(name for field, name in (("turns", "wrap"), ("verdict", "annotate"),
                                                           ("disposition", "review")) if field in properties))
             return TeacherReply(json.dumps(answer({**payload, "model": model})), "stop")

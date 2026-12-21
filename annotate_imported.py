@@ -22,8 +22,8 @@ from wrap_imported import select_wraps, wrap_comment
 from long_context import check_context, compact_chat
 
 
-def annotate_imported(cases, annotate, review, *, writers=(), style_pool=None, require_pairs=True):
-    schema = json.loads((ROOT / "schemas/review.v2.schema.json").read_text())
+def annotate_imported(cases, annotate, review, *, writers=(), style_pool=None, require_pairs=True, assessment_version=3):
+    schema = json.loads((ROOT / f"schemas/review.v{assessment_version}.schema.json").read_text())
     instruction = (ROOT / "prompts/review.txt").read_text()
     by_source = defaultdict(list)
     cases = list(cases)
@@ -61,8 +61,9 @@ def annotate_imported(cases, annotate, review, *, writers=(), style_pool=None, r
 
     def reviewed(case):
         conversation = case["conversation"]
-        payload = {"chat": (compact_chat(conversation) if conversation.get("compact") else
-                            json.loads(visible_conversation(conversation))),
+        grounded_ids = "assessment_version" in case["expected"]
+        payload = {"chat": (compact_chat(conversation, grounded_ids=grounded_ids) if conversation.get("compact") else
+                            json.loads(visible_conversation(conversation, grounded_ids=grounded_ids))),
                    "rules": conversation["policy"]["rendered"], "assessment": case["expected"]}
         if "opposing" in case:
             payload["opposing_rules"] = case["opposing"]["policy"]["rendered"]
@@ -71,6 +72,8 @@ def annotate_imported(cases, annotate, review, *, writers=(), style_pool=None, r
                                                      "Set language_ok if its language is natural, allowing ordinary slang."},
                   {"role": "user", "content": json.dumps(payload, ensure_ascii=False)}]
         case["teacher_review"] = call(review, prompt, schema)
+        if case["teacher_review"].get("grounding_ok") is False:
+            case["teacher_review"]["disposition"] = "reject"
         return case
 
     for case in cases:
@@ -91,7 +94,7 @@ def annotate_imported(cases, annotate, review, *, writers=(), style_pool=None, r
             if len(visible_conversation(conversation).encode("utf-8")) > 12000:
                 conversation["compact"] = True
         try:
-            relevant = label_case(case, label, check_relevance=True)
+            relevant = label_case(case, label, check_relevance=True, version=assessment_version)
         except CheckError as error:
             print(f"skipped {case['source']} {case['id'][:12]}: {error}", flush=True)
             continue
@@ -105,7 +108,7 @@ def annotate_imported(cases, annotate, review, *, writers=(), style_pool=None, r
         for index in range(pair_count):
             item, rule = candidates[index * len(candidates) // pair_count]
             try:
-                label_opposing(item, rule, label)
+                label_opposing(item, rule, label, version=assessment_version)
             except CheckError as error:
                 item.pop("opposing", None)
                 print(f"no second policy for {item['source']} {item['id'][:12]}: {error}", flush=True)

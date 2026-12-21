@@ -189,9 +189,9 @@ def main():
         for path, status in run(args.families_jsonl, args.state_dir, batch_size=args.batch_size,
                                 repo_id=args.repo, publish=args.publish, final=args.final):
             print(f"{path.name}: {status}", flush=True)
-        # Each text label has three rows, one per output mode.
-        rows = sum(1 for path in (args.state_dir / "data").glob("batch-*.jsonl") for _ in path.open("rb"))
-        print(f"Sealed synthetic text labels: {rows // 3}. {mix_plan(rows // 3)}")
+        labels = len({row["case_id"] for path in (args.state_dir / "data").glob("batch-*.jsonl")
+                      for row in load_jsonl(path)})
+        print(f"Sealed synthetic text labels: {labels}. {mix_plan(labels)}")
     except Exception as error:
         fail_publish(parser, error)
 

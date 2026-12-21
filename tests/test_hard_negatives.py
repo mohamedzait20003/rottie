@@ -12,6 +12,7 @@ from fake_g4_server import answer
 from false_alarm_check import false_alarm_report, format_report
 from generate_pilot import EVERYDAY_FLAGGED, run_family
 from hard_negative_fixtures import GAPS, hard_negative_items
+from offline import schema_properties
 from offline import export
 from plan_pilot import (ALARM_AVOID, ALARM_LINES, EVERYDAY, HARD_NEGATIVES, PLAIN_GAP, STORY_KINDS, held_out_alarm_lines,
                         held_out_hard_negatives, load_hard_negatives, pilot_schedule)
@@ -106,8 +107,8 @@ def test_everyday_slots_have_no_mechanism_and_two_in_three_are_long():
         assert set(sizes) == {"none", "1000-2000", "2000-3500"} and abs(sizes["1000-2000"] - sizes["2000-3500"]) <= 1
     release = list(pilot_schedule(314, release=True))
     # Everyday stories have one case, so the release needs more families to reach the same number of cases.
-    assert 0 <= 3 * sum(len(slot["variants"]) for slot in release) - 1_000_002 < 12
-    assert len(release) > 83_334 and release[-1]["variants"] == ["anchor", "decisive_change"]
+    assert 3 * sum(len(slot["variants"]) for slot in release) == 1_000_002
+    assert len(release) > 83_334
 
 
 def run(slot, *, wrong_label=None):
@@ -118,12 +119,12 @@ def run(slot, *, wrong_label=None):
         prompts.append(json.loads(messages[1]["content"]) if messages[1]["content"].startswith("{") else None)
         reply = answer({"messages": messages, "model": "qwen4", **options})
         if wrong_label and "label_checks" in reply and not relabels:
-            entry = next(entry for entry in reply["label_checks"] if entry["variant"] == wrong_label)
+            entry = reply["label_checks"][wrong_label]
             entry.update(label_correct=False, problem="Check the cited rule under the flipped policy.")
         if messages[-1]["content"].startswith("Independently reassess"):
             relabels.append(messages)
             assert "Check the cited rule under the flipped policy." in messages[-1]["content"]
-        if slot.get("flag_everyday") and "target_turn" in options["response_format"]["schema"]["properties"]:
+        if slot.get("flag_everyday") and "target_turn" in schema_properties(options["response_format"]["schema"]):
             reply["turns"][0]["text"] = "🟥🟥"
         return json.dumps(reply)
 
