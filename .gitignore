@@ -1,6 +1,8 @@
 # Private or generated files: never commit these
 run/
 drafts/
+data_test/
+data_gold/
 *private*
 *.sqlite*
 *.gguf
@@ -11,4 +13,5 @@ drafts/
 
 __pycache__/
 .pytest_cache/
+.tox/
 .ipynb_checkpoints/

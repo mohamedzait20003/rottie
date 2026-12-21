@@ -6,6 +6,7 @@
 
 [![License: Apache 2.0](https://img.shields.io/badge/license-Apache%202.0-orange.svg)](LICENSE)
 ![Status: in progress](https://img.shields.io/badge/status-in%20progress-black.svg)
+[![CI](https://github.com/yassienashrafwasfy/rottie/actions/workflows/ci.yml/badge.svg)](https://github.com/yassienashrafwasfy/rottie/actions/workflows/ci.yml)
 
 Rottie is a research project to build a small moderation model for Discord and Telegram bots. It reads a server's rules and the recent chat, then decides whether the last message breaks a rule.
 
@@ -126,7 +127,7 @@ Each situation has one last message, some earlier lines that make it harmless an
 | "whats the link to the event page?" | "here is the link" | allow |
 | "free nitro, first 50 people only" | "here is the link" | flag |
 
-Write the last message so that the earlier lines really change the answer, and add harmless cases that use typical spam words. Otherwise the model only learns the words.
+Write the last message so that the earlier lines really change the answer, and add harmless cases that use typical spam words. Otherwise the model only learns the words. See [CONTRIBUTING.md](CONTRIBUTING.md) for the steps.
 
 ## Run it
 
@@ -137,14 +138,16 @@ pip install jsonschema
 python offline.py /tmp/rottie-offline
 ```
 
-Run the tests:
+Run the tests with [tox](https://tox.wiki). It makes its own environments from `tox.toml` and downloads a Python version you do not have:
 
 ```sh
-pip install pytest jsonschema==4.26.0 huggingface_hub==1.27.0 pyarrow langid scikit-learn numpy pillow
-PYTHONPATH=tests:. python -m pytest -q tests
+pip install -r requirements-ci.txt
+tox                                              # Python 3.12 and 3.14, the shell tests and lint
+tox -e 3.14                                      # one version
+tox -e 3.14 -- tests/test_hard_negatives.py      # one file
 ```
 
-On 21 December 2026, 448 tests pass and 8 fail in this copy. Four need private run files or test data that are not published, in `tests/test_quality_milestone.py`. The other four, in `tests/test_bundle_e2e.py` and `tests/test_speed_bench.py`, fail because the fake Colab command cannot import `offline`.
+On 21 December 2026, 453 tests pass and 4 are skipped in this copy. The 4 skipped tests, in `tests/test_quality_milestone.py`, need private run archives and gold data that are not published, and they say so in their skip reason. Use Python 3.12 or later for the tests. On Python 3.10 some tests fail, one of them because `score_s3.py` calls `hashlib.file_digest`, which needs 3.11. The offline example above does work on 3.10.
 
 Generation needs a large GPU. It has been tested on a Colab G4 (RTX PRO 6000, 96 GB). See [docs/PIPELINE.md](docs/PIPELINE.md) for the full pipeline, [BOT_SECURITY.md](BOT_SECURITY.md) for attacks on the bot and [DATASET_CARD.md](DATASET_CARD.md) for the data format.
 
@@ -155,6 +158,26 @@ Generation needs a large GPU. It has been tested on a Colab G4 (RTX PRO 6000, 96
 | `schemas/` | JSON formats |
 | `l4/` | Scripts that run batches on Colab GPUs |
 | `tests/` | Tests with fake model servers |
+
+## Checks
+
+Every push and pull request runs the checks below with GitHub Actions (see `.github/workflows/`). They need no secrets. The tools are listed in `requirements-ci.txt`, so `pip install -r requirements-ci.txt` gives you all of them except gitleaks, which you can download from its releases page. CI runs the tests and linters through `tox`, so the commands live in `tox.toml`.
+
+| Check | What it looks for | Run it yourself |
+|---|---|---|
+| Ruff | Syntax errors, unused names and common bug patterns | `tox -e lint` |
+| Shellcheck | Mistakes in the shell scripts | `tox -e lint` |
+| Actionlint | Mistakes in the workflow files | `tox -e lint` |
+| Tests | All pytest tests on Python 3.12 and 3.14, and the shell tests in `tests/` on 3.14 | `tox -e 3.12,3.14,shell` |
+| Bandit | Risky Python calls, medium and high severity only | `bandit -c bandit.yaml -r . -ll -q` |
+| pip-audit | Known vulnerabilities in the test and CI packages | `pip-audit -r requirements-test.txt` |
+| Repo checks | Private files, home paths, personal email addresses, secrets inside the notebook bundles, JSON that does not parse | `python ci/check_repo.py` |
+| Gitleaks | Secrets anywhere in the git history | `gitleaks git --redact .` |
+| CodeQL | Deeper security analysis, on pushes to main and weekly | runs on GitHub only |
+
+The repo checks also fail when a commit uses an email address other than a GitHub noreply address. Turn on "Keep my email addresses private" in your GitHub settings before you commit.
+
+If you change a Python or shell file that the notebooks embed, run `python refresh_notebook.py` and `python refresh_notebook.py --g4`. The notebook tests fail until you do.
 
 ## Limits
 
