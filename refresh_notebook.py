@@ -28,7 +28,7 @@ def main():
         entries.append(ROOT / "l4/label_prompts.py")
     for folder, pattern in (
         ("configs", "*.json"), ("configs", "*.sha256"), ("prompts", "*.txt"),
-        ("schemas", "*.json"), ("tests/fixtures", "*.jsonl"), ("data_gold", "*.json"),
+        ("schemas", "*.json"), ("tests/fixtures", "*.jsonl"),  # never data_gold or data_test: they are private
     ):
         entries.extend((ROOT / folder).glob(pattern))
     archive = io.BytesIO()
