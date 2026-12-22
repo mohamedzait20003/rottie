@@ -16,7 +16,15 @@ This repository holds the code that makes the training data. **There is no train
 
 The current dataset is on Hugging Face: [masterofaudio2077/rottie-chat-moderation-en](https://huggingface.co/datasets/masterofaudio2077/rottie-chat-moderation-en). It is gated, and access is approved by hand. It is still growing.
 
-COUNTS_HERE
+| | Count (22 December 2026) |
+|---|---|
+| Original chats | 5,656 (5,090 train, 566 development) |
+| Messages in them | 50,174, of which 41,639 are different |
+| Verdicts | 3,321 `allow`, 2,126 `flag`, 209 `review` |
+| Chats with pictures | 2,051 (1,016 photos and 78 manga panels) |
+| Extra rows made from those chats | 1,002 |
+
+There is no test split.
 
 The chats and labels are under Apache 2.0. The photos are **not** covered by that licence.
 

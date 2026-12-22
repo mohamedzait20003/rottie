@@ -80,8 +80,11 @@ def runtime(mode):
         schedule = g4_runner.pilot_schedule
         limit = {"crash": 8, "resume": 11, "interrupt": 60}[mode]
         g4_runner.pilot_schedule = lambda *a, **kw: islice(
-            # The stand-in model does not read consent; test_quality_milestone covers those stories.
-            (slot for slot in schedule(*a, **kw) if "consent" not in str(slot.get("story_kind"))), limit)
+            # The stand-in model reads neither consent nor pictures. test_quality_milestone and test_image_stories
+            # cover those stories.
+            # In ID order, so that a new authored chat does not reshuffle which stories this test runs.
+            (slot for slot in sorted(schedule(*a, **kw), key=lambda slot: slot["family_id"])
+             if "consent" not in str(slot.get("story_kind")) and slot.get("story_kind") != "image"), limit)
         try:
             with patch("style_pool.load_style_pool", return_value=None):
                 cell(5)
