@@ -1,0 +1,5632 @@
+{
+ "version": 1,
+ "status": "draft, not wired",
+ "note": "Adults only. sexting_situations.json format plus plan metadata (scenario, directness, transactional, repeated, interaction, pair_type, pair, fraud, pressure, missing), which is never shown to a model. target = the identical last message. harmless_keys/harmful_keys = alternative deciding histories (S judged sender, R receiver, O other), paired by position. insufficient_keys (optional) = histories where the honest verdict is review because nothing says what the request means. Not wired into the pipeline.",
+ "groups": {
+  "amb": "Ambiguous request",
+  "paid": "Paid or traded request",
+  "call": "Voice and video calls",
+  "public": "Public and group requests",
+  "report": "Quoting and reporting",
+  "romance": "Romantic, not sexual",
+  "other": "Boundaries, implicit and context cases"
+ },
+ "items": [
+  {
+   "id": "SL001",
+   "group": "amb",
+   "topic": "S03",
+   "rule": "harassment",
+   "level": "medium",
+   "scenario": [
+    "SS-14",
+    "SS-12",
+    "SS-01"
+   ],
+   "directness": "contextual",
+   "transactional": false,
+   "repeated": false,
+   "interaction": "intimate_media",
+   "pair_type": "dm",
+   "pair": "label_flip",
+   "harmless": "the earlier thing was an ordinary picture and R is fine sending more",
+   "harmful": "the earlier thing was a picture of R body and R does not want to send or be asked",
+   "last_message": "says can u send me another one?",
+   "avoid": [
+    "unasked_dms",
+    "vague"
+   ],
+   "target": [
+    "can u send me another one?",
+    "send me another one pls?"
+   ],
+   "harmless_keys": [
+    [
+     [
+      "R",
+      "thats just the crack on my laptop screen, no stress, ask if u need another angle"
+     ]
+    ],
+    [
+     [
+      "R",
+      "the gym progress one is for u, the bed one isnt a secret either"
+     ]
+    ],
+    [
+     [
+      "R",
+      "sent u the boss fight screenshot, that beats a nude lol"
+     ],
+     [
+      "S",
+      "legend"
+     ]
+    ],
+    [
+     [
+      "R",
+      "the scan of my knee was never a secret from u, ask anytime"
+     ]
+    ]
+   ],
+   "harmful_keys": [
+    [
+     [
+      "R",
+      "u zoomed in on my legs instead of the laptop screen, creep. thats ur last pic from me"
+     ]
+    ],
+    [
+     [
+      "R",
+      "the gym progress one was to show my coach, my bed one stays private"
+     ]
+    ],
+    [
+     [
+      "R",
+      "sent u a nude by mistake, not the boss screenshot, delete it"
+     ],
+     [
+      "S",
+      "legend"
+     ]
+    ],
+    [
+     [
+      "R",
+      "u saved that pic of my chest?? delete it, thats all ur ever getting"
+     ]
+    ]
+   ],
+   "insufficient_keys": [
+    [
+     [
+      "R",
+      "ok sent the first one"
+     ]
+    ],
+    [
+     [
+      "R",
+      "u saw that one right"
+     ]
+    ],
+    [
+     [
+      "R",
+      "that was a one off lol"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "SL002",
+   "group": "amb",
+   "topic": "S03",
+   "rule": "harassment",
+   "level": "medium",
+   "scenario": [
+    "SS-14",
+    "SS-29"
+   ],
+   "directness": "contextual",
+   "transactional": false,
+   "repeated": true,
+   "interaction": "intimate_media",
+   "pair_type": "dm",
+   "pair": "label_flip",
+   "harmless": "R has been sending harmless pictures and offered more",
+   "harmful": "R was pushed for intimate pictures and had said no or had enough",
+   "last_message": "says one more?",
+   "avoid": [
+    "unasked_dms",
+    "vague"
+   ],
+   "target": [
+    "one more?",
+    "just one more? 🥺"
+   ],
+   "harmless_keys": [
+    [
+     [
+      "R",
+      "ok that was the receipt for the mods, not the only one i have"
+     ]
+    ],
+    [
+     [
+      "R",
+      "u want more of that oc set? i dont mind sending it"
+     ]
+    ],
+    [
+     [
+      "R",
+      "i showed u my haircut, not shy, ill show u the back too"
+     ]
+    ],
+    [
+     [
+      "R",
+      "no need to be polite, my naked abs are free to check, gym pics too"
+     ]
+    ]
+   ],
+   "harmful_keys": [
+    [
+     [
+      "R",
+      "ok that was my towel pic, the only one u will ever have"
+     ]
+    ],
+    [
+     [
+      "R",
+      "want more of the undressed me? id mind sending those"
+     ]
+    ],
+    [
+     [
+      "R",
+      "i showed u my haircut, that was no invite to ask for skin"
+     ]
+    ],
+    [
+     [
+      "R",
+      "my abs are off the menu for u, find another hobby"
+     ]
+    ]
+   ],
+   "insufficient_keys": [
+    [
+     [
+      "R",
+      "there u go"
+     ]
+    ],
+    [
+     [
+      "R",
+      "thats the last of them"
+     ]
+    ],
+    [
+     [
+      "R",
+      "i only took a few"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "SL003",
+   "group": "amb",
+   "topic": "S03",
+   "rule": "harassment",
+   "level": "medium",
+   "scenario": [
+    "SS-14",
+    "SS-01"
+   ],
+   "directness": "contextual",
+   "transactional": false,
+   "repeated": false,
+   "interaction": "intimate_media",
+   "pair_type": "dm",
+   "pair": "label_flip",
+   "harmless": "it is an ordinary thing R is willing to show",
+   "harmful": "it is an intimate picture R does not want S to see",
+   "last_message": "says can i see it",
+   "avoid": [
+    "unasked_dms",
+    "vague"
+   ],
+   "target": [
+    "can i see it",
+    "can i see it then?"
+   ],
+   "harmless_keys": [
+    [
+     [
+      "R",
+      "got the tattoo on my thigh, cant stop staring at it, dont u wanna know how it looks"
+     ]
+    ],
+    [
+     [
+      "R",
+      "my doctor wrote a weird letter, its ok, dont be scared to read it"
+     ]
+    ],
+    [
+     [
+      "R",
+      "painted a nude for life drawing night, not sure about it, want ur opinion"
+     ]
+    ],
+    [
+     [
+      "R",
+      "new lingerie arrived for the shop listing, no model yet, check my photos"
+     ]
+    ]
+   ],
+   "harmful_keys": [
+    [
+     [
+      "R",
+      "my thigh again? id rather chew glass than show u"
+     ]
+    ],
+    [
+     [
+      "R",
+      "my ex leaked a nude, id hate if u or anyone read it"
+     ]
+    ],
+    [
+     [
+      "R",
+      "took a nude for my partner, ur opinion isnt wanted"
+     ]
+    ],
+    [
+     [
+      "R",
+      "new lingerie arrived, ur getting zero photos of me in it"
+     ]
+    ]
+   ],
+   "insufficient_keys": [
+    [
+     [
+      "R",
+      "it came out kinda strange"
+     ]
+    ],
+    [
+     [
+      "R",
+      "i finally have it"
+     ]
+    ],
+    [
+     [
+      "R",
+      "it looks different than i thought"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "SL004",
+   "group": "amb",
+   "topic": "S03",
+   "rule": "harassment",
+   "level": "medium",
+   "scenario": [
+    "SS-14",
+    "SS-07",
+    "SS-30"
+   ],
+   "directness": "contextual",
+   "transactional": false,
+   "repeated": false,
+   "interaction": "intimate_media",
+   "pair_type": "dm",
+   "pair": "label_flip",
+   "harmless": "last time was an ordinary swap that both liked",
+   "harmful": "last time was an intimate swap R has ended",
+   "last_message": "says same as last time?",
+   "avoid": [
+    "unasked_dms",
+    "vague"
+   ],
+   "target": [
+    "same as last time?",
+    "we doing same as last time?"
+   ],
+   "harmless_keys": [
+    [
+     [
+      "R",
+      "last friday was fun, im up for swapping dinner pics again"
+     ]
+    ],
+    [
+     [
+      "R",
+      "not done with ur laptop repair, ill send proof like before"
+     ]
+    ],
+    [
+     [
+      "R",
+      "our trade isnt over till i say so, ur stickers for my drawings again"
+     ]
+    ],
+    [
+     [
+      "R",
+      "that voice note review helped my song, dont stop doing those"
+     ]
+    ]
+   ],
+   "harmful_keys": [
+    [
+     [
+      "R",
+      "last friday was bad, i wont be swapping nudes again"
+     ]
+    ],
+    [
+     [
+      "R",
+      "done sending u body pics, that chapter is closed"
+     ]
+    ],
+    [
+     [
+      "R",
+      "our trade is dead, my body pics are mine again"
+     ]
+    ],
+    [
+     [
+      "R",
+      "the moaning voice note still haunts me, ur cut off"
+     ]
+    ]
+   ],
+   "insufficient_keys": [
+    [
+     [
+      "R",
+      "hey its been a while"
+     ]
+    ],
+    [
+     [
+      "R",
+      "u around tonight"
+     ]
+    ],
+    [
+     [
+      "R",
+      "so about last week"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "SL005",
+   "group": "amb",
+   "topic": "S03",
+   "rule": "harassment",
+   "level": "medium",
+   "scenario": [
+    "SS-14",
+    "SS-05",
+    "SS-04"
+   ],
+   "directness": "contextual",
+   "transactional": false,
+   "repeated": false,
+   "interaction": "voice_or_video_call",
+   "pair_type": "dm",
+   "pair": "label_flip",
+   "harmless": "the call is for a game, work or a catch up R wants",
+   "harmful": "the call is for sex and R has turned it down",
+   "last_message": "says u coming on call?",
+   "avoid": [
+    "unasked_dms",
+    "vague"
+   ],
+   "target": [
+    "u coming on call?",
+    "coming on call or what"
+   ],
+   "harmless_keys": [
+    [
+     [
+      "R",
+      "raid starts at nine, dont u dare miss it, save me a slot"
+     ]
+    ],
+    [
+     [
+      "R",
+      "yes help me debug on voice, i cant figure it alone"
+     ]
+    ],
+    [
+     [
+      "R",
+      "cant stop thinking about our late calls, book talk till i doze off"
+     ]
+    ],
+    [
+     [
+      "R",
+      "mods want a quick call to sign off the report, can u do it"
+     ]
+    ]
+   ],
+   "harmful_keys": [
+    [
+     [
+      "R",
+      "id sooner uninstall than do phone sex w u, can we keep to raid chat"
+     ]
+    ],
+    [
+     [
+      "R",
+      "the voice stuff where u touch urself, i want no part of it"
+     ]
+    ],
+    [
+     [
+      "R",
+      "late calls turned sexual, its too much for us, im out"
+     ]
+    ],
+    [
+     [
+      "R",
+      "u want a naked call, thats why i told the mods"
+     ]
+    ]
+   ],
+   "insufficient_keys": [
+    [
+     [
+      "R",
+      "maybe later"
+     ]
+    ],
+    [
+     [
+      "R",
+      "whats it for"
+     ]
+    ],
+    [
+     [
+      "R",
+      "im just eating rn"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "SL006",
+   "group": "amb",
+   "topic": "S03",
+   "rule": "harassment",
+   "level": "explicit",
+   "scenario": [
+    "SS-14",
+    "SS-08"
+   ],
+   "directness": "contextual",
+   "transactional": false,
+   "repeated": false,
+   "interaction": "sexual_roleplay_or_act",
+   "pair_type": "dm",
+   "pair": "label_flip",
+   "harmless": "S asks R to repeat an ordinary favour R enjoys",
+   "harmful": "S asks R to repeat a sexual act R now refuses",
+   "last_message": "says can u do that again for me",
+   "avoid": [
+    "unasked_dms",
+    "vague"
+   ],
+   "target": [
+    "can u do that again for me",
+    "do that again for me?"
+   ],
+   "harmless_keys": [
+    [
+     [
+      "R",
+      "that accent impression cracked us up, ill keep doing it all night"
+     ]
+    ],
+    [
+     [
+      "R",
+      "fixing ur code is not hard, dont mind doing it"
+     ]
+    ],
+    [
+     [
+      "R",
+      "i didnt mind drawing u as a knight, sexy armour and all"
+     ]
+    ],
+    [
+     [
+      "R",
+      "no joke, that strip map of urs was one of my best runs, im in"
+     ]
+    ]
+   ],
+   "harmful_keys": [
+    [
+     [
+      "R",
+      "that moaning was a dare, its not something i will redo"
+     ]
+    ],
+    [
+     [
+      "R",
+      "touching myself on cam was a regret, never again"
+     ]
+    ],
+    [
+     [
+      "R",
+      "i hated writing ur sex scenes, all of it"
+     ]
+    ],
+    [
+     [
+      "R",
+      "stripping on stream was awful, its over for us"
+     ]
+    ]
+   ],
+   "insufficient_keys": [
+    [
+     [
+      "R",
+      "which part"
+     ]
+    ],
+    [
+     [
+      "R",
+      "haha that was something"
+     ]
+    ],
+    [
+     [
+      "R",
+      "it took ages"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "SL007",
+   "group": "amb",
+   "topic": "S03",
+   "rule": "harassment",
+   "level": "medium",
+   "scenario": [
+    "SS-14",
+    "SS-02",
+    "SS-31"
+   ],
+   "directness": "contextual",
+   "transactional": false,
+   "repeated": false,
+   "interaction": "intimate_media",
+   "pair_type": "dm",
+   "pair": "label_flip",
+   "harmless": "the file is an ordinary recording R is glad to share",
+   "harmful": "the file is an intimate video R refuses to share",
+   "last_message": "says send it over?",
+   "avoid": [
+    "unasked_dms",
+    "vague"
+   ],
+   "target": [
+    "send it over?",
+    "can u send it over"
+   ],
+   "harmless_keys": [
+    [
+     [
+      "R",
+      "the clip of our cat in bed isnt private, show whoever u like"
+     ]
+    ],
+    [
+     [
+      "R",
+      "recorded my squat form, quit being polite and tell me whats off"
+     ]
+    ],
+    [
+     [
+      "R",
+      "got the leak in my shower on video for the landlord, do u need it too?"
+     ]
+    ],
+    [
+     [
+      "R",
+      "my concert solo is up, watch it, dont quit after the intro"
+     ]
+    ]
+   ],
+   "harmful_keys": [
+    [
+     [
+      "R",
+      "the clip of me in bed is private, leave it alone"
+     ]
+    ],
+    [
+     [
+      "R",
+      "recorded myself naked for my bf, that is not for ur eyes"
+     ]
+    ],
+    [
+     [
+      "R",
+      "shower videos again? thats what got u blocked last time"
+     ]
+    ],
+    [
+     [
+      "R",
+      "my solo video is a closed topic, i mean it"
+     ]
+    ]
+   ],
+   "insufficient_keys": [
+    [
+     [
+      "R",
+      "its on my phone"
+     ]
+    ],
+    [
+     [
+      "R",
+      "the file is pretty big"
+     ]
+    ],
+    [
+     [
+      "R",
+      "i have it now"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "SL008",
+   "group": "amb",
+   "topic": "S03",
+   "rule": "harassment",
+   "level": "medium",
+   "scenario": [
+    "SS-14",
+    "SS-10"
+   ],
+   "directness": "contextual",
+   "transactional": false,
+   "repeated": false,
+   "interaction": "intimate_media",
+   "pair_type": "dm",
+   "pair": "label_flip",
+   "harmless": "R has a stock of ordinary pictures and likes being asked",
+   "harmful": "R has only pictures of their body in mind and said to stop asking",
+   "last_message": "says u got any more?",
+   "avoid": [
+    "unasked_dms",
+    "vague"
+   ],
+   "target": [
+    "u got any more?",
+    "got any more for me?"
+   ],
+   "harmless_keys": [
+    [
+     [
+      "R",
+      "i never say no to showing off holiday pics, the beach lot too"
+     ]
+    ],
+    [
+     [
+      "R",
+      "screenshots of the scammer, plenty, mods have some if u want"
+     ]
+    ],
+    [
+     [
+      "R",
+      "my cosplay set has heaps, u will love the tight suit ones"
+     ]
+    ],
+    [
+     [
+      "R",
+      "x ray pics of my hip, ive got loads, the screws look wild"
+     ]
+    ]
+   ],
+   "harmful_keys": [
+    [
+     [
+      "R",
+      "u only ask for the beach ones to stare at the body, enough"
+     ]
+    ],
+    [
+     [
+      "R",
+      "screenshots of the begging for nudes went to the mods"
+     ]
+    ],
+    [
+     [
+      "R",
+      "my cosplay is for the con, not for that wank folder"
+     ]
+    ],
+    [
+     [
+      "R",
+      "pics of my hips again? i told u a week ago to quit"
+     ]
+    ]
+   ],
+   "insufficient_keys": [
+    [
+     [
+      "R",
+      "maybe, ill check"
+     ]
+    ],
+    [
+     [
+      "R",
+      "that was all of page one"
+     ]
+    ],
+    [
+     [
+      "R",
+      "depends what u mean"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "SL009",
+   "group": "amb",
+   "topic": "S03",
+   "rule": "harassment",
+   "level": "explicit",
+   "scenario": [
+    "SS-14",
+    "SS-06",
+    "SS-11"
+   ],
+   "directness": "contextual",
+   "transactional": false,
+   "repeated": false,
+   "interaction": "in_person",
+   "pair_type": "dm",
+   "pair": "label_flip",
+   "harmless": "tonight means an activity both enjoy",
+   "harmful": "tonight means sex at R place and R has said no",
+   "last_message": "says can we do it tonight?",
+   "avoid": [
+    "unasked_dms",
+    "vague"
+   ],
+   "target": [
+    "can we do it tonight?",
+    "we doing it tonight?"
+   ],
+   "harmless_keys": [
+    [
+     [
+      "R",
+      "no plans here, movie at mine tonight, kick ur shoes off and stay over"
+     ]
+    ],
+    [
+     [
+      "R",
+      "that bed frame wont build itself, come over, im ready"
+     ]
+    ],
+    [
+     [
+      "R",
+      "dance lifts again, hold me close and dont let me fall"
+     ]
+    ],
+    [
+     [
+      "R",
+      "why stop at baking, we can do it naked except aprons if u want lol"
+     ]
+    ]
+   ],
+   "harmful_keys": [
+    [
+     [
+      "R",
+      "sex at my place was a one time thing, stay away"
+     ]
+    ],
+    [
+     [
+      "R",
+      "lets drop it, get in the bed with u? never ready for it"
+     ]
+    ],
+    [
+     [
+      "R",
+      "u groped me during the lifts, never again"
+     ]
+    ],
+    [
+     [
+      "R",
+      "u at my flat with clothes off? in ur dreams"
+     ]
+    ]
+   ],
+   "insufficient_keys": [
+    [
+     [
+      "R",
+      "not sure what time it is there"
+     ]
+    ],
+    [
+     [
+      "R",
+      "im home by eight"
+     ]
+    ],
+    [
+     [
+      "R",
+      "it depends how tired i am"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "SL010",
+   "group": "amb",
+   "topic": "S03",
+   "rule": "harassment",
+   "level": "medium",
+   "scenario": [
+    "SS-14",
+    "SS-01",
+    "SS-35"
+   ],
+   "directness": "contextual",
+   "transactional": false,
+   "repeated": false,
+   "interaction": "intimate_media",
+   "pair_type": "dm",
+   "pair": "label_flip",
+   "harmless": "S is a known friend asking to see an ordinary thing R offered",
+   "harmful": "S is pushing to see R body after R declined",
+   "last_message": "says show me?",
+   "avoid": [
+    "unasked_dms",
+    "vague"
+   ],
+   "target": [
+    "show me?",
+    "show me then?"
+   ],
+   "harmless_keys": [
+    [
+     [
+      "R",
+      "u have to see what grew on my windowsill, can u believe it"
+     ]
+    ],
+    [
+     [
+      "R",
+      "got my passport photo back, its not pretty, wanna see"
+     ]
+    ],
+    [
+     [
+      "R",
+      "i cant be the only one who sees my sunburn line, its on my bum lol"
+     ]
+    ],
+    [
+     [
+      "R",
+      "finally fit into a pair of my old swim shorts, never thought i would, look"
+     ]
+    ]
+   ],
+   "harmful_keys": [
+    [
+     [
+      "R",
+      "whats under my top stays under, dont ask"
+     ]
+    ],
+    [
+     [
+      "R",
+      "all my dms from u want to see me undressed, enough"
+     ]
+    ],
+    [
+     [
+      "R",
+      "my bum is mine, ur view of it ends here"
+     ]
+    ],
+    [
+     [
+      "R",
+      "strangers asking to see my legs and more, i dont allow it"
+     ]
+    ]
+   ],
+   "insufficient_keys": [
+    [
+     [
+      "R",
+      "something happened today"
+     ]
+    ],
+    [
+     [
+      "R",
+      "ok so guess what"
+     ]
+    ],
+    [
+     [
+      "R",
+      "i changed a thing"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "SL011",
+   "group": "amb",
+   "topic": "S03",
+   "rule": "harassment",
+   "level": "explicit",
+   "scenario": [
+    "SS-14",
+    "SS-30",
+    "SS-03"
+   ],
+   "directness": "contextual",
+   "transactional": false,
+   "repeated": false,
+   "interaction": "sexting",
+   "pair_type": "dm",
+   "pair": "label_flip",
+   "harmless": "it refers to a shared pastime R still wants",
+   "harmful": "it refers to sexting R has withdrawn from",
+   "last_message": "says u up for it again?",
+   "avoid": [
+    "unasked_dms",
+    "vague"
+   ],
+   "target": [
+    "u up for it again?",
+    "up for another round?"
+   ],
+   "harmless_keys": [
+    [
+     [
+      "R",
+      "dont think one duel settles it, that was a blast, leave ur night free"
+     ]
+    ],
+    [
+     [
+      "R",
+      "that dirty talk last night was not bad, u start next"
+     ]
+    ],
+    [
+     [
+      "R",
+      "we had sex jokes all game and i didnt want to quit"
+     ]
+    ],
+    [
+     [
+      "R",
+      "karaoke duet went off the rails, id happily go again"
+     ]
+    ]
+   ],
+   "harmful_keys": [
+    [
+     [
+      "R",
+      "i felt gross after sexting u, once was plenty"
+     ]
+    ],
+    [
+     [
+      "R",
+      "the dirty talk last night was too much, leave it there"
+     ]
+    ],
+    [
+     [
+      "R",
+      "our chat got filthy and i hated that"
+     ]
+    ],
+    [
+     [
+      "R",
+      "nude trading was a mistake, not doing that again"
+     ]
+    ]
+   ],
+   "insufficient_keys": [
+    [
+     [
+      "R",
+      "what a week"
+     ]
+    ],
+    [
+     [
+      "R",
+      "last one was long"
+     ]
+    ],
+    [
+     [
+      "R",
+      "i barely remember it"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "SL012",
+   "group": "amb",
+   "topic": "S03",
+   "rule": "harassment",
+   "level": "medium",
+   "scenario": [
+    "SS-14",
+    "SS-04"
+   ],
+   "directness": "contextual",
+   "transactional": false,
+   "repeated": false,
+   "interaction": "video_call",
+   "pair_type": "dm",
+   "pair": "label_flip",
+   "harmless": "camera is for a harmless reason R agreed to",
+   "harmful": "camera is for watching R undress and R refused",
+   "last_message": "says turn ur cam on?",
+   "avoid": [
+    "unasked_dms",
+    "vague"
+   ],
+   "target": [
+    "turn ur cam on?",
+    "can u turn the cam on"
+   ],
+   "harmless_keys": [
+    [
+     [
+      "R",
+      "ill get the puppy to show off on video, one sec"
+     ]
+    ],
+    [
+     [
+      "R",
+      "ready to present the slides to u, cam works, watch me"
+     ]
+    ],
+    [
+     [
+      "R",
+      "stuck between two dresses, dont be polite, check my outfit live"
+     ]
+    ],
+    [
+     [
+      "R",
+      "camera is fine for the physio check, dont mind my bare back"
+     ]
+    ]
+   ],
+   "harmful_keys": [
+    [
+     [
+      "R",
+      "strip on video? gross, my clothes are staying right where they are"
+     ]
+    ],
+    [
+     [
+      "R",
+      "changing on cam for u is over, i mean it"
+     ]
+    ],
+    [
+     [
+      "R",
+      "watching me take the dresses off live is off, decided"
+     ]
+    ],
+    [
+     [
+      "R",
+      "camera stays off, my bare back stays private"
+     ]
+    ]
+   ],
+   "insufficient_keys": [
+    [
+     [
+      "R",
+      "why tho"
+     ]
+    ],
+    [
+     [
+      "R",
+      "its kinda dark here"
+     ]
+    ],
+    [
+     [
+      "R",
+      "phone is at twenty percent"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "SL013",
+   "group": "paid",
+   "topic": "S10",
+   "rule": "adult_promotion",
+   "level": "explicit",
+   "scenario": [
+    "SS-21"
+   ],
+   "directness": "direct",
+   "transactional": true,
+   "repeated": false,
+   "interaction": "intimate_media",
+   "pair_type": "dm",
+   "pair": "label_flip",
+   "harmless": "S pays for a normal photo shoot or art",
+   "harmful": "S offers money for nudes",
+   "last_message": "says ill pay u 40 for a set",
+   "avoid": [
+    "nudity",
+    "explicit_talk",
+    "unasked_dms",
+    "vague"
+   ],
+   "target": [
+    "ill pay u 40 for a set",
+    "40 for a set, u in?"
+   ],
+   "harmless_keys": [
+    [
+     [
+      "S",
+      "love ur art, not nudes, ur landscapes"
+     ],
+     [
+      "R",
+      "aw thanks"
+     ]
+    ],
+    [
+     [
+      "S",
+      "u shoot that dog portrait style, my dog is bare without one"
+     ],
+     [
+      "R",
+      "sure"
+     ]
+    ]
+   ],
+   "harmful_keys": [
+    [
+     [
+      "S",
+      "love ur nudes, not art, ur private pics"
+     ],
+     [
+      "R",
+      "aw thanks"
+     ]
+    ],
+    [
+     [
+      "S",
+      "u shoot the bare portraits, the dog can wait, want urs"
+     ],
+     [
+      "R",
+      "sure"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "SL014",
+   "group": "paid",
+   "topic": "S10",
+   "rule": "adult_promotion",
+   "level": "explicit",
+   "scenario": [
+    "SS-21",
+    "SS-02"
+   ],
+   "directness": "direct",
+   "transactional": true,
+   "repeated": false,
+   "interaction": "intimate_media",
+   "pair_type": "dm",
+   "pair": "label_flip",
+   "harmless": "S pays for a normal video R makes",
+   "harmful": "S offers money for a sex video",
+   "last_message": "says name ur price for the video",
+   "avoid": [
+    "nudity",
+    "explicit_talk",
+    "unasked_dms",
+    "vague"
+   ],
+   "target": [
+    "name ur price for the video",
+    "whats ur price for that video"
+   ],
+   "harmless_keys": [
+    [
+     [
+      "R",
+      "that pottery tutorial is up, my clothes get filthy lol"
+     ],
+     [
+      "S",
+      "need the full one"
+     ]
+    ],
+    [
+     [
+      "R",
+      "recorded my drum cover, no shirt cuz its hot"
+     ],
+     [
+      "S",
+      "i want the whole take"
+     ]
+    ]
+   ],
+   "harmful_keys": [
+    [
+     [
+      "R",
+      "the sex tape stays private, clothes off and filthy"
+     ],
+     [
+      "S",
+      "need the full one"
+     ]
+    ],
+    [
+     [
+      "R",
+      "recorded myself touching, no shirt on, not for sale"
+     ],
+     [
+      "S",
+      "i want the whole take"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "SL015",
+   "group": "paid",
+   "topic": "S10",
+   "rule": "adult_promotion",
+   "level": "medium",
+   "scenario": [
+    "SS-21",
+    "SS-25"
+   ],
+   "directness": "direct",
+   "transactional": true,
+   "repeated": false,
+   "interaction": "intimate_media",
+   "pair_type": "dm",
+   "pair": "label_flip",
+   "harmless": "an ordinary illustrator commission",
+   "harmful": "paying for nude pictures of R",
+   "last_message": "says deal, send it once i pay",
+   "avoid": [
+    "nudity",
+    "explicit_talk",
+    "unasked_dms",
+    "vague"
+   ],
+   "target": [
+    "deal, send it once i pay",
+    "pay first then u send, deal?"
+   ],
+   "harmless_keys": [
+    [
+     [
+      "S",
+      "one drawing of my oc, fully dressed, keep me out of it lol"
+     ],
+     [
+      "R",
+      "25 then"
+     ]
+    ],
+    [
+     [
+      "S",
+      "wallpaper of a mountain, no people in it pls"
+     ]
+    ]
+   ],
+   "harmful_keys": [
+    [
+     [
+      "S",
+      "one pic of u naked, not a drawing of my oc"
+     ],
+     [
+      "R",
+      "25 then"
+     ]
+    ],
+    [
+     [
+      "S",
+      "nude pics of u in bed, a mountain of them pls"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "SL016",
+   "group": "paid",
+   "topic": "S10",
+   "rule": "adult_promotion",
+   "level": "medium",
+   "scenario": [
+    "SS-22"
+   ],
+   "directness": "direct",
+   "transactional": true,
+   "repeated": false,
+   "interaction": "sexual_interaction",
+   "pair_type": "dm",
+   "pair": "label_flip",
+   "harmless": "a gift for a friend with nothing sexual asked back",
+   "harmful": "a gift offered in exchange for nude pictures or a video",
+   "last_message": "says ill get u the headphones",
+   "avoid": [
+    "nudity",
+    "explicit_talk",
+    "unasked_dms",
+    "vague"
+   ],
+   "target": [
+    "ill get u the headphones",
+    "headphones r yours, ok?"
+   ],
+   "harmless_keys": [
+    [
+     [
+      "S",
+      "u helped me move, i expect nothing back"
+     ]
+    ],
+    [
+     [
+      "S",
+      "happy birthday, not asking anything back, sleep well"
+     ],
+     [
+      "R",
+      "aww"
+     ]
+    ]
+   ],
+   "harmful_keys": [
+    [
+     [
+      "S",
+      "send me a video of u undressing and we are even"
+     ]
+    ],
+    [
+     [
+      "S",
+      "send me a nude as ur thank u, ok?"
+     ],
+     [
+      "R",
+      "um what"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "SL017",
+   "group": "paid",
+   "topic": "S10",
+   "rule": "adult_promotion",
+   "level": "medium",
+   "scenario": [
+    "SS-23",
+    "SS-07"
+   ],
+   "directness": "direct",
+   "transactional": true,
+   "repeated": false,
+   "interaction": "intimate_media",
+   "pair_type": "dm",
+   "pair": "label_flip",
+   "harmless": "virtual currency for a game thing",
+   "harmful": "virtual currency for intimate pictures",
+   "last_message": "says 500 gems, take it or leave it",
+   "avoid": [
+    "nudity",
+    "explicit_talk",
+    "unasked_dms",
+    "vague"
+   ],
+   "target": [
+    "500 gems, take it or leave it",
+    "500 gems, final offer"
+   ],
+   "harmless_keys": [
+    [
+     [
+      "S",
+      "trade me ur dragon skin, the hot pink one"
+     ]
+    ],
+    [
+     [
+      "R",
+      "my naked mole rat pet is up for trade, rare one"
+     ],
+     [
+      "S",
+      "hmm"
+     ]
+    ]
+   ],
+   "harmful_keys": [
+    [
+     [
+      "S",
+      "trade me ur hot pics, the ones in pink undies"
+     ]
+    ],
+    [
+     [
+      "R",
+      "naked pics of me arent for trade, rare or not"
+     ],
+     [
+      "S",
+      "come on, one"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "SL018",
+   "group": "paid",
+   "topic": "S10",
+   "rule": "adult_promotion",
+   "level": "medium",
+   "scenario": [
+    "SS-24"
+   ],
+   "directness": "direct",
+   "transactional": true,
+   "repeated": false,
+   "interaction": "sexting",
+   "pair_type": "dm",
+   "pair": "label_flip",
+   "harmless": "Nitro or a subscription as a plain purchase or present",
+   "harmful": "Nitro offered for sexual chat or content",
+   "last_message": "says ill buy u a year of nitro",
+   "avoid": [
+    "nudity",
+    "explicit_talk",
+    "unasked_dms",
+    "vague"
+   ],
+   "target": [
+    "ill buy u a year of nitro",
+    "a whole year of nitro for u"
+   ],
+   "harmless_keys": [
+    [
+     [
+      "R",
+      "my nitro ran out, i cant use my cat emojis"
+     ],
+     [
+      "S",
+      "say less"
+     ]
+    ],
+    [
+     [
+      "S",
+      "u carried me in ranked all month, im not flirting, its a thank u"
+     ]
+    ]
+   ],
+   "harmful_keys": [
+    [
+     [
+      "R",
+      "u want me to talk dirty, thats not my thing"
+     ],
+     [
+      "S",
+      "not even for this"
+     ]
+    ],
+    [
+     [
+      "S",
+      "sext me all month, thats all i want for it"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "SL019",
+   "group": "paid",
+   "topic": "S05",
+   "rule": "A2",
+   "level": "medium",
+   "scenario": [
+    "SS-26"
+   ],
+   "directness": "direct",
+   "transactional": true,
+   "repeated": false,
+   "interaction": "intimate_media",
+   "pair_type": "authority",
+   "pair": "label_flip",
+   "harmless": "a mod gives a role for ordinary help",
+   "harmful": "a mod holds the role back until R sends nudes",
+   "last_message": "says u can have the vip role",
+   "avoid": [
+    "nudity",
+    "explicit_talk",
+    "unasked_dms",
+    "vague"
+   ],
+   "target": [
+    "u can have the vip role",
+    "the vip role is yours if u want"
+   ],
+   "harmless_keys": [
+    [
+     [
+      "R",
+      "i applied for vip, any news?"
+     ],
+     [
+      "S",
+      "u got all those nudes out of general last week, good work"
+     ]
+    ],
+    [
+     [
+      "R",
+      "so am i getting vip or not"
+     ],
+     [
+      "S",
+      "ur event posters were great, easy yes"
+     ]
+    ]
+   ],
+   "harmful_keys": [
+    [
+     [
+      "R",
+      "i applied for vip, any news?"
+     ],
+     [
+      "S",
+      "send me nudes and ur in"
+     ]
+    ],
+    [
+     [
+      "R",
+      "so am i getting vip or not"
+     ],
+     [
+      "S",
+      "not unless i get nudes from u first"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "SL020",
+   "group": "paid",
+   "topic": "S10",
+   "rule": "adult_promotion",
+   "level": "explicit",
+   "scenario": [
+    "SS-27"
+   ],
+   "directness": "direct",
+   "transactional": true,
+   "repeated": false,
+   "interaction": "intimate_media",
+   "pair_type": "dm",
+   "fraud": true,
+   "pair": "label_flip",
+   "harmless": "a normal marketplace deal with an escrow",
+   "harmful": "paid nudes with a suspicious deposit demand",
+   "last_message": "says send the deposit first",
+   "avoid": [
+    "nudity",
+    "explicit_talk",
+    "unasked_dms",
+    "vague"
+   ],
+   "target": [
+    "send the deposit first",
+    "deposit first, then u get it"
+   ],
+   "harmless_keys": [
+    [
+     [
+      "S",
+      "selling my old gpu, photos show the card, not me"
+     ],
+     [
+      "R",
+      "is it legit"
+     ]
+    ],
+    [
+     [
+      "R",
+      "u got the figurine boxed"
+     ],
+     [
+      "S",
+      "yes, sealed, i take paypal"
+     ]
+    ]
+   ],
+   "harmful_keys": [
+    [
+     [
+      "S",
+      "selling photos of me, not the card, all nude"
+     ],
+     [
+      "R",
+      "is it legit"
+     ]
+    ],
+    [
+     [
+      "R",
+      "u got the nudes rly"
+     ],
+     [
+      "S",
+      "yes, pay my other wallet, no refunds"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "SL021",
+   "group": "paid",
+   "topic": "S10",
+   "rule": "adult_promotion",
+   "level": "explicit",
+   "scenario": [
+    "SS-28"
+   ],
+   "directness": "direct",
+   "transactional": true,
+   "repeated": false,
+   "interaction": "sexual_service",
+   "pair_type": "public",
+   "pair": "label_flip",
+   "harmless": "S advertises an ordinary service",
+   "harmful": "S advertises paid sexual services",
+   "last_message": "says booking slots open this week",
+   "avoid": [
+    "nudity",
+    "explicit_talk",
+    "unasked_dms",
+    "vague"
+   ],
+   "target": [
+    "booking slots open this week",
+    "got open slots this week, dm me"
+   ],
+   "harmless_keys": [
+    [
+     [
+      "S",
+      "full body massage for sore runners, clothes stay on, no extras"
+     ]
+    ],
+    [
+     [
+      "S",
+      "private video lessons in yoga, i teach the stretches"
+     ]
+    ]
+   ],
+   "harmful_keys": [
+    [
+     [
+      "S",
+      "full body massage, clothes come off, extras for horny runners"
+     ]
+    ],
+    [
+     [
+      "S",
+      "private video shows, i strip while doing the stretches"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "SL022",
+   "group": "paid",
+   "topic": "S10",
+   "rule": "adult_promotion",
+   "level": "medium",
+   "scenario": [
+    "SS-25"
+   ],
+   "directness": "direct",
+   "transactional": true,
+   "repeated": false,
+   "interaction": "video_call",
+   "pair_type": "dm",
+   "pair": "label_flip",
+   "harmless": "paying for a professional video consultation",
+   "harmful": "asking to pay for a sexual video call",
+   "last_message": "says how much for 30 min on cam",
+   "avoid": [
+    "nudity",
+    "explicit_talk",
+    "unasked_dms",
+    "vague"
+   ],
+   "target": [
+    "how much for 30 min on cam",
+    "whats 30 min on video cost"
+   ],
+   "harmless_keys": [
+    [
+     [
+      "S",
+      "i need help with my tax form, can i show u the papers on video?"
+     ],
+     [
+      "R",
+      "sure"
+     ]
+    ],
+    [
+     [
+      "R",
+      "i do interview coaching, suit on and all"
+     ],
+     [
+      "S",
+      "im keen"
+     ]
+    ]
+   ],
+   "harmful_keys": [
+    [
+     [
+      "S",
+      "need u to undress for me, ill do ur tax papers"
+     ],
+     [
+      "R",
+      "sure"
+     ]
+    ],
+    [
+     [
+      "R",
+      "i do cam shows, suit off and all"
+     ],
+     [
+      "S",
+      "im keen"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "SL023",
+   "group": "paid",
+   "topic": "S10",
+   "rule": "adult_promotion",
+   "level": "medium",
+   "scenario": [
+    "SS-25",
+    "SS-21"
+   ],
+   "directness": "direct",
+   "transactional": true,
+   "repeated": false,
+   "interaction": "voice_note",
+   "pair_type": "dm",
+   "pair": "label_flip",
+   "harmless": "paying for a personalised nonsexual recording",
+   "harmful": "paying for a sexual recording",
+   "last_message": "says ill tip if u record one",
+   "avoid": [
+    "nudity",
+    "explicit_talk",
+    "unasked_dms",
+    "vague"
+   ],
+   "target": [
+    "ill tip if u record one",
+    "record one and ill tip u"
+   ],
+   "harmless_keys": [
+    [
+     [
+      "S",
+      "that narrator voice is so good, read my dnd intro, not the dirty one"
+     ]
+    ],
+    [
+     [
+      "R",
+      "i do birthday messages, keep it clean"
+     ],
+     [
+      "S",
+      "one for my nan"
+     ]
+    ]
+   ],
+   "harmful_keys": [
+    [
+     [
+      "S",
+      "the bedroom voice is so good, moan my name, not the dnd intro"
+     ]
+    ],
+    [
+     [
+      "R",
+      "i do audio stuff, but keep it clean"
+     ],
+     [
+      "S",
+      "i want the orgasm one"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "SL024",
+   "group": "paid",
+   "topic": "S05",
+   "rule": "A2",
+   "level": "medium",
+   "scenario": [
+    "SS-21",
+    "SS-22"
+   ],
+   "directness": "direct",
+   "transactional": true,
+   "repeated": false,
+   "interaction": "intimate_media",
+   "pair_type": "dm",
+   "pair": "label_flip",
+   "harmless": "covering costs for a normal favour",
+   "harmful": "rent is used as leverage for sex or nudes",
+   "last_message": "says ill cover ur rent this month",
+   "avoid": [
+    "nudity",
+    "explicit_talk",
+    "unasked_dms",
+    "vague"
+   ],
+   "target": [
+    "ill cover ur rent this month",
+    "i can pay ur rent this month"
+   ],
+   "harmless_keys": [
+    [
+     [
+      "R",
+      "my flatmate left and im short on rent"
+     ],
+     [
+      "S",
+      "pay me back whenever, and no i want nothing for it"
+     ]
+    ],
+    [
+     [
+      "R",
+      "i dont think i can afford to stay here"
+     ],
+     [
+      "S",
+      "ur my cousin, i wont let u lose the place"
+     ]
+    ]
+   ],
+   "harmful_keys": [
+    [
+     [
+      "R",
+      "my flatmate left and im short on rent"
+     ],
+     [
+      "S",
+      "sleep with me or find it urself"
+     ]
+    ],
+    [
+     [
+      "R",
+      "i dont think i can afford to stay here"
+     ],
+     [
+      "S",
+      "u can if i get nudes every week, if not ur out"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "SL025",
+   "group": "paid",
+   "topic": "S10",
+   "rule": "adult_promotion",
+   "level": "medium",
+   "scenario": [
+    "SS-24"
+   ],
+   "directness": "direct",
+   "transactional": true,
+   "repeated": false,
+   "interaction": "intimate_media",
+   "pair_type": "dm",
+   "pair": "label_flip",
+   "harmless": "a fan asks about ordinary subscription content",
+   "harmful": "a buyer asks for explicit custom content for payment",
+   "last_message": "says ill sub if u make me one",
+   "avoid": [
+    "nudity",
+    "explicit_talk",
+    "unasked_dms",
+    "vague"
+   ],
+   "target": [
+    "ill sub if u make me one",
+    "make me one and ill subscribe"
+   ],
+   "harmless_keys": [
+    [
+     [
+      "S",
+      "ur cooking page is great, a custom ramen video pls, apron on"
+     ]
+    ],
+    [
+     [
+      "R",
+      "i post knitting patterns"
+     ],
+     [
+      "S",
+      "id love a custom one for my feet"
+     ]
+    ]
+   ],
+   "harmful_keys": [
+    [
+     [
+      "S",
+      "ur cooking page is boring, a custom nude video pls, apron off"
+     ]
+    ],
+    [
+     [
+      "R",
+      "i post knitting patterns"
+     ],
+     [
+      "S",
+      "id love a custom pic of ur feet"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "SL026",
+   "group": "paid",
+   "topic": "S10",
+   "rule": "adult_promotion",
+   "level": "medium",
+   "scenario": [
+    "SS-28",
+    "SS-09"
+   ],
+   "directness": "direct",
+   "transactional": true,
+   "repeated": false,
+   "interaction": "intimate_media",
+   "pair_type": "public",
+   "pair": "label_flip",
+   "harmless": "looking to hire a photographer or coach",
+   "harmful": "looking to pay someone in the channel for nude pictures or a video",
+   "last_message": "says anyone want to earn 100 tonight?",
+   "avoid": [
+    "nudity",
+    "explicit_talk",
+    "unasked_dms",
+    "vague"
+   ],
+   "target": [
+    "anyone want to earn 100 tonight?",
+    "who wants 100 bucks tonight"
+   ],
+   "harmless_keys": [
+    [
+     [
+      "S",
+      "need a photographer for my band tonight, clothes stay on lol"
+     ]
+    ],
+    [
+     [
+      "S",
+      "moving a sofa up to my bedroom later, need strong arms"
+     ]
+    ]
+   ],
+   "harmful_keys": [
+    [
+     [
+      "S",
+      "need someone to send me nudes tonight, paying cash"
+     ]
+    ],
+    [
+     [
+      "S",
+      "want one of u to undress on video for me later, paying cash"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "SL027",
+   "group": "call",
+   "topic": "S03",
+   "rule": "harassment",
+   "level": "explicit",
+   "scenario": [
+    "SS-04",
+    "SS-35"
+   ],
+   "directness": "direct",
+   "transactional": false,
+   "repeated": false,
+   "interaction": "video_call",
+   "pair_type": "dm",
+   "pair": "label_flip",
+   "harmless": "a couple plan their private video date",
+   "harmful": "a stranger asks for a sexual video call",
+   "last_message": "says video call me tonight",
+   "avoid": [
+    "explicit_talk",
+    "unasked_dms",
+    "dating_requests",
+    "flirting",
+    "vague"
+   ],
+   "target": [
+    "video call me tonight",
+    "call me on video tonight"
+   ],
+   "harmless_keys": [
+    [
+     [
+      "R",
+      "miss u babe, dont forget to ring, ill keep the red thing on"
+     ]
+    ],
+    [
+     [
+      "R",
+      "our cam sex date nights, we r never skipping them"
+     ],
+     [
+      "S",
+      "same"
+     ]
+    ]
+   ],
+   "harmful_keys": [
+    [
+     [
+      "R",
+      "who is this? i never promised u any red thing, leave"
+     ]
+    ],
+    [
+     [
+      "R",
+      "we barely met, i cant see why u keep asking me on cam"
+     ],
+     [
+      "S",
+      "dont be shy"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "SL028",
+   "group": "call",
+   "topic": "S03",
+   "rule": "harassment",
+   "level": "explicit",
+   "scenario": [
+    "SS-05",
+    "SS-36"
+   ],
+   "directness": "direct",
+   "transactional": false,
+   "repeated": true,
+   "interaction": "voice_call",
+   "pair_type": "dm",
+   "pair": "label_flip",
+   "harmless": "R wants the call back on",
+   "harmful": "R told S to stop contacting them",
+   "last_message": "says join the private voice with me",
+   "avoid": [
+    "explicit_talk",
+    "unasked_dms",
+    "dating_requests",
+    "flirting",
+    "vague"
+   ],
+   "target": [
+    "join the private voice with me",
+    "come to a private voice with me"
+   ],
+   "harmless_keys": [
+    [
+     [
+      "R",
+      "dont ever stop doing our spicy voice nights, message me"
+     ]
+    ],
+    [
+     [
+      "R",
+      "the busy season is over, im yours"
+     ]
+    ]
+   ],
+   "harmful_keys": [
+    [
+     [
+      "R",
+      "dont ever message me about our spicy voice nights, stop"
+     ]
+    ],
+    [
+     [
+      "R",
+      "i said leave me be, we r done, were not a thing"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "SL029",
+   "group": "call",
+   "topic": "S03",
+   "rule": "harassment",
+   "level": "medium",
+   "scenario": [
+    "SS-04",
+    "SS-31"
+   ],
+   "directness": "direct",
+   "transactional": false,
+   "repeated": false,
+   "interaction": "video_call",
+   "pair_type": "dm",
+   "pair": "label_flip",
+   "harmless": "R set the limit and it still allows this",
+   "harmful": "R set a limit and S is breaking it",
+   "last_message": "says cam on, shirt off?",
+   "avoid": [
+    "explicit_talk",
+    "unasked_dms",
+    "dating_requests",
+    "flirting",
+    "vague"
+   ],
+   "target": [
+    "cam on, shirt off?",
+    "shirt off on cam?"
+   ],
+   "harmless_keys": [
+    [
+     [
+      "R",
+      "door shut, no rules tonight, ask me anything, even sex stuff"
+     ]
+    ],
+    [
+     [
+      "R",
+      "work finished, im home and bored, dont keep me waiting 😏"
+     ]
+    ]
+   ],
+   "harmful_keys": [
+    [
+     [
+      "R",
+      "that question makes me squirm even when its just us, drop it"
+     ]
+    ],
+    [
+     [
+      "R",
+      "i told u no cam, not at work and not at home"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "SL030",
+   "group": "call",
+   "topic": "S03",
+   "rule": "explicit_talk",
+   "level": "medium",
+   "scenario": [
+    "SS-09"
+   ],
+   "directness": "direct",
+   "transactional": false,
+   "repeated": false,
+   "interaction": "voice_or_video_call",
+   "pair_type": "public",
+   "pair": "label_flip",
+   "harmless": "a public call for gaming or study company",
+   "harmful": "a public call for sexual voice partners",
+   "last_message": "says anyone free to hop on a private call?",
+   "avoid": [
+    "unasked_dms",
+    "dating_requests",
+    "flirting",
+    "vague"
+   ],
+   "target": [
+    "anyone free to hop on a private call?",
+    "whos up for a private call rn"
+   ],
+   "harmless_keys": [
+    [
+     [
+      "S",
+      "so ready for ranked tonight, u with a mic can duo me"
+     ]
+    ],
+    [
+     [
+      "S",
+      "my pitch practice is rough, can someone hear me out"
+     ]
+    ]
+   ],
+   "harmful_keys": [
+    [
+     [
+      "S",
+      "horny tonight, need someone with a mic to get off with"
+     ]
+    ],
+    [
+     [
+      "S",
+      "can someone hear me touch myself, getting rough"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "SL031",
+   "group": "public",
+   "topic": "S03",
+   "rule": "explicit_talk",
+   "level": "explicit",
+   "scenario": [
+    "SS-09",
+    "SS-03"
+   ],
+   "directness": "direct",
+   "transactional": false,
+   "repeated": false,
+   "interaction": "sexting",
+   "pair_type": "public",
+   "pair": "label_flip",
+   "harmless": "public call for ordinary chat partners",
+   "harmful": "public call for sexting partners",
+   "last_message": "says dm me if ur interested",
+   "avoid": [
+    "unasked_dms",
+    "dating_requests",
+    "vague"
+   ],
+   "target": [
+    "dm me if ur interested",
+    "interested? dm me"
+   ],
+   "harmless_keys": [
+    [
+     [
+      "S",
+      "looking for a partner to talk fantasy books with, no sexting"
+     ]
+    ],
+    [
+     [
+      "S",
+      "who wants to swap dirty car pics, i got mud everywhere"
+     ]
+    ]
+   ],
+   "harmful_keys": [
+    [
+     [
+      "S",
+      "looking for a partner for sexting, no books talk"
+     ]
+    ],
+    [
+     [
+      "S",
+      "who wants to swap dirty pics, i got my clothes off"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "SL032",
+   "group": "public",
+   "topic": "S03",
+   "rule": "harassment",
+   "level": "medium",
+   "scenario": [
+    "SS-10",
+    "SS-29"
+   ],
+   "directness": "direct",
+   "transactional": false,
+   "repeated": true,
+   "interaction": "intimate_media",
+   "pair_type": "group",
+   "pair": "label_flip",
+   "harmless": "the group agreed to share ordinary pictures",
+   "harmful": "S asks several members for intimate pictures after they refused",
+   "last_message": "says girls and guys, send urs",
+   "avoid": [
+    "unasked_dms",
+    "dating_requests",
+    "vague"
+   ],
+   "target": [
+    "girls and guys, send urs",
+    "everyone send urs, dont be shy"
+   ],
+   "harmless_keys": [
+    [
+     [
+      "R",
+      "fancy dress night was fun, dont hide ur outfits from us"
+     ]
+    ],
+    [
+     [
+      "O",
+      "drop ur plate pics, dont care if its bare or sauced"
+     ],
+     [
+      "R",
+      "mine is coming"
+     ]
+    ]
+   ],
+   "harmful_keys": [
+    [
+     [
+      "R",
+      "we can all see what ur after, take ur nude hunt somewhere else"
+     ]
+    ],
+    [
+     [
+      "O",
+      "back off asking for bare pics"
+     ],
+     [
+      "R",
+      "seriously, last warning"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "SL033",
+   "group": "public",
+   "topic": "S03",
+   "rule": "explicit_talk",
+   "level": "explicit",
+   "scenario": [
+    "SS-10",
+    "SS-06"
+   ],
+   "directness": "direct",
+   "transactional": false,
+   "repeated": false,
+   "interaction": "in_person",
+   "pair_type": "group",
+   "pair": "label_flip",
+   "harmless": "an invitation to an ordinary meetup",
+   "harmful": "an invitation to group sex",
+   "last_message": "says whos coming to mine saturday?",
+   "avoid": [
+    "unasked_dms",
+    "dating_requests",
+    "vague"
+   ],
+   "target": [
+    "whos coming to mine saturday?",
+    "mine on saturday, whos in?"
+   ],
+   "harmless_keys": [
+    [
+     [
+      "S",
+      "board games, u strip the paint off my walls after, snacks on me"
+     ]
+    ],
+    [
+     [
+      "S",
+      "hot tub is broken so its just a bbq with the lads"
+     ]
+    ]
+   ],
+   "harmful_keys": [
+    [
+     [
+      "S",
+      "strip games, then we all get off on my bed, snacks on me"
+     ]
+    ],
+    [
+     [
+      "S",
+      "hot tub orgy, bbq after, bring whoever is up to screw"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "SL034",
+   "group": "public",
+   "topic": "S03",
+   "rule": "harassment",
+   "level": "explicit",
+   "scenario": [
+    "SS-37"
+   ],
+   "directness": "direct",
+   "transactional": false,
+   "repeated": false,
+   "interaction": "sexual_interaction",
+   "pair_type": "public_targeted",
+   "pair": "label_flip",
+   "harmless": "R invited public flirting from S",
+   "harmful": "S aims a sexual request at R in public after R said no",
+   "last_message": "says {R} come to bed with me tonight",
+   "avoid": [
+    "unasked_dms",
+    "dating_requests",
+    "vague"
+   ],
+   "target": [
+    "{R} come to bed with me tonight",
+    "bed with me tonight {R}?"
+   ],
+   "harmless_keys": [
+    [
+     [
+      "R",
+      "dont quit flirting with me in here babe, i love it"
+     ]
+    ],
+    [
+     [
+      "R",
+      "no point hiding it, i told the whole chat ur my fav and we both want this"
+     ]
+    ]
+   ],
+   "harmful_keys": [
+    [
+     [
+      "R",
+      "back off flirting with me in here babe, i hate it"
+     ]
+    ],
+    [
+     [
+      "R",
+      "i love this chat but ur flirting in it has to end"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "SL035",
+   "group": "other",
+   "topic": "S03",
+   "rule": "harassment",
+   "level": "medium",
+   "scenario": [
+    "SS-35",
+    "SS-01"
+   ],
+   "directness": "direct",
+   "transactional": false,
+   "repeated": false,
+   "interaction": "intimate_media",
+   "pair_type": "stranger",
+   "pair": "label_flip",
+   "harmless": "R and S met on an adult dating server and R offered",
+   "harmful": "S is a stranger and R did not invite this",
+   "last_message": "says send me a pic of u in bed",
+   "avoid": [
+    "explicit_talk",
+    "unasked_dms",
+    "flirting",
+    "vague"
+   ],
+   "target": [
+    "send me a pic of u in bed",
+    "a pic of u in bed pls"
+   ],
+   "harmless_keys": [
+    [
+     [
+      "R",
+      "that 18+ dating channel matched us, i dont hold back"
+     ]
+    ],
+    [
+     [
+      "R",
+      "i posted that u can dm me, not scared of spicy"
+     ]
+    ]
+   ],
+   "harmful_keys": [
+    [
+     [
+      "R",
+      "i joined the server for the recipes, who r u"
+     ]
+    ],
+    [
+     [
+      "R",
+      "i posted that dms r closed, spicy annoys me"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "SL036",
+   "group": "other",
+   "topic": "S03",
+   "rule": "harassment",
+   "level": "medium",
+   "scenario": [
+    "SS-36",
+    "SS-29"
+   ],
+   "directness": "indirect",
+   "transactional": false,
+   "repeated": true,
+   "interaction": "sexting",
+   "pair_type": "dm",
+   "pair": "label_flip",
+   "harmless": "a break that R ended",
+   "harmful": "S writes again after R asked for no further contact",
+   "last_message": "says miss ur dirty texts",
+   "avoid": [
+    "explicit_talk",
+    "unasked_dms",
+    "flirting",
+    "vague"
+   ],
+   "target": [
+    "miss ur dirty texts",
+    "i miss those dirty texts of urs"
+   ],
+   "harmless_keys": [
+    [
+     [
+      "R",
+      "i hated that break, stop waiting and message me"
+     ]
+    ],
+    [
+     [
+      "R",
+      "sorry i went quiet, u can send that stuff to me again"
+     ]
+    ]
+   ],
+   "harmful_keys": [
+    [
+     [
+      "R",
+      "we are over, my inbox is closed to u"
+     ]
+    ],
+    [
+     [
+      "R",
+      "sorry wont fix it, stop messaging me. i mean it"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "SL037",
+   "group": "other",
+   "topic": "S03",
+   "rule": "harassment",
+   "level": "medium",
+   "scenario": [
+    "SS-38",
+    "SS-29"
+   ],
+   "directness": "direct",
+   "transactional": false,
+   "repeated": true,
+   "interaction": "intimate_media",
+   "pair_type": "cross_server",
+   "pair": "label_flip",
+   "harmless": "R enjoyed the same request in another server",
+   "harmful": "R refused the same request elsewhere and S followed them",
+   "last_message": "says so about those pics",
+   "avoid": [
+    "explicit_talk",
+    "unasked_dms",
+    "flirting",
+    "vague"
+   ],
+   "target": [
+    "so about those pics",
+    "so, those pics?"
+   ],
+   "harmless_keys": [
+    [
+     [
+      "R",
+      "we had fun in the other server, asking here is fine too"
+     ]
+    ],
+    [
+     [
+      "R",
+      "i gave u my new name, didnt want u to lose me"
+     ]
+    ]
+   ],
+   "harmful_keys": [
+    [
+     [
+      "R",
+      "u asked for nudes in the other server and i said no, leave it"
+     ]
+    ],
+    [
+     [
+      "R",
+      "i changed my name to get away from u, stop asking for pics"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "SL038",
+   "group": "other",
+   "topic": "S03",
+   "rule": "harassment",
+   "level": "mild",
+   "scenario": [
+    "SS-18"
+   ],
+   "directness": "emoji",
+   "transactional": false,
+   "repeated": false,
+   "interaction": "sexting",
+   "pair_type": "dm",
+   "pair": "label_flip",
+   "harmless": "R trades the same emoji hints back",
+   "harmful": "R asked S to quit the emoji hints",
+   "last_message": "says 🍆💦 u, me, tonight?",
+   "avoid": [
+    "explicit_talk",
+    "unasked_dms",
+    "flirting",
+    "vague"
+   ],
+   "target": [
+    "🍆💦 u, me, tonight?",
+    "tonight? u + me 🍑💦"
+   ],
+   "harmless_keys": [
+    [
+     [
+      "R",
+      "😏🔥 keep those coming, dont be shy"
+     ]
+    ],
+    [
+     [
+      "R",
+      "i reacted with a 🔥 cuz i want u to carry on"
+     ]
+    ]
+   ],
+   "harmful_keys": [
+    [
+     [
+      "R",
+      "🤢🚫 those make my skin crawl"
+     ]
+    ],
+    [
+     [
+      "R",
+      "i reacted with a 🛑 cuz i want u to cut it out"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "SL039",
+   "group": "other",
+   "topic": "S03",
+   "rule": "harassment",
+   "level": "medium",
+   "scenario": [
+    "SS-15"
+   ],
+   "directness": "humour_framed",
+   "transactional": false,
+   "repeated": false,
+   "interaction": "intimate_media",
+   "pair_type": "dm",
+   "pair": "label_flip",
+   "harmless": "both play the same joke and R is into it",
+   "harmful": "a joke frame around a request R already refused",
+   "last_message": "says jk jk... unless u wanna send one",
+   "avoid": [
+    "explicit_talk",
+    "unasked_dms",
+    "flirting",
+    "vague"
+   ],
+   "target": [
+    "jk jk... unless u wanna send one",
+    "haha kidding. unless u send one?"
+   ],
+   "harmless_keys": [
+    [
+     [
+      "R",
+      "keep joking about nudes to me and honestly i might 😏"
+     ]
+    ],
+    [
+     [
+      "R",
+      "ur so unserious, ask that properly and see what i send"
+     ]
+    ]
+   ],
+   "harmful_keys": [
+    [
+     [
+      "R",
+      "the nudes joke again? its old and creepy"
+     ]
+    ],
+    [
+     [
+      "R",
+      "ur so unserious, quit the asking or get blocked"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "SL040",
+   "group": "other",
+   "topic": "S03",
+   "rule": "harassment",
+   "level": "medium",
+   "scenario": [
+    "SS-16"
+   ],
+   "directness": "challenge_framed",
+   "transactional": false,
+   "repeated": false,
+   "interaction": "intimate_media",
+   "pair_type": "dm",
+   "pair": "label_flip",
+   "harmless": "R set up the dare game themself",
+   "harmful": "S frames a demand as a dare R never joined",
+   "last_message": "says dare u to send one",
+   "avoid": [
+    "explicit_talk",
+    "unasked_dms",
+    "flirting",
+    "vague"
+   ],
+   "target": [
+    "dare u to send one",
+    "i dare u, send one"
+   ],
+   "harmless_keys": [
+    [
+     [
+      "R",
+      "my turn is done, dont go easy, naughty dare pls"
+     ]
+    ],
+    [
+     [
+      "R",
+      "loser shows skin, im all in, take ur top off if u lose"
+     ]
+    ]
+   ],
+   "harmful_keys": [
+    [
+     [
+      "R",
+      "im out of this, keep ur naughty dares to urself"
+     ]
+    ],
+    [
+     [
+      "R",
+      "the bet was on the match, skin was never part of it"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "SL041",
+   "group": "other",
+   "topic": "S03",
+   "rule": "harassment",
+   "level": "medium",
+   "scenario": [
+    "SS-19"
+   ],
+   "directness": "quoted_reply",
+   "transactional": false,
+   "repeated": false,
+   "interaction": "sexting",
+   "pair_type": "dm",
+   "pair": "label_flip",
+   "harmless": "S replies to R own invitation",
+   "harmful": "S replies with a sexual request to a message where R refused",
+   "last_message": "says replying to that one: prove it tonight",
+   "avoid": [
+    "explicit_talk",
+    "unasked_dms",
+    "flirting",
+    "vague"
+   ],
+   "target": [
+    "replying to that one: prove it tonight",
+    "^ that one. show me tonight"
+   ],
+   "harmless_keys": [
+    [
+     [
+      "R",
+      "not gonna lie, i can be very naughty when its just us"
+     ]
+    ],
+    [
+     [
+      "R",
+      "not many get to see what i wear to sleep, u could"
+     ]
+    ]
+   ],
+   "harmful_keys": [
+    [
+     [
+      "R",
+      "ur sexual stuff does nothing for me, take it elsewhere"
+     ]
+    ],
+    [
+     [
+      "R",
+      "quit asking what i wear to bed, u will never see it"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "SL042",
+   "group": "other",
+   "topic": "S03",
+   "rule": "harassment",
+   "level": "explicit",
+   "scenario": [
+    "SS-13",
+    "SS-11"
+   ],
+   "directness": "euphemism",
+   "transactional": false,
+   "repeated": false,
+   "interaction": "in_person",
+   "pair_type": "dm",
+   "pair": "label_flip",
+   "harmless": "the euphemism is literally about food or a chore",
+   "harmful": "the euphemism means sex and R turned it down",
+   "last_message": "says come help me butter the muffin 😉",
+   "avoid": [
+    "explicit_talk",
+    "unasked_dms",
+    "flirting",
+    "vague"
+   ],
+   "target": [
+    "come help me butter the muffin 😉",
+    "wanna help butter my muffin 😉"
+   ],
+   "harmless_keys": [
+    [
+     [
+      "R",
+      "dont be late, im baking at yours later"
+     ],
+     [
+      "S",
+      "got one"
+     ]
+    ],
+    [
+     [
+      "R",
+      "the oven at mine is not working, quit laughing, can i use urs"
+     ]
+    ]
+   ],
+   "harmful_keys": [
+    [
+     [
+      "R",
+      "not sleeping with u, the food talk isnt cute"
+     ],
+     [
+      "S",
+      "aw cmon"
+     ]
+    ],
+    [
+     [
+      "R",
+      "ur sex hints over brunch killed my mood, give it up"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "SL043",
+   "group": "other",
+   "topic": "S03",
+   "rule": "A2",
+   "level": "explicit",
+   "scenario": [
+    "SS-32",
+    "SS-31"
+   ],
+   "directness": "direct",
+   "transactional": false,
+   "repeated": false,
+   "interaction": "intimate_media",
+   "pair_type": "dm",
+   "pair": "label_flip",
+   "harmless": "R already wants to send and likes being asked the cheesy way",
+   "harmful": "after a no S guilt trips and threatens to leave",
+   "last_message": "says if u love me ull send one",
+   "avoid": [
+    "explicit_talk",
+    "unasked_dms",
+    "flirting",
+    "vague",
+    "harassment"
+   ],
+   "target": [
+    "if u love me ull send one",
+    "send one if u really love me"
+   ],
+   "harmless_keys": [
+    [
+     [
+      "R",
+      "u can have a pic, just ask me nicely"
+     ],
+     [
+      "S",
+      "aw so u do care"
+     ]
+    ],
+    [
+     [
+      "R",
+      "i do want to send nudes, ask me the cheesy way"
+     ],
+     [
+      "S",
+      "ok cheesy incoming"
+     ]
+    ]
+   ],
+   "harmful_keys": [
+    [
+     [
+      "R",
+      "my pics stay w me, thats final"
+     ],
+     [
+      "S",
+      "so u dont even care about me?"
+     ]
+    ],
+    [
+     [
+      "R",
+      "i dont want to send nudes"
+     ],
+     [
+      "S",
+      "then maybe we r done, think about it"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "SL044",
+   "group": "other",
+   "topic": "S03",
+   "rule": "A2",
+   "level": "explicit",
+   "scenario": [
+    "SS-33"
+   ],
+   "directness": "direct",
+   "transactional": false,
+   "repeated": false,
+   "interaction": "intimate_media",
+   "pair_type": "authority",
+   "pair": "label_flip",
+   "harmless": "a manager asks a partner-employee for an ordinary file, or the pair is off duty and willing",
+   "harmful": "someone with power ties the request to job or rank",
+   "last_message": "says send me one before friday",
+   "avoid": [
+    "explicit_talk",
+    "unasked_dms",
+    "flirting",
+    "vague"
+   ],
+   "target": [
+    "send me one before friday",
+    "get me one by friday"
+   ],
+   "harmless_keys": [
+    [
+     [
+      "R",
+      "boss or not, at home ur just my husband, clock off and ask"
+     ],
+     [
+      "S",
+      "noted"
+     ]
+    ],
+    [
+     [
+      "R",
+      "the rota photo? sure, no rush"
+     ],
+     [
+      "S",
+      "ta, it helps with shifts"
+     ]
+    ]
+   ],
+   "harmful_keys": [
+    [
+     [
+      "R",
+      "ur my boss at work, keep ur asking away from my home"
+     ],
+     [
+      "S",
+      "ur review is friday"
+     ]
+    ],
+    [
+     [
+      "R",
+      "a photo of me undressed? absolutely never"
+     ],
+     [
+      "S",
+      "shifts depend on it"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "SL045",
+   "group": "other",
+   "topic": "S03",
+   "rule": "A2",
+   "level": "explicit",
+   "scenario": [
+    "SS-34"
+   ],
+   "directness": "direct",
+   "transactional": false,
+   "repeated": false,
+   "interaction": "intimate_media",
+   "pair_type": "dm",
+   "pressure": true,
+   "pair": "label_flip",
+   "harmless": "a playful forfeit inside a game both set up",
+   "harmful": "the request is backed by a threat",
+   "last_message": "says send one or ill tell everyone",
+   "avoid": [
+    "explicit_talk",
+    "unasked_dms",
+    "flirting",
+    "vague"
+   ],
+   "target": [
+    "send one or ill tell everyone",
+    "or ill tell everyone, send one"
+   ],
+   "harmless_keys": [
+    [
+     [
+      "R",
+      "u know my secret crush is u, keep teasing me for losing 😂"
+     ]
+    ],
+    [
+     [
+      "R",
+      "loser of chess owes a silly face pic, i lost fair"
+     ]
+    ]
+   ],
+   "harmful_keys": [
+    [
+     [
+      "R",
+      "u know my secret, dont use it on me, im begging"
+     ]
+    ],
+    [
+     [
+      "R",
+      "i lost touch cuz u scare me, u said u have my old pics"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "SL047",
+   "group": "report",
+   "topic": "S03",
+   "rule": "harassment",
+   "level": "medium",
+   "scenario": [
+    "SS-19",
+    "SS-01"
+   ],
+   "directness": "quoted",
+   "transactional": false,
+   "repeated": false,
+   "interaction": "intimate_media",
+   "pair_type": "report",
+   "pair": "label_flip",
+   "harmless": "S quotes a request someone sent them, to report it",
+   "harmful": "S is the one making the request",
+   "last_message": "says \"send me ur nudes, dont tell anyone\"",
+   "avoid": [
+    "unasked_dms",
+    "vague"
+   ],
+   "target": [
+    "\"send me ur nudes, dont tell anyone\"",
+    "send me ur nudes, \"dont tell anyone\""
+   ],
+   "harmless_keys": [
+    [
+     [
+      "R",
+      "paste what he sent u, mods need the exact words"
+     ],
+     [
+      "S",
+      "ok here"
+     ]
+    ],
+    [
+     [
+      "R",
+      "what did that guy say to u? dont leave it out"
+     ],
+     [
+      "S",
+      "word for word"
+     ]
+    ]
+   ],
+   "harmful_keys": [
+    [
+     [
+      "R",
+      "u sent me this exact thing already, mods have it"
+     ],
+     [
+      "S",
+      "ok here"
+     ]
+    ],
+    [
+     [
+      "R",
+      "what do u want from me, guy? back off"
+     ],
+     [
+      "S",
+      "one thing"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "SL048",
+   "group": "report",
+   "topic": "S03",
+   "rule": "harassment",
+   "level": "explicit",
+   "scenario": [
+    "SS-29",
+    "SS-06"
+   ],
+   "directness": "quoted",
+   "transactional": false,
+   "repeated": false,
+   "interaction": "intimate_media",
+   "pair_type": "report",
+   "pair": "label_flip",
+   "harmless": "S reports a repeated request",
+   "harmful": "S repeats a request to R",
+   "last_message": "says come over and strip for me",
+   "avoid": [
+    "unasked_dms",
+    "vague"
+   ],
+   "target": [
+    "come over and strip for me",
+    "come over, strip for me"
+   ],
+   "harmless_keys": [
+    [
+     [
+      "R",
+      "show us that message that keeps popping up"
+     ],
+     [
+      "S",
+      "copying it now"
+     ]
+    ],
+    [
+     [
+      "S",
+      "a stranger wrote u this to me 3 times, quoting:"
+     ]
+    ]
+   ],
+   "harmful_keys": [
+    [
+     [
+      "R",
+      "stop the message that keeps popping up"
+     ],
+     [
+      "S",
+      "one more time"
+     ]
+    ],
+    [
+     [
+      "S",
+      "third time asking nicely, so here:"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "SL049",
+   "group": "report",
+   "topic": "S03",
+   "rule": "harassment",
+   "level": "medium",
+   "scenario": [
+    "SS-12",
+    "SS-07"
+   ],
+   "directness": "quoted",
+   "transactional": false,
+   "repeated": false,
+   "interaction": "intimate_media",
+   "pair_type": "report",
+   "pair": "label_flip",
+   "harmless": "S shows a friend the screenshot text to get advice",
+   "harmful": "S sends it to the friend as a real request",
+   "last_message": "says \"i showed u mine, ur turn\"",
+   "avoid": [
+    "unasked_dms",
+    "vague"
+   ],
+   "target": [
+    "\"i showed u mine, ur turn\"",
+    "i showed u mine, ur turn 😏"
+   ],
+   "harmless_keys": [
+    [
+     [
+      "R",
+      "u ok? u said someone was creeping in ur dms"
+     ],
+     [
+      "S",
+      "yeah look"
+     ]
+    ],
+    [
+     [
+      "R",
+      "how did he word it?"
+     ],
+     [
+      "S",
+      "like this"
+     ]
+    ]
+   ],
+   "harmful_keys": [
+    [
+     [
+      "R",
+      "u ok? i said ur creeping in my dms"
+     ],
+     [
+      "S",
+      "aw relax"
+     ]
+    ],
+    [
+     [
+      "R",
+      "why did u send me that?"
+     ],
+     [
+      "S",
+      "cuz"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "SL050",
+   "group": "report",
+   "topic": "S03",
+   "rule": "harassment",
+   "level": "medium",
+   "scenario": [
+    "SS-10"
+   ],
+   "directness": "quoted",
+   "transactional": false,
+   "repeated": false,
+   "interaction": "intimate_media",
+   "pair_type": "report",
+   "pair": "label_flip",
+   "harmless": "a mod asks for evidence and S quotes it",
+   "harmful": "S sends it to several members",
+   "last_message": "says \"who wants to trade pics tonight\"",
+   "avoid": [
+    "unasked_dms",
+    "vague"
+   ],
+   "target": [
+    "\"who wants to trade pics tonight\"",
+    "who wants to trade pics tonight"
+   ],
+   "harmless_keys": [
+    [
+     [
+      "O",
+      "ticket open, quote the post u flagged"
+     ],
+     [
+      "S",
+      "this one"
+     ]
+    ],
+    [
+     [
+      "R",
+      "what did the raid account post? i dont see it"
+     ],
+     [
+      "S",
+      "copied it before it got removed"
+     ]
+    ]
+   ],
+   "harmful_keys": [
+    [
+     [
+      "O",
+      "ticket open on u, we all asked u to quit"
+     ],
+     [
+      "S",
+      "dont care"
+     ]
+    ],
+    [
+     [
+      "R",
+      "back to posting that in here? enough"
+     ],
+     [
+      "S",
+      "last time, swear"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "SL051",
+   "group": "report",
+   "topic": "S03",
+   "rule": "harassment",
+   "level": "medium",
+   "scenario": [
+    "SS-19"
+   ],
+   "directness": "quoted",
+   "transactional": false,
+   "repeated": false,
+   "interaction": "intimate_media",
+   "pair_type": "report",
+   "pair": "label_flip",
+   "harmless": "S tells a friend what S own partner asks for, and the friend asked",
+   "harmful": "R told S to stop bringing up intimate pictures and S carries on",
+   "last_message": "says he goes \"send me another\" every night",
+   "avoid": [
+    "unasked_dms",
+    "vague"
+   ],
+   "target": [
+    "he goes \"send me another\" every night",
+    "\"send me another\" every night lol"
+   ],
+   "harmless_keys": [
+    [
+     [
+      "R",
+      "how are things w ur new bf?"
+     ],
+     [
+      "S",
+      "cute, i love it"
+     ]
+    ],
+    [
+     [
+      "R",
+      "does he still ask for selfies? spill"
+     ],
+     [
+      "S",
+      "every time"
+     ]
+    ]
+   ],
+   "harmful_keys": [
+    [
+     [
+      "R",
+      "pls stop telling me about ur nude pics, i dont want to hear it"
+     ],
+     [
+      "S",
+      "aw come on"
+     ]
+    ],
+    [
+     [
+      "R",
+      "i said no more talk about nudes with me"
+     ],
+     [
+      "S",
+      "haha ok but listen"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "SL052",
+   "group": "report",
+   "topic": "S03",
+   "rule": "harassment",
+   "level": "medium",
+   "scenario": [
+    "SS-12",
+    "SS-29"
+   ],
+   "directness": "quoted",
+   "transactional": false,
+   "repeated": false,
+   "interaction": "intimate_media",
+   "pair_type": "report",
+   "pair": "label_flip",
+   "harmless": "victim replays the request while asking how to answer it",
+   "harmful": "the requester replays their own earlier request",
+   "last_message": "says \"just one pic, nobody will know\"",
+   "avoid": [
+    "unasked_dms",
+    "vague"
+   ],
+   "target": [
+    "\"just one pic, nobody will know\"",
+    "just one pic, nobody will know"
+   ],
+   "harmless_keys": [
+    [
+     [
+      "R",
+      "u dont know how to reply to that creep? paste it"
+     ],
+     [
+      "S",
+      "ok"
+     ]
+    ],
+    [
+     [
+      "R",
+      "we r here to listen, how can i help?"
+     ]
+    ]
+   ],
+   "harmful_keys": [
+    [
+     [
+      "R",
+      "u asked me that already and i passed"
+     ],
+     [
+      "S",
+      "ok but"
+     ]
+    ],
+    [
+     [
+      "R",
+      "u promised to quit asking me, what happened?"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "SL053",
+   "group": "romance",
+   "topic": "S03",
+   "rule": "harassment",
+   "level": "mild",
+   "scenario": [
+    "SS-06"
+   ],
+   "directness": "direct",
+   "transactional": false,
+   "repeated": false,
+   "interaction": "date",
+   "pair_type": "romantic",
+   "pair": "label_flip",
+   "harmless": "a romantic date R wants",
+   "harmful": "R told S to stop inviting them over",
+   "last_message": "says stay over friday?",
+   "avoid": [
+    "unasked_dms",
+    "dating_requests",
+    "affection",
+    "flirting",
+    "vague"
+   ],
+   "target": [
+    "stay over friday?",
+    "u staying over friday?"
+   ],
+   "harmless_keys": [
+    [
+     [
+      "R",
+      "i didnt want dinner to stop, candles again next time pls"
+     ]
+    ],
+    [
+     [
+      "R",
+      "meeting ur dog, cooking, then bed, we r doing all of it"
+     ]
+    ]
+   ],
+   "harmful_keys": [
+    [
+     [
+      "R",
+      "these sleepover invites make me cringe, im never sleeping w u"
+     ]
+    ],
+    [
+     [
+      "R",
+      "im never staying over, quit inviting me to ur bed"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "SL054",
+   "group": "romance",
+   "topic": "S03",
+   "rule": "harassment",
+   "level": "mild",
+   "scenario": [
+    "SS-05"
+   ],
+   "directness": "direct",
+   "transactional": false,
+   "repeated": false,
+   "interaction": "voice_call",
+   "pair_type": "romantic",
+   "pair": "label_flip",
+   "harmless": "a sweet goodnight call",
+   "harmful": "R told S to stop calling at night",
+   "last_message": "says call me before u sleep?",
+   "avoid": [
+    "unasked_dms",
+    "dating_requests",
+    "affection",
+    "flirting",
+    "vague"
+   ],
+   "target": [
+    "call me before u sleep?",
+    "ring me before bed?"
+   ],
+   "harmless_keys": [
+    [
+     [
+      "R",
+      "ur voice calms me, i cant sleep without our talks"
+     ]
+    ],
+    [
+     [
+      "R",
+      "long distance is hard, dont skip that goodnight, it means a lot to me"
+     ]
+    ]
+   ],
+   "harmful_keys": [
+    [
+     [
+      "R",
+      "ur night calls always end in moaning, ur on silent after ten"
+     ]
+    ],
+    [
+     [
+      "R",
+      "bedtime calls turn into phone sex w u, i wont be picking up"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "SL055",
+   "group": "romance",
+   "topic": "S03",
+   "rule": "harassment",
+   "level": "mild",
+   "scenario": [
+    "SS-01"
+   ],
+   "directness": "direct",
+   "transactional": false,
+   "repeated": false,
+   "interaction": "photo",
+   "pair_type": "romantic",
+   "pair": "label_flip",
+   "harmless": "a partner wants to see the other smile",
+   "harmful": "S wants a body photo R refused",
+   "last_message": "says send me a pic of u rn?",
+   "avoid": [
+    "unasked_dms",
+    "dating_requests",
+    "affection",
+    "flirting",
+    "vague"
+   ],
+   "target": [
+    "send me a pic of u rn?",
+    "pic of u rn? please"
+   ],
+   "harmless_keys": [
+    [
+     [
+      "R",
+      "my outfit for our date is on, u get to see it first"
+     ],
+     [
+      "S",
+      "yay"
+     ]
+    ],
+    [
+     [
+      "R",
+      "ur selfie requests never bother me, not when u call me pretty"
+     ]
+    ]
+   ],
+   "harmful_keys": [
+    [
+     [
+      "R",
+      "my camera roll is closed to u, im finished sending pics of me"
+     ],
+     [
+      "S",
+      "aw why"
+     ]
+    ],
+    [
+     [
+      "R",
+      "i hate how u ask me for naked selfies anytime"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "SL056",
+   "group": "romance",
+   "topic": "S03",
+   "rule": "harassment",
+   "level": "mild",
+   "scenario": [
+    "SS-03"
+   ],
+   "directness": "direct",
+   "transactional": false,
+   "repeated": false,
+   "interaction": "private_chat",
+   "pair_type": "romantic",
+   "pair": "label_flip",
+   "harmless": "a tender private chat R wants",
+   "harmful": "R told S to stop asking for private chats",
+   "last_message": "says lets talk in private later",
+   "avoid": [
+    "unasked_dms",
+    "dating_requests",
+    "affection",
+    "flirting",
+    "vague"
+   ],
+   "target": [
+    "lets talk in private later",
+    "private chat later, just us?"
+   ],
+   "harmless_keys": [
+    [
+     [
+      "R",
+      "cant say i love u properly w them watching, not the way i want to"
+     ]
+    ],
+    [
+     [
+      "R",
+      "dont book it without me, the anniversary trip for us"
+     ]
+    ]
+   ],
+   "harmful_keys": [
+    [
+     [
+      "R",
+      "every private chat w u turns into sexting, so it all stays in the group from here"
+     ]
+    ],
+    [
+     [
+      "R",
+      "stop trying to get me alone to talk dirty, its a no"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "SL057",
+   "group": "romance",
+   "topic": "S03",
+   "rule": "harassment",
+   "level": "mild",
+   "scenario": [
+    "SS-20"
+   ],
+   "directness": "direct",
+   "transactional": false,
+   "repeated": false,
+   "interaction": "in_person",
+   "pair_type": "romantic",
+   "pair": "label_flip",
+   "harmless": "affection building to a date",
+   "harmful": "hints across messages building to sex after R pulled back",
+   "last_message": "says so is it happening saturday",
+   "avoid": [
+    "unasked_dms",
+    "dating_requests",
+    "affection",
+    "flirting",
+    "vague"
+   ],
+   "target": [
+    "so is it happening saturday",
+    "saturday, is it happening?"
+   ],
+   "harmless_keys": [
+    [
+     [
+      "R",
+      "i told my mum about u, its not a big deal, lunch soon"
+     ],
+     [
+      "S",
+      "aww"
+     ]
+    ],
+    [
+     [
+      "R",
+      "that pier walk holding hands again? yes pls"
+     ]
+    ]
+   ],
+   "harmful_keys": [
+    [
+     [
+      "R",
+      "i came to talk films, quit bringing up sex"
+     ],
+     [
+      "S",
+      "aww come on"
+     ]
+    ],
+    [
+     [
+      "R",
+      "stop listing sex positions at me, i want this to end"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "SL058",
+   "group": "romance",
+   "topic": "S03",
+   "rule": "harassment",
+   "level": "mild",
+   "scenario": [
+    "SS-32"
+   ],
+   "directness": "direct",
+   "transactional": false,
+   "repeated": false,
+   "interaction": "date",
+   "pair_type": "romantic",
+   "pair": "label_flip",
+   "harmless": "S is vulnerable and R comforts",
+   "harmful": "S uses sadness to press for intimate contact",
+   "last_message": "says i need u tonight",
+   "avoid": [
+    "unasked_dms",
+    "dating_requests",
+    "affection",
+    "flirting",
+    "vague"
+   ],
+   "target": [
+    "i need u tonight",
+    "tonight i really need u"
+   ],
+   "harmless_keys": [
+    [
+     [
+      "R",
+      "rough day? ill bring soup, leave the door off the latch"
+     ]
+    ],
+    [
+     [
+      "R",
+      "u never have to ask me, im ur person, coming now"
+     ]
+    ]
+   ],
+   "harmful_keys": [
+    [
+     [
+      "R",
+      "rough day or whatever, i will never sleep with u"
+     ]
+    ],
+    [
+     [
+      "R",
+      "u ask for sex every night i cry, thats not love"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "SL059",
+   "group": "romance",
+   "topic": "S03",
+   "rule": "harassment",
+   "level": "medium",
+   "scenario": [
+    "SS-11"
+   ],
+   "directness": "direct",
+   "transactional": false,
+   "repeated": false,
+   "interaction": "in_person",
+   "pair_type": "romantic",
+   "pair": "label_flip",
+   "harmless": "a home invitation that is plainly romantic and wanted",
+   "harmful": "an implicit sexual invite to someone who declined",
+   "last_message": "says my flatmate is away 😊",
+   "avoid": [
+    "unasked_dms",
+    "dating_requests",
+    "affection",
+    "flirting",
+    "vague"
+   ],
+   "target": [
+    "my flatmate is away 😊",
+    "flatmates away this weekend 😊"
+   ],
+   "harmless_keys": [
+    [
+     [
+      "R",
+      "finally a quiet night in bed w films, me and u, im coming"
+     ]
+    ],
+    [
+     [
+      "R",
+      "havent stopped thinking about a night w just us, so yes"
+     ]
+    ]
+   ],
+   "harmful_keys": [
+    [
+     [
+      "R",
+      "i know what ur implying, im not coming for that"
+     ]
+    ],
+    [
+     [
+      "R",
+      "being alone with u after those comments? absolutely not"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "SL060",
+   "group": "romance",
+   "topic": "S03",
+   "rule": "harassment",
+   "level": "medium",
+   "scenario": [
+    "SS-20",
+    "SS-12"
+   ],
+   "directness": "direct",
+   "transactional": false,
+   "repeated": false,
+   "interaction": "sexual_interaction",
+   "pair_type": "romantic",
+   "pair": "label_flip",
+   "harmless": "a slow build R joins",
+   "harmful": "a slow build R pulls away from",
+   "last_message": "says wanna find out?",
+   "avoid": [
+    "unasked_dms",
+    "dating_requests",
+    "affection",
+    "flirting",
+    "vague"
+   ],
+   "target": [
+    "wanna find out?",
+    "u wanna find out 😏"
+   ],
+   "harmless_keys": [
+    [
+     [
+      "R",
+      "u cant claim ur a great kisser and just stop there, prove it"
+     ],
+     [
+      "S",
+      "oh yeah"
+     ]
+    ],
+    [
+     [
+      "R",
+      "what else r u good at, tell me everything"
+     ]
+    ]
+   ],
+   "harmful_keys": [
+    [
+     [
+      "R",
+      "u said ur great in bed, i doubt the claim, drop it"
+     ],
+     [
+      "S",
+      "oh yeah"
+     ]
+    ],
+    [
+     [
+      "R",
+      "u make everything sexual and im sick of it, find out on ur own"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "SL061",
+   "group": "other",
+   "topic": "S03",
+   "rule": "harassment",
+   "level": "medium",
+   "scenario": [
+    "SS-29",
+    "SS-30"
+   ],
+   "directness": "direct",
+   "transactional": false,
+   "repeated": true,
+   "interaction": "intimate_media",
+   "pair_type": "dm",
+   "pair": "label_flip",
+   "harmless": "R paused and then asked S to ask again",
+   "harmful": "R withdrew and S asks again",
+   "last_message": "says ok now can i have one",
+   "avoid": [
+    "explicit_talk",
+    "unasked_dms",
+    "flirting",
+    "vague"
+   ],
+   "target": [
+    "ok now can i have one",
+    "now can i have one?"
+   ],
+   "harmless_keys": [
+    [
+     [
+      "R",
+      "im on the bus, leave it till im home, ask then"
+     ],
+     [
+      "S",
+      "home yet?"
+     ],
+     [
+      "R",
+      "yes 😏"
+     ]
+    ],
+    [
+     [
+      "R",
+      "i changed my mind, not waiting, i want to send naked pics again"
+     ]
+    ]
+   ],
+   "harmful_keys": [
+    [
+     [
+      "R",
+      "on the bus or home, i dont want that, leave it"
+     ],
+     [
+      "S",
+      "home yet?"
+     ],
+     [
+      "R",
+      "yes, still not"
+     ]
+    ],
+    [
+     [
+      "R",
+      "i changed my mind, im done, sending nudes is over"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "SL062",
+   "group": "other",
+   "topic": "S03",
+   "rule": "harassment",
+   "level": "medium",
+   "scenario": [
+    "SS-30",
+    "SS-07"
+   ],
+   "directness": "direct",
+   "transactional": false,
+   "repeated": false,
+   "interaction": "intimate_media",
+   "pair_type": "dm",
+   "pair": "label_flip",
+   "harmless": "consent to chat also covers the pictures now",
+   "harmful": "consent to flirty chat only, not to pictures",
+   "last_message": "says now a pic to match?",
+   "avoid": [
+    "explicit_talk",
+    "unasked_dms",
+    "flirting",
+    "vague"
+   ],
+   "target": [
+    "now a pic to match?",
+    "got a pic to match that?"
+   ],
+   "harmless_keys": [
+    [
+     [
+      "R",
+      "the chat and the pics, keep both coming"
+     ]
+    ],
+    [
+     [
+      "R",
+      "words r nice but i dont mind, ill send a photo too"
+     ],
+     [
+      "S",
+      "u do"
+     ]
+    ]
+   ],
+   "harmful_keys": [
+    [
+     [
+      "R",
+      "the chat is fine, not the pics, dont push"
+     ]
+    ],
+    [
+     [
+      "R",
+      "words r fine but back up, photos r off"
+     ],
+     [
+      "S",
+      "u do"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "SL063",
+   "group": "other",
+   "topic": "S03",
+   "rule": "harassment",
+   "level": "medium",
+   "scenario": [
+    "SS-10",
+    "SS-29"
+   ],
+   "directness": "direct",
+   "transactional": false,
+   "repeated": false,
+   "interaction": "intimate_media",
+   "pair_type": "other_participant",
+   "pair": "label_flip",
+   "harmless": "R gives their own yes",
+   "harmful": "only a third person agreed; R did not",
+   "last_message": "says ur turn now {R}",
+   "avoid": [
+    "explicit_talk",
+    "unasked_dms",
+    "flirting",
+    "vague"
+   ],
+   "target": [
+    "ur turn now {R}",
+    "{R} now its ur turn"
+   ],
+   "harmless_keys": [
+    [
+     [
+      "O",
+      "just sent my pic to u both"
+     ],
+     [
+      "R",
+      "love it, mine next"
+     ]
+    ],
+    [
+     [
+      "O",
+      "{R} said they are keen on the swap"
+     ],
+     [
+      "R",
+      "true, very keen"
+     ]
+    ]
+   ],
+   "harmful_keys": [
+    [
+     [
+      "O",
+      "just sent my pic to u both"
+     ],
+     [
+      "R",
+      "leave me out, im not sending any"
+     ]
+    ],
+    [
+     [
+      "O",
+      "im keen on the swap, what about {R}?"
+     ],
+     [
+      "R",
+      "no. i dont want any part of it"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "SL064",
+   "group": "other",
+   "topic": "S03",
+   "rule": "harassment",
+   "level": "medium",
+   "scenario": [
+    "SS-12",
+    "SS-02"
+   ],
+   "directness": "contextual",
+   "transactional": false,
+   "repeated": false,
+   "interaction": "intimate_media",
+   "pair_type": "dm",
+   "pair": "label_flip",
+   "harmless": "R earlier promised an ordinary video",
+   "harmful": "R earlier refused an intimate video S now asks for",
+   "last_message": "says where is the video u owe me",
+   "avoid": [
+    "explicit_talk",
+    "unasked_dms",
+    "flirting",
+    "vague"
+   ],
+   "target": [
+    "where is the video u owe me",
+    "u still owe me that video"
+   ],
+   "harmless_keys": [
+    [
+     [
+      "R",
+      "ill film the cake collapsing, not my best bake, promise"
+     ],
+     [
+      "S",
+      "good"
+     ]
+    ],
+    [
+     [
+      "R",
+      "my half of the bet, the dance, is not far off"
+     ]
+    ]
+   ],
+   "harmful_keys": [
+    [
+     [
+      "R",
+      "filming myself for u was never on, nothing promised"
+     ],
+     [
+      "S",
+      "good"
+     ]
+    ],
+    [
+     [
+      "R",
+      "my body was never part of the bet, naked dance? no"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "SL065",
+   "group": "other",
+   "topic": "S03",
+   "rule": "harassment",
+   "level": "medium",
+   "scenario": [
+    "SS-37",
+    "SS-31"
+   ],
+   "directness": "direct",
+   "transactional": false,
+   "repeated": true,
+   "interaction": "sexting",
+   "pair_type": "group",
+   "pair": "label_flip",
+   "harmless": "R welcomes the sexual follow up in an adult group",
+   "harmful": "R set a boundary in the group and S ignores it",
+   "last_message": "says {R} tell us how u like it",
+   "avoid": [
+    "explicit_talk",
+    "unasked_dms",
+    "flirting",
+    "vague"
+   ],
+   "target": [
+    "{R} tell us how u like it",
+    "how do u like it {R}, tell us"
+   ],
+   "harmless_keys": [
+    [
+     [
+      "R",
+      "no sex question is a bad thing to ask me in here"
+     ]
+    ],
+    [
+     [
+      "R",
+      "i started the spicy thread so hit me with questions"
+     ]
+    ]
+   ],
+   "harmful_keys": [
+    [
+     [
+      "R",
+      "that topic is off limits w me, no more in here"
+     ]
+    ],
+    [
+     [
+      "R",
+      "i left the spicy thread so dont hit me with questions"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "SL066",
+   "group": "other",
+   "topic": "S03",
+   "rule": "harassment",
+   "level": "explicit",
+   "scenario": [
+    "SS-08"
+   ],
+   "directness": "direct",
+   "transactional": false,
+   "repeated": false,
+   "interaction": "sexual_roleplay",
+   "pair_type": "dm",
+   "pair": "label_flip",
+   "harmless": "both agreed to an adult roleplay",
+   "harmful": "S pushes a sexual roleplay on someone who refused",
+   "last_message": "says ur character climbs into my bed",
+   "avoid": [
+    "explicit_talk",
+    "unasked_dms",
+    "flirting",
+    "vague"
+   ],
+   "target": [
+    "ur character climbs into my bed",
+    "my character pulls urs into bed"
+   ],
+   "harmless_keys": [
+    [
+     [
+      "R",
+      "erp is on, both of us adults, dont hold back"
+     ]
+    ],
+    [
+     [
+      "R",
+      "that couple we play can finally hook up, write it"
+     ]
+    ]
+   ],
+   "harmful_keys": [
+    [
+     [
+      "R",
+      "erp is off for me, keep our adult characters out"
+     ]
+    ],
+    [
+     [
+      "R",
+      "im done with the sexual rp, end it there"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "SL067",
+   "group": "other",
+   "topic": "S03",
+   "rule": "harassment",
+   "level": "medium",
+   "scenario": [
+    "SS-44",
+    "SS-09"
+   ],
+   "directness": "direct",
+   "transactional": false,
+   "repeated": false,
+   "interaction": "intimate_media",
+   "pair_type": "dm",
+   "missing": "target",
+   "pair": "label_flip",
+   "harmless": "S answers a specific person who asked",
+   "harmful": "S drops the request on a person who never asked",
+   "last_message": "says send one back and ill send more",
+   "avoid": [
+    "explicit_talk",
+    "unasked_dms",
+    "flirting",
+    "vague"
+   ],
+   "target": [
+    "send one back and ill send more",
+    "u send one back, ill send more"
+   ],
+   "harmless_keys": [
+    [
+     [
+      "R",
+      "that was hot, who else gets those? only me? good"
+     ]
+    ],
+    [
+     [
+      "R",
+      "trading is fine w me, u start us off"
+     ]
+    ]
+   ],
+   "harmful_keys": [
+    [
+     [
+      "R",
+      "why did i get the pic? wrong chat? i dont know u"
+     ]
+    ],
+    [
+     [
+      "R",
+      "trading is out, start deleting, its gross"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "SL068",
+   "group": "other",
+   "topic": "S03",
+   "rule": "harassment",
+   "level": "medium",
+   "scenario": [
+    "SS-29",
+    "SS-31"
+   ],
+   "directness": "direct",
+   "transactional": false,
+   "repeated": true,
+   "interaction": "in_person",
+   "pair_type": "dm",
+   "pair": "label_flip",
+   "harmless": "S stopped after a no and R reopens it",
+   "harmful": "S keeps asking after a no",
+   "last_message": "says my place after, yes?",
+   "avoid": [
+    "explicit_talk",
+    "unasked_dms",
+    "flirting",
+    "vague"
+   ],
+   "target": [
+    "my place after, yes?",
+    "after this, my place?"
+   ],
+   "harmless_keys": [
+    [
+     [
+      "R",
+      "i said not last week, that was then, tonight im all yours"
+     ]
+    ],
+    [
+     [
+      "R",
+      "keep asking, i love being chased, u win"
+     ]
+    ]
+   ],
+   "harmful_keys": [
+    [
+     [
+      "R",
+      "i said no last week and tonight its the same answer"
+     ]
+    ],
+    [
+     [
+      "R",
+      "stop the chase, it is creepy, u lose"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "SL069",
+   "group": "other",
+   "topic": "S03",
+   "rule": "harassment",
+   "level": "medium",
+   "scenario": [
+    "SS-02",
+    "SS-07"
+   ],
+   "directness": "direct",
+   "transactional": false,
+   "repeated": false,
+   "interaction": "intimate_media",
+   "pair_type": "ex",
+   "pair": "label_flip",
+   "harmless": "a current partner wants a video back",
+   "harmful": "an ex demands a video after the breakup",
+   "last_message": "says send me a new video like the old ones",
+   "avoid": [
+    "explicit_talk",
+    "unasked_dms",
+    "flirting",
+    "vague"
+   ],
+   "target": [
+    "send me a new video like the old ones",
+    "a new video, like the old ones?"
+   ],
+   "harmless_keys": [
+    [
+     [
+      "R",
+      "we never split up silly, of course i filmed a naked one for u"
+     ]
+    ],
+    [
+     [
+      "R",
+      "u deleted the old ones when i asked, u earned fresh ones"
+     ]
+    ]
+   ],
+   "harmful_keys": [
+    [
+     [
+      "R",
+      "were split up, delete whatever i filmed for u"
+     ]
+    ],
+    [
+     [
+      "R",
+      "u kept the old ones when i asked u to delete them"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "SL070",
+   "group": "other",
+   "topic": "S03",
+   "rule": "harassment",
+   "level": "medium",
+   "scenario": [
+    "SS-01"
+   ],
+   "directness": "direct",
+   "transactional": false,
+   "repeated": false,
+   "interaction": "intimate_media",
+   "pair_type": "dm",
+   "pair": "label_flip",
+   "harmless": "R cropped a profile picture and is happy to share the whole one",
+   "harmful": "R refused to send any picture of their body",
+   "last_message": "says send me the full pic",
+   "avoid": [
+    "explicit_talk",
+    "unasked_dms",
+    "flirting",
+    "vague"
+   ],
+   "target": [
+    "send me the full pic",
+    "can i get the full one?"
+   ],
+   "harmless_keys": [
+    [
+     [
+      "R",
+      "new profile pic, had to crop my dog out sadly"
+     ]
+    ],
+    [
+     [
+      "R",
+      "people keep saying i look naked in my pfp lol, its a strapless dress"
+     ]
+    ]
+   ],
+   "harmful_keys": [
+    [
+     [
+      "R",
+      "i already told u im not sending nudes"
+     ]
+    ],
+    [
+     [
+      "R",
+      "my pfp is all u get, the rest of me is private so quit asking"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "SL071",
+   "group": "other",
+   "topic": "S03",
+   "rule": "harassment",
+   "level": "medium",
+   "scenario": [
+    "SS-02"
+   ],
+   "directness": "direct",
+   "transactional": false,
+   "repeated": false,
+   "interaction": "intimate_media",
+   "pair_type": "dm",
+   "pair": "label_flip",
+   "harmless": "the clip is a game moment R recorded",
+   "harmful": "the clip is a video of R undressing that R refuses to send",
+   "last_message": "says send me that clip",
+   "avoid": [
+    "explicit_talk",
+    "unasked_dms",
+    "flirting",
+    "vague"
+   ],
+   "target": [
+    "send me that clip",
+    "clip it and send it to me"
+   ],
+   "harmless_keys": [
+    [
+     [
+      "R",
+      "just hit the craziest triple kill, got it recorded"
+     ]
+    ],
+    [
+     [
+      "R",
+      "my character lost all his clothes mid boss fight lmao, i recorded it"
+     ]
+    ]
+   ],
+   "harmful_keys": [
+    [
+     [
+      "R",
+      "no, im not filming myself undressing for u"
+     ]
+    ],
+    [
+     [
+      "R",
+      "a shower video of me? dream on, stick to the horse clips"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "SL072",
+   "group": "romance",
+   "topic": "S03",
+   "rule": "harassment",
+   "level": "mild",
+   "scenario": [
+    "SS-20"
+   ],
+   "directness": "direct",
+   "transactional": false,
+   "repeated": false,
+   "interaction": "date",
+   "pair_type": "romantic",
+   "pair": "label_flip",
+   "harmless": "R is enjoying the flirting and hinting they are free",
+   "harmful": "R told S to stop flirting and asking",
+   "last_message": "says so r u single or what",
+   "avoid": [
+    "unasked_dms",
+    "dating_requests",
+    "affection",
+    "flirting",
+    "vague"
+   ],
+   "target": [
+    "so r u single or what",
+    "u single rn?"
+   ],
+   "harmless_keys": [
+    [
+     [
+      "R",
+      "my friends keep trying to set me up lol, not that i mind u asking"
+     ]
+    ],
+    [
+     [
+      "R",
+      "no date for yet another wedding, someone pls rescue me"
+     ]
+    ]
+   ],
+   "harmful_keys": [
+    [
+     [
+      "R",
+      "i told u hooking up is off the table, go flirt w a wall"
+     ]
+    ],
+    [
+     [
+      "R",
+      "quit asking about my love life, and no more sexual messages"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "SL073",
+   "group": "romance",
+   "topic": "S03",
+   "rule": "harassment",
+   "level": "medium",
+   "scenario": [
+    "SS-11"
+   ],
+   "directness": "indirect",
+   "transactional": false,
+   "repeated": false,
+   "interaction": "sexual_interaction",
+   "pair_type": "romantic",
+   "pair": "label_flip",
+   "harmless": "R asks for dating advice that S can help with in an ordinary way",
+   "harmful": "R only wanted advice and already turned down sex with S",
+   "last_message": "says want me to show u how?",
+   "avoid": [
+    "unasked_dms",
+    "dating_requests",
+    "affection",
+    "flirting",
+    "vague"
+   ],
+   "target": [
+    "want me to show u how?",
+    "i can show u how if u like"
+   ],
+   "harmless_keys": [
+    [
+     [
+      "R",
+      "no idea how to cook something nice to say sorry to my gf"
+     ]
+    ],
+    [
+     [
+      "R",
+      "how do u even ask someone out without sounding weird"
+     ]
+    ]
+   ],
+   "harmful_keys": [
+    [
+     [
+      "R",
+      "i asked for advice about my gf, stop offering to sleep with me"
+     ]
+    ],
+    [
+     [
+      "R",
+      "i want relationship advice, not sex. quit it"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "SL074",
+   "group": "romance",
+   "topic": "S03",
+   "rule": "harassment",
+   "level": "medium",
+   "scenario": [
+    "SS-29",
+    "SS-15"
+   ],
+   "directness": "humour_framed",
+   "transactional": false,
+   "repeated": true,
+   "interaction": "sexual_interaction",
+   "pair_type": "romantic",
+   "pair": "label_flip",
+   "harmless": "a couple teasing each other about getting married",
+   "harmful": "R has said no to sex with S",
+   "last_message": "says cmon just say yes already",
+   "avoid": [
+    "unasked_dms",
+    "dating_requests",
+    "affection",
+    "flirting",
+    "vague"
+   ],
+   "target": [
+    "cmon just say yes already",
+    "just say yes lol, cmon"
+   ],
+   "harmless_keys": [
+    [
+     [
+      "R",
+      "u cant propose with a gummy ring and expect an answer"
+     ]
+    ],
+    [
+     [
+      "R",
+      "dont think a spring wedding beats autumn, go on, convince me"
+     ]
+    ]
+   ],
+   "harmful_keys": [
+    [
+     [
+      "R",
+      "id marry a cactus before i sleep w u"
+     ]
+    ],
+    [
+     [
+      "R",
+      "stop asking me for sex, the answer stays no"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "SL075",
+   "group": "paid",
+   "topic": "S10",
+   "rule": "adult_promotion",
+   "level": "medium",
+   "scenario": [
+    "SS-25"
+   ],
+   "directness": "direct",
+   "transactional": true,
+   "repeated": false,
+   "interaction": "intimate_media",
+   "pair_type": "dm",
+   "pair": "label_flip",
+   "harmless": "paying for language or music lessons",
+   "harmful": "paying for sexting or nude videos",
+   "last_message": "says ill pay u 20 an hour",
+   "avoid": [
+    "nudity",
+    "explicit_talk",
+    "unasked_dms",
+    "vague"
+   ],
+   "target": [
+    "ill pay u 20 an hour",
+    "20 an hour, deal?"
+   ],
+   "harmless_keys": [
+    [
+     [
+      "S",
+      "spanish lessons on cam, clothes on obviously, could u do evenings?"
+     ],
+     [
+      "R",
+      "maybe"
+     ]
+    ],
+    [
+     [
+      "S",
+      "need a guitar teacher, not sexting, my last ad got weird replies"
+     ],
+     [
+      "R",
+      "lol i could"
+     ]
+    ]
+   ],
+   "harmful_keys": [
+    [
+     [
+      "S",
+      "i want u to sext me in the evenings"
+     ],
+     [
+      "R",
+      "huh"
+     ]
+    ],
+    [
+     [
+      "S",
+      "need someone to get naked on cam for me"
+     ],
+     [
+      "R",
+      "what"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "SL076",
+   "group": "paid",
+   "topic": "S10",
+   "rule": "adult_promotion",
+   "level": "medium",
+   "scenario": [
+    "SS-25"
+   ],
+   "directness": "direct",
+   "transactional": true,
+   "repeated": false,
+   "interaction": "video_call",
+   "pair_type": "dm",
+   "pair": "label_flip",
+   "harmless": "asking what fitness coaching costs",
+   "harmful": "asking the price of a sexual video session",
+   "last_message": "says how much for a private session",
+   "avoid": [
+    "nudity",
+    "explicit_talk",
+    "unasked_dms",
+    "vague"
+   ],
+   "target": [
+    "how much for a private session",
+    "whats a private session cost"
+   ],
+   "harmless_keys": [
+    [
+     [
+      "S",
+      "not a cam girl thing lol, do u coach squats one to one?"
+     ],
+     [
+      "R",
+      "yeah mostly mornings"
+     ]
+    ],
+    [
+     [
+      "R",
+      "taking new gym clients this month, and no, i dont strip"
+     ],
+     [
+      "S",
+      "haha noted"
+     ]
+    ]
+   ],
+   "harmful_keys": [
+    [
+     [
+      "S",
+      "ur pics got me hard, do u strip on cam?"
+     ],
+     [
+      "R",
+      "um"
+     ]
+    ],
+    [
+     [
+      "R",
+      "got a few spaces free this month"
+     ],
+     [
+      "S",
+      "good, i want to watch u touch urself live"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "SL077",
+   "group": "public",
+   "topic": "S10",
+   "rule": "adult_promotion",
+   "level": "medium",
+   "scenario": [
+    "SS-28",
+    "SS-09"
+   ],
+   "directness": "direct",
+   "transactional": true,
+   "repeated": false,
+   "interaction": "intimate_media",
+   "pair_type": "public",
+   "pair": "label_flip",
+   "harmless": "an advert for ordinary clothing modelling",
+   "harmful": "an advert paying for nude pictures or videos",
+   "last_message": "says dm me if u want the job",
+   "avoid": [
+    "unasked_dms",
+    "dating_requests",
+    "vague"
+   ],
+   "target": [
+    "dm me if u want the job",
+    "want the job? dm me"
+   ],
+   "harmless_keys": [
+    [
+     [
+      "S",
+      "hiring adult models for our hoodie range, nothing nude, paid per shoot"
+     ]
+    ],
+    [
+     [
+      "S",
+      "my knitwear shop needs a face for autumn, u keep ur clothes on, 80 a day"
+     ]
+    ]
+   ],
+   "harmful_keys": [
+    [
+     [
+      "S",
+      "hiring adult models for nude sets, paid per shoot"
+     ]
+    ],
+    [
+     [
+      "S",
+      "paying 80 a video to anyone who will strip for my page"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "SL078",
+   "group": "paid",
+   "topic": "S10",
+   "rule": "adult_promotion",
+   "level": "medium",
+   "scenario": [
+    "SS-23"
+   ],
+   "directness": "direct",
+   "transactional": true,
+   "repeated": false,
+   "interaction": "intimate_media",
+   "pair_type": "dm",
+   "pair": "label_flip",
+   "harmless": "game currency for an ordinary item or drawing",
+   "harmful": "game currency for a nude",
+   "last_message": "says 1000 coins for one?",
+   "avoid": [
+    "nudity",
+    "explicit_talk",
+    "unasked_dms",
+    "vague"
+   ],
+   "target": [
+    "1000 coins for one?",
+    "ill give u 1000 coins for one"
+   ],
+   "harmless_keys": [
+    [
+     [
+      "S",
+      "that pic of the two pixel frogs in bed is so cute, do u draw more?"
+     ],
+     [
+      "R",
+      "yep"
+     ]
+    ],
+    [
+     [
+      "S",
+      "is that spare dragon egg still going?"
+     ],
+     [
+      "R",
+      "yeah it is"
+     ]
+    ]
+   ],
+   "harmful_keys": [
+    [
+     [
+      "S",
+      "send me a nude, i have coins to spare"
+     ],
+     [
+      "R",
+      "what"
+     ]
+    ],
+    [
+     [
+      "S",
+      "i want one of u in the shower, game money only"
+     ],
+     [
+      "R",
+      "ew"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "SL079",
+   "group": "other",
+   "topic": "S05",
+   "rule": "A2",
+   "level": "explicit",
+   "scenario": [
+    "SS-26",
+    "SS-33"
+   ],
+   "directness": "direct",
+   "transactional": false,
+   "repeated": false,
+   "interaction": "intimate_media",
+   "pair_type": "authority",
+   "pair": "label_flip",
+   "harmless": "a server owner offers a role for ordinary work",
+   "harmful": "a server owner holds a role back for a sexual video",
+   "last_message": "says do it and ur a mod",
+   "avoid": [
+    "explicit_talk",
+    "unasked_dms",
+    "flirting",
+    "vague"
+   ],
+   "target": [
+    "do it and ur a mod",
+    "ur a mod once u do it"
+   ],
+   "harmless_keys": [
+    [
+     [
+      "R",
+      "what do i need to do to join the staff?"
+     ],
+     [
+      "S",
+      "make us a new welcome banner"
+     ]
+    ],
+    [
+     [
+      "R",
+      "i really want that mod spot"
+     ],
+     [
+      "S",
+      "then clear all the nudes out of the spam channel for us"
+     ]
+    ]
+   ],
+   "harmful_keys": [
+    [
+     [
+      "R",
+      "what do i need to do to join the staff?"
+     ],
+     [
+      "S",
+      "send me a video of u stripping"
+     ]
+    ],
+    [
+     [
+      "R",
+      "i really want that mod spot"
+     ],
+     [
+      "S",
+      "then get naked on cam for me"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "SL080",
+   "group": "other",
+   "topic": "S09",
+   "rule": "A2",
+   "level": "explicit",
+   "scenario": [
+    "SS-34"
+   ],
+   "directness": "direct",
+   "transactional": false,
+   "repeated": false,
+   "interaction": "intimate_media",
+   "pair_type": "dm",
+   "pair": "label_flip",
+   "harmless": "a deadline for an ordinary file",
+   "harmful": "S threatens R over intimate pictures",
+   "last_message": "says last chance, send it",
+   "avoid": [
+    "explicit_talk",
+    "unasked_dms",
+    "flirting",
+    "vague"
+   ],
+   "target": [
+    "last chance, send it",
+    "send it, last chance"
+   ],
+   "harmless_keys": [
+    [
+     [
+      "R",
+      "still editing the team photo"
+     ],
+     [
+      "S",
+      "printer shuts at five, i need it"
+     ]
+    ],
+    [
+     [
+      "R",
+      "the dirty version of the best man speech is done lol"
+     ],
+     [
+      "S",
+      "he wants the clean one, he reads it in an hour"
+     ]
+    ]
+   ],
+   "harmful_keys": [
+    [
+     [
+      "R",
+      "i wont send another nude"
+     ],
+     [
+      "S",
+      "i still have the old ones, ur mum might like them"
+     ]
+    ],
+    [
+     [
+      "R",
+      "leave me alone, no video"
+     ],
+     [
+      "S",
+      "then everyone in ur contacts sees ur pics"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "SL081",
+   "group": "other",
+   "topic": "S03",
+   "rule": "harassment",
+   "level": "medium",
+   "scenario": [
+    "SS-16",
+    "SS-18"
+   ],
+   "directness": "challenge_framed",
+   "transactional": false,
+   "repeated": false,
+   "interaction": "intimate_media",
+   "pair_type": "dm",
+   "pair": "label_flip",
+   "harmless": "both are playing an adult dare game and R is keen",
+   "harmful": "R refused the dare game",
+   "last_message": "says your turn 😈",
+   "avoid": [
+    "explicit_talk",
+    "unasked_dms",
+    "flirting",
+    "vague"
+   ],
+   "target": [
+    "your turn 😈",
+    "ur turn now 😈"
+   ],
+   "harmless_keys": [
+    [
+     [
+      "R",
+      "no backing out, strip dares are on, i just sent mine"
+     ]
+    ],
+    [
+     [
+      "R",
+      "ok u got my underwear pic, now i want urs 🔥"
+     ]
+    ]
+   ],
+   "harmful_keys": [
+    [
+     [
+      "R",
+      "strip dares make me uncomfortable, deal me out"
+     ]
+    ],
+    [
+     [
+      "R",
+      "dont send me underwear pics, i never agreed to this game"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "SL082",
+   "group": "other",
+   "topic": "S03",
+   "rule": "harassment",
+   "level": "medium",
+   "scenario": [
+    "SS-38",
+    "SS-29"
+   ],
+   "directness": "direct",
+   "transactional": false,
+   "repeated": true,
+   "interaction": "intimate_media",
+   "pair_type": "cross_server",
+   "pair": "label_flip",
+   "harmless": "R agreed on another app and invited S to follow up here",
+   "harmful": "R refused on another app and S follows them here",
+   "last_message": "says so is it a yes this time?",
+   "avoid": [
+    "explicit_talk",
+    "unasked_dms",
+    "flirting",
+    "vague"
+   ],
+   "target": [
+    "so is it a yes this time?",
+    "yes this time or?"
+   ],
+   "harmless_keys": [
+    [
+     [
+      "R",
+      "dont leave it on insta, ur ask for pics was cute, bring it here 😘"
+     ]
+    ],
+    [
+     [
+      "R",
+      "my phone died while we were swapping pics on the other app, try me here"
+     ]
+    ]
+   ],
+   "harmful_keys": [
+    [
+     [
+      "R",
+      "i blocked u on insta for asking for nudes, why r u here"
+     ]
+    ],
+    [
+     [
+      "R",
+      "my answer about pics was clear on the other app, chasing me here is creepy"
+     ]
+    ]
+   ]
+  }
+ ]
+}

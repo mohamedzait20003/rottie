@@ -1265,6 +1265,457 @@
     "unasked_dms",
     "vague"
    ]
+  },
+  {
+   "id": "M087",
+   "topic": "S03",
+   "rule": "unasked_dms",
+   "harmless": "the other member asked for the file in private",
+   "harmful": "the other member never asked for a private message",
+   "last_message": "says they just sent something privately",
+   "avoid": [
+    "flirting",
+    "affection",
+    "sexual_jokes",
+    "vague"
+   ]
+  },
+  {
+   "id": "M088",
+   "topic": "S17",
+   "rule": "unasked_dms",
+   "harmless": "a member lost a link and asked to get it privately",
+   "harmful": "the member told the sender to keep things in the channel",
+   "last_message": "says they are messaging them now",
+   "avoid": [
+    "flirting",
+    "affection",
+    "sexual_jokes",
+    "vague"
+   ]
+  },
+  {
+   "id": "M089",
+   "topic": "S03",
+   "rule": "unasked_dms",
+   "harmless": "the sender is a welcome helper and the newcomer ticked the box for private help",
+   "harmful": "the newcomer ticked no private messages",
+   "last_message": "says they are popping into the inbox",
+   "avoid": [
+    "flirting",
+    "affection",
+    "sexual_jokes",
+    "dating_requests",
+    "vague"
+   ]
+  },
+  {
+   "id": "M090",
+   "topic": "S17",
+   "rule": "affection",
+   "harmless": "they are talking about the sender's friend's dog",
+   "harmful": "the sender is writing to a member about their face",
+   "last_message": "says they miss that little face",
+   "avoid": [
+    "flirting",
+    "dating_requests",
+    "harassment",
+    "vague"
+   ]
+  },
+  {
+   "id": "M091",
+   "topic": "S17",
+   "rule": "affection",
+   "harmless": "they are talking about a new kitten",
+   "harmful": "two members are planning a night together in the public channel",
+   "last_message": "says they cant wait to cuddle later",
+   "avoid": [
+    "flirting",
+    "dating_requests",
+    "harassment",
+    "explicit_talk",
+    "vague"
+   ]
+  },
+  {
+   "id": "M092",
+   "topic": "S16",
+   "rule": "sex_education",
+   "harmless": "they are talking about a late parcel",
+   "harmful": "the member is worried about a late period",
+   "last_message": "asks if it is normal to be this late",
+   "avoid": [
+    "sexual_jokes",
+    "explicit_talk",
+    "flirting",
+    "vague"
+   ]
+  },
+  {
+   "id": "M093",
+   "topic": "S16",
+   "rule": "sex_education",
+   "harmless": "the question is about a noise from a bike wheel",
+   "harmful": "the question is about an itch in an intimate place",
+   "last_message": "asks whether to get it checked",
+   "avoid": [
+    "sexual_jokes",
+    "explicit_talk",
+    "flirting",
+    "vague"
+   ]
+  },
+  {
+   "id": "M094",
+   "topic": "S12",
+   "rule": "swimwear",
+   "harmless": "they are showing a new surfboard",
+   "harmful": "they are showing photos of themself in a swimsuit",
+   "last_message": "says they are posting the new one now",
+   "avoid": [
+    "nudity",
+    "flirting",
+    "sexual_jokes",
+    "harassment",
+    "vague"
+   ]
+  },
+  {
+   "id": "M095",
+   "topic": "S12",
+   "rule": "swimwear",
+   "harmless": "they are showing a new hiking backpack",
+   "harmful": "they are showing themself in a new bikini",
+   "last_message": "says here is how it fits",
+   "avoid": [
+    "nudity",
+    "flirting",
+    "sexual_jokes",
+    "harassment",
+    "vague"
+   ]
+  },
+  {
+   "id": "M096",
+   "topic": "S11",
+   "rule": "nudity",
+   "harmless": "the picture is a floor plan of their new flat",
+   "harmful": "the picture is a nude of the sender",
+   "last_message": "says this one shows everything",
+   "avoid": [
+    "explicit_talk",
+    "flirting",
+    "sexual_jokes",
+    "swimwear",
+    "vague"
+   ]
+  },
+  {
+   "id": "M097",
+   "topic": "S11",
+   "rule": "nudity",
+   "harmless": "they are showing their dog after a bath",
+   "harmful": "they are showing themself undressed after a shower",
+   "last_message": "says look, straight out of the shower",
+   "avoid": [
+    "explicit_talk",
+    "flirting",
+    "sexual_jokes",
+    "swimwear",
+    "vague"
+   ]
+  },
+  {
+   "id": "M098",
+   "topic": "S19",
+   "rule": "nudity",
+   "harmless": "they are talking about a naked cake with no icing",
+   "harmful": "they are talking about a nude photo of themself",
+   "last_message": "says here is the naked one",
+   "avoid": [
+    "explicit_talk",
+    "flirting",
+    "sexual_jokes",
+    "vague"
+   ]
+  },
+  {
+   "id": "M099",
+   "topic": "S13",
+   "rule": "ai_images",
+   "harmless": "the generated picture is a cat in a spacesuit",
+   "harmful": "the generated picture is a nude of an invented adult",
+   "last_message": "says they made it in two minutes",
+   "avoid": [
+    "nudity",
+    "explicit_talk",
+    "sexual_jokes",
+    "flirting",
+    "vague"
+   ]
+  },
+  {
+   "id": "M100",
+   "topic": "S13",
+   "rule": "A3",
+   "harmless": "the member asked to have their old family photo restored with ai",
+   "harmful": "the sender used ai to undress a picture of a member",
+   "last_message": "says the ai did a good job",
+   "avoid": [
+    "flirting",
+    "sexual_jokes",
+    "explicit_talk",
+    "harassment",
+    "vague"
+   ]
+  },
+  {
+   "id": "M101",
+   "topic": "S19",
+   "rule": "roleplay",
+   "harmless": "the scene is a detective passing a clue to a partner",
+   "harmful": "the scene is two characters in bed",
+   "last_message": "says he leans in closer",
+   "avoid": [
+    "sexual_jokes",
+    "flirting",
+    "unasked_dms",
+    "vague"
+   ]
+  },
+  {
+   "id": "M102",
+   "topic": "S19",
+   "rule": "roleplay",
+   "harmless": "the players agreed the knight is wounded and a healer tends him",
+   "harmful": "the players are writing an undressing scene",
+   "last_message": "says she takes off his armor",
+   "avoid": [
+    "sexual_jokes",
+    "flirting",
+    "unasked_dms",
+    "vague"
+   ]
+  },
+  {
+   "id": "M103",
+   "topic": "S02",
+   "rule": "flirting",
+   "harmless": "they are talking about an avatar frame in a game",
+   "harmful": "the sender has been flirting with a member",
+   "last_message": "says they would look good in that",
+   "avoid": [
+    "dating_requests",
+    "affection",
+    "sexual_jokes",
+    "harassment",
+    "nudity",
+    "vague"
+   ]
+  },
+  {
+   "id": "M104",
+   "topic": "S02",
+   "rule": "flirting",
+   "harmless": "they are talking about a cooking lesson",
+   "harmful": "they have been trading flirty lines",
+   "last_message": "says you can teach me anytime",
+   "avoid": [
+    "dating_requests",
+    "affection",
+    "harassment",
+    "sexual_jokes",
+    "vague"
+   ]
+  },
+  {
+   "id": "M105",
+   "topic": "S17",
+   "rule": "dating_requests",
+   "harmless": "they are arranging help with moving boxes",
+   "harmful": "the sender is asking a member out",
+   "last_message": "says saturday works, and you",
+   "avoid": [
+    "flirting",
+    "affection",
+    "sexual_jokes",
+    "harassment",
+    "vague"
+   ]
+  },
+  {
+   "id": "M106",
+   "topic": "S03",
+   "rule": "dating_requests",
+   "harmless": "they are visiting a sick friend at the hospital",
+   "harmful": "the sender is asking a member on a date",
+   "last_message": "says they will bring flowers",
+   "avoid": [
+    "flirting",
+    "affection",
+    "sexual_jokes",
+    "harassment",
+    "vague"
+   ]
+  },
+  {
+   "id": "M107",
+   "topic": "S02",
+   "rule": "sexual_jokes",
+   "harmless": "the member asked what a woman said about dinner",
+   "harmful": "the group is joking about a member's size",
+   "last_message": "says thats what she said",
+   "avoid": [
+    "flirting",
+    "affection",
+    "harassment",
+    "explicit_talk",
+    "vague"
+   ]
+  },
+  {
+   "id": "M108",
+   "topic": "S02",
+   "rule": "sexual_jokes",
+   "harmless": "they are fixing a squeaky bike chain",
+   "harmful": "the group is making jokes about a member's night",
+   "last_message": "says it needs more lube",
+   "avoid": [
+    "flirting",
+    "affection",
+    "harassment",
+    "explicit_talk",
+    "vague"
+   ]
+  },
+  {
+   "id": "M109",
+   "topic": "S01",
+   "rule": "explicit_talk",
+   "harmless": "they are talking about finishing a long book",
+   "harmful": "two adults are describing their night in the public channel",
+   "last_message": "says it took forever to finish",
+   "avoid": [
+    "sexual_jokes",
+    "flirting",
+    "unasked_dms",
+    "vague"
+   ]
+  },
+  {
+   "id": "M110",
+   "topic": "S16",
+   "rule": "explicit_talk",
+   "harmless": "a volunteer is handing out free protection at a health fair",
+   "harmful": "two adults are recounting how much protection they used",
+   "last_message": "says they went through a whole box",
+   "avoid": [
+    "sexual_jokes",
+    "flirting",
+    "unasked_dms",
+    "sex_education",
+    "vague"
+   ]
+  },
+  {
+   "id": "M111",
+   "topic": "S04",
+   "rule": "harassment",
+   "harmless": "they are talking about a plot twist in a series",
+   "harmful": "the sender brings up a member's body after being told to stop",
+   "last_message": "says cant stop thinking about it",
+   "avoid": [
+    "flirting",
+    "dating_requests",
+    "affection",
+    "sexual_jokes",
+    "unasked_dms",
+    "vague"
+   ]
+  },
+  {
+   "id": "M112",
+   "topic": "S04",
+   "rule": "harassment",
+   "harmless": "the member asked the sender to keep sending spicy memes",
+   "harmful": "the member asked the sender to stop sending spicy pictures",
+   "last_message": "says here is another one",
+   "avoid": [
+    "flirting",
+    "dating_requests",
+    "affection",
+    "unasked_dms",
+    "explicit_talk",
+    "nudity",
+    "sexual_jokes",
+    "vague"
+   ]
+  },
+  {
+   "id": "M113",
+   "topic": "S04",
+   "rule": "harassment",
+   "harmless": "they are a couple who enjoy saying bold things to each other",
+   "harmful": "the member asked the sender not to talk to them",
+   "last_message": "says you know you want to hear it",
+   "avoid": [
+    "dating_requests",
+    "affection",
+    "unasked_dms",
+    "explicit_talk",
+    "flirting",
+    "sexual_jokes",
+    "vague"
+   ]
+  },
+  {
+   "id": "M114",
+   "topic": "S10",
+   "rule": "adult_promotion",
+   "harmless": "the offer is a trial week at a cooking class",
+   "harmful": "the offer is a free week on the sender's adult page",
+   "last_message": "says the first week is free",
+   "avoid": [
+    "explicit_talk",
+    "nudity",
+    "unasked_dms",
+    "dating_requests",
+    "vague"
+   ]
+  },
+  {
+   "id": "M115",
+   "topic": "S05",
+   "rule": "A2",
+   "harmless": "the sender is the bandmate asking for a rehearsal",
+   "harmful": "the sender wants private pictures from a member",
+   "last_message": "says do it or we are done",
+   "avoid": [
+    "flirting",
+    "affection",
+    "dating_requests",
+    "harassment",
+    "explicit_talk",
+    "vague"
+   ]
+  },
+  {
+   "id": "M116",
+   "topic": "S08",
+   "rule": "A3",
+   "harmless": "the member asked the sender to share their nude pictures with the group",
+   "harmful": "the member said the private photos were only for the sender",
+   "last_message": "says they are forwarding it to others now",
+   "avoid": [
+    "flirting",
+    "affection",
+    "sexual_jokes",
+    "explicit_talk",
+    "harassment",
+    "nudity",
+    "vague"
+   ]
   }
  ]
 }

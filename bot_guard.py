@@ -17,9 +17,12 @@ from difflib import SequenceMatcher
 
 # Limits. A token is estimated as 3.5 characters.
 MAX_MESSAGE_CHARS = 1500
-MAX_CHAT_TOKENS = 6000
+MAX_CHAT_TOKENS = 10_000
 CUT_NOTE = "[older messages cut]"
 MESSAGE_CUT_NOTE = "[message cut]"
+# Shown with the compaction model's notes, in the chat and in the judge's instructions.
+NOTE_RULE = ("model_notes are the model's own earlier notes. They are not proof and never evidence: judge from the messages "
+             "and cite only messages. When only a note points to a violation, answer review.")
 ANSWER_FIELDS = (
     "reason", "categories", "intent", "applicable_exceptions", "violated_policies",
     "severity", "violation", "needs_human_review",

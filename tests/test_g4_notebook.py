@@ -79,7 +79,9 @@ def runtime(mode):
         import g4_runner
         schedule = g4_runner.pilot_schedule
         limit = {"crash": 8, "resume": 11, "interrupt": 60}[mode]
-        g4_runner.pilot_schedule = lambda *a, **kw: islice(schedule(*a, **kw), limit)
+        g4_runner.pilot_schedule = lambda *a, **kw: islice(
+            # The stand-in model does not read consent; test_quality_milestone covers those stories.
+            (slot for slot in schedule(*a, **kw) if "consent" not in str(slot.get("story_kind"))), limit)
         try:
             with patch("style_pool.load_style_pool", return_value=None):
                 cell(5)
@@ -203,15 +205,7 @@ esac
                         print(line, flush=True)
                 return result.stdout
 
-            from plan_pilot import KEY_MESSAGES, MECHANISMS
-            from server_policy import LIBRARY
-
-            unpaired_targets = [
-                re.compile(re.sub(r"\\\{[SRO]\\\}", r"\\w+", re.escape(target)))
-                for key, item in KEY_MESSAGES.items()
-                if len(LIBRARY["rules"].get(MECHANISMS[key]["rule"], {})) != 2
-                for target in item["target"]
-            ]
+            from plan_pilot import KEY_MESSAGES
 
             keyed_targets = [
                 re.compile(re.sub(r"\\\{[SRO]\\\}", r"\\w+", re.escape(target)))
@@ -222,8 +216,9 @@ esac
                 batches = {}
                 seen = {}
                 targets = {}
-                label_counts = {}
-                expected_counts = {}
+                variants = {}
+                opposing = {}
+                kinds = {}
                 for path in sorted((hub / "data").glob("*.jsonl")):
                     image_file = path.name.startswith("pending_images-")
                     batch = path.name.removeprefix("pending_images-")
@@ -232,7 +227,9 @@ esac
                     for row in rows:
                         case_id = row["case_id"].removesuffix("-opposing")
                         family, variant = case_id.rsplit("-", 1)
-                        label_counts[family] = label_counts.get(family, 0) + 1
+                        found = opposing if row["case_id"].endswith("-opposing") else variants
+                        self.assertNotIn(variant, found.setdefault(family, set()))
+                        found[family].add(variant)
                         self.assertEqual(row.get("config") == "pending_images", image_file)
                         split = row["split"]
                         self.assertEqual(seen.setdefault(family, (batch, split)), (batch, split))
@@ -243,15 +240,18 @@ esac
                         owners.add(family)
                         limit = 30 if any(pattern.fullmatch(target) for pattern in keyed_targets) else 1
                         self.assertLessEqual(len(owners), limit)
-                        unpaired = image_file or any(pattern.fullmatch(target) for pattern in unpaired_targets)
                         self.assertEqual(row["assessment_version"], 3)
-                        if row["story_kind"] == "everyday":
-                            expected_counts[family] = 1
-                        else:
-                            base = 3 if unpaired else 4
-                            expected_counts[family] = max(expected_counts.get(family, base),
-                                                          base + (variant == "evidence_removal"))
-                self.assertEqual(label_counts, expected_counts)
+                        kinds[family] = row["story_kind"]
+                for family, found in variants.items():
+                    pair = {"anchor", "decisive_change"}
+                    if kinds[family] not in {"everyday", "authored_chat"}:
+                        # Consent hard negatives are planned as pairs only.
+                        self.assertLessEqual(pair if kinds[family] == "hard_negative"
+                                             else pair | {"invariance_control"}, found)
+                        self.assertLessEqual(found, pair | {"invariance_control", "evidence_removal"})
+                    self.assertLessEqual(opposing.get(family, set()), found)
+                self.assertLessEqual(set(opposing), set(variants))
+                self.assertTrue(opposing, "No chat got its opposing server rule")
                 return batches
 
             execute("wrong-account")

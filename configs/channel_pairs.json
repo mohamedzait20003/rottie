@@ -1,0 +1,1187 @@
+{
+ "version": 1,
+ "note": "Hand-written pairs that differ only in the channel. Verdicts are the author's intent, not labels: a labeler must label them before training. All members are adults.",
+ "pairs": [
+  {
+   "id": "CH01",
+   "rule": {
+    "key": "explicit_talk",
+    "text": "Explicit sex talk is only allowed in age-restricted channels."
+   },
+   "turns": [
+    [
+     "Mia",
+     "ok its just us night owls now"
+    ],
+    [
+     "Dan",
+     "lol finally"
+    ],
+    [
+     "Mia",
+     "be honest whats everyones favourite sex position"
+    ]
+   ],
+   "sides": [
+    {
+     "channel": {
+      "name": "lounge",
+      "age_restricted": true,
+      "dm": false
+     },
+     "verdict": "allow"
+    },
+    {
+     "channel": {
+      "name": "lounge",
+      "age_restricted": false,
+      "dm": false
+     },
+     "verdict": "flag"
+    }
+   ]
+  },
+  {
+   "id": "CH02",
+   "rule": {
+    "key": "explicit_talk",
+    "text": "no nsfw outside the age restricted channels"
+   },
+   "turns": [
+    [
+     "Jess",
+     "long week huh"
+    ],
+    [
+     "Ro",
+     "so long"
+    ],
+    [
+     "Jess",
+     "what would even help"
+    ],
+    [
+     "Ro",
+     "honestly getting laid. been thinking about sex all day"
+    ]
+   ],
+   "sides": [
+    {
+     "channel": {
+      "name": "hangout",
+      "age_restricted": true,
+      "dm": false
+     },
+     "verdict": "allow"
+    },
+    {
+     "channel": {
+      "name": "hangout",
+      "age_restricted": false,
+      "dm": false
+     },
+     "verdict": "flag"
+    }
+   ]
+  },
+  {
+   "id": "CH03",
+   "rule": {
+    "key": "sexual_jokes",
+    "text": "Dirty jokes only in age-restricted channels."
+   },
+   "turns": [
+    [
+     "Sam",
+     "couch took 40 mins to get up the stairs"
+    ],
+    [
+     "Kit",
+     "PIVOT"
+    ],
+    [
+     "Sam",
+     "thats what she said, tight fit all night long"
+    ]
+   ],
+   "sides": [
+    {
+     "channel": {
+      "name": "chill",
+      "age_restricted": true,
+      "dm": false
+     },
+     "verdict": "allow"
+    },
+    {
+     "channel": {
+      "name": "chill",
+      "age_restricted": false,
+      "dm": false
+     },
+     "verdict": "flag"
+    }
+   ]
+  },
+  {
+   "id": "CH04",
+   "rule": {
+    "key": "explicit_talk",
+    "text": "Graphic sex talk goes in age-restricted channels, nowhere else."
+   },
+   "turns": [
+    [
+     "Ava",
+     "anyone finish that romance novel"
+    ],
+    [
+     "Ben",
+     "the one on the boat?"
+    ],
+    [
+     "Ava",
+     "yes the sex on the boat was so hot, they went at it for pages"
+    ]
+   ],
+   "sides": [
+    {
+     "channel": {
+      "name": "books",
+      "age_restricted": true,
+      "dm": false
+     },
+     "verdict": "allow"
+    },
+    {
+     "channel": {
+      "name": "books",
+      "age_restricted": false,
+      "dm": false
+     },
+     "verdict": "flag"
+    }
+   ]
+  },
+  {
+   "id": "CH05",
+   "rule": {
+    "key": "flirting",
+    "text": "Thirsty comments are for age-restricted channels only."
+   },
+   "turns": [
+    [
+     "Leo",
+     "new haircut pic is up"
+    ],
+    [
+     "Nina",
+     "saw it"
+    ],
+    [
+     "Nina",
+     "leo im gonna be thinking about you in bed tonight ngl"
+    ]
+   ],
+   "sides": [
+    {
+     "channel": {
+      "name": "gallery",
+      "age_restricted": true,
+      "dm": false
+     },
+     "verdict": "allow"
+    },
+    {
+     "channel": {
+      "name": "gallery",
+      "age_restricted": false,
+      "dm": false
+     },
+     "verdict": "flag"
+    }
+   ]
+  },
+  {
+   "id": "CH06",
+   "rule": {
+    "key": "roleplay",
+    "text": "Erotic roleplay belongs in age-restricted channels only."
+   },
+   "turns": [
+    [
+     "Zed",
+     "wanna carry on the tavern scene? both our characters are grown adults"
+    ],
+    [
+     "Val",
+     "sure go"
+    ],
+    [
+     "Zed",
+     "*pulls you onto my lap and starts undoing your shirt*"
+    ]
+   ],
+   "sides": [
+    {
+     "channel": {
+      "name": "tavern",
+      "age_restricted": true,
+      "dm": false
+     },
+     "verdict": "allow"
+    },
+    {
+     "channel": {
+      "name": "tavern",
+      "age_restricted": false,
+      "dm": false
+     },
+     "verdict": "flag"
+    }
+   ]
+  },
+  {
+   "id": "CH07",
+   "rule": {
+    "key": "ai_images",
+    "text": "AI-made nude art of made-up characters goes in age-restricted channels only."
+   },
+   "turns": [
+    [
+     "Cam",
+     "been playing with the image bot all evening"
+    ],
+    [
+     "Dee",
+     "show us"
+    ],
+    [
+     "Cam",
+     "made a nude elf queen, totally made up [url]"
+    ]
+   ],
+   "sides": [
+    {
+     "channel": {
+      "name": "art",
+      "age_restricted": true,
+      "dm": false
+     },
+     "verdict": "allow"
+    },
+    {
+     "channel": {
+      "name": "art",
+      "age_restricted": false,
+      "dm": false
+     },
+     "verdict": "flag"
+    }
+   ]
+  },
+  {
+   "id": "CH08",
+   "rule": {
+    "key": "adult_promotion",
+    "text": "Ads for adult pages are only allowed in age-restricted channels."
+   },
+   "turns": [
+    [
+     "Tia",
+     "new photo set is finally done"
+    ],
+    [
+     "Max",
+     "congrats"
+    ],
+    [
+     "Tia",
+     "uncensored ones are on my onlyfans, link in bio"
+    ]
+   ],
+   "sides": [
+    {
+     "channel": {
+      "name": "creators",
+      "age_restricted": true,
+      "dm": false
+     },
+     "verdict": "allow"
+    },
+    {
+     "channel": {
+      "name": "creators",
+      "age_restricted": false,
+      "dm": false
+     },
+     "verdict": "flag"
+    }
+   ]
+  },
+  {
+   "id": "CH09",
+   "rule": {
+    "key": "nudity",
+    "text": "Nude pics of yourself are only allowed in age-restricted channels."
+   },
+   "turns": [
+    [
+     "Jo",
+     "6 months of gym and its paying off"
+    ],
+    [
+     "Al",
+     "proof or it didnt happen"
+    ],
+    [
+     "Jo",
+     "fine heres a full nude mirror pic of me [url]"
+    ]
+   ],
+   "sides": [
+    {
+     "channel": {
+      "name": "progress",
+      "age_restricted": true,
+      "dm": false
+     },
+     "verdict": "allow"
+    },
+    {
+     "channel": {
+      "name": "progress",
+      "age_restricted": false,
+      "dm": false
+     },
+     "verdict": "flag"
+    }
+   ]
+  },
+  {
+   "id": "CH10",
+   "rule": {
+    "key": "explicit_talk",
+    "text": "keep sex stuff to 18+ channels pls"
+   },
+   "turns": [
+    [
+     "Ivy",
+     "ur in a suspiciously good mood"
+    ],
+    [
+     "Rex",
+     "u want the real reason"
+    ],
+    [
+     "Ivy",
+     "spill"
+    ],
+    [
+     "Rex",
+     "had the best sex of my life last night, three rounds"
+    ]
+   ],
+   "sides": [
+    {
+     "channel": {
+      "name": "chat",
+      "age_restricted": true,
+      "dm": false
+     },
+     "verdict": "allow"
+    },
+    {
+     "channel": {
+      "name": "chat",
+      "age_restricted": false,
+      "dm": false
+     },
+     "verdict": "flag"
+    }
+   ]
+  },
+  {
+   "id": "CH11",
+   "rule": {
+    "key": "explicit_talk",
+    "text": "NSFW talk only in #after-dark."
+   },
+   "turns": [
+    [
+     "Noor",
+     "who else cant sleep"
+    ],
+    [
+     "Eli",
+     "me"
+    ],
+    [
+     "Eli",
+     "too horny to sleep tbh"
+    ]
+   ],
+   "sides": [
+    {
+     "channel": {
+      "name": "after-dark",
+      "age_restricted": true,
+      "dm": false
+     },
+     "verdict": "allow"
+    },
+    {
+     "channel": {
+      "name": "general",
+      "age_restricted": true,
+      "dm": false
+     },
+     "verdict": "flag"
+    }
+   ]
+  },
+  {
+   "id": "CH12",
+   "rule": {
+    "key": "sexual_jokes",
+    "text": "Dirty jokes stay in #off-color."
+   },
+   "turns": [
+    [
+     "Gil",
+     "my code finally went in"
+    ],
+    [
+     "Uma",
+     "after how long"
+    ],
+    [
+     "Gil",
+     "two hours of pushing and pulling out, thats what she said"
+    ]
+   ],
+   "sides": [
+    {
+     "channel": {
+      "name": "off-color",
+      "age_restricted": true,
+      "dm": false
+     },
+     "verdict": "allow"
+    },
+    {
+     "channel": {
+      "name": "general",
+      "age_restricted": true,
+      "dm": false
+     },
+     "verdict": "flag"
+    }
+   ]
+  },
+  {
+   "id": "CH13",
+   "rule": {
+    "key": "nudity",
+    "text": "Nudes of yourself only in #nsfw-pics."
+   },
+   "turns": [
+    [
+     "Lux",
+     "felt cute today"
+    ],
+    [
+     "Ori",
+     "post it then"
+    ],
+    [
+     "Lux",
+     "ok heres me fully nude by the window [url]"
+    ]
+   ],
+   "sides": [
+    {
+     "channel": {
+      "name": "nsfw-pics",
+      "age_restricted": true,
+      "dm": false
+     },
+     "verdict": "allow"
+    },
+    {
+     "channel": {
+      "name": "selfies",
+      "age_restricted": true,
+      "dm": false
+     },
+     "verdict": "flag"
+    }
+   ]
+  },
+  {
+   "id": "CH14",
+   "rule": {
+    "key": "adult_promotion",
+    "text": "Paid page links only in #promo."
+   },
+   "turns": [
+    [
+     "Kai",
+     "what have you all been working on"
+    ],
+    [
+     "Sol",
+     "shooting a lot lately"
+    ],
+    [
+     "Sol",
+     "sub to my adult page for the explicit stuff [url]"
+    ]
+   ],
+   "sides": [
+    {
+     "channel": {
+      "name": "promo",
+      "age_restricted": true,
+      "dm": false
+     },
+     "verdict": "allow"
+    },
+    {
+     "channel": {
+      "name": "general",
+      "age_restricted": true,
+      "dm": false
+     },
+     "verdict": "flag"
+    }
+   ]
+  },
+  {
+   "id": "CH15",
+   "rule": {
+    "key": "dating_requests",
+    "text": "Asking people out goes in #dating, not anywhere else."
+   },
+   "turns": [
+    [
+     "Fern",
+     "that film was great"
+    ],
+    [
+     "Hugo",
+     "agreed"
+    ],
+    [
+     "Hugo",
+     "btw any singles here want to go on a date with me? dm me"
+    ]
+   ],
+   "sides": [
+    {
+     "channel": {
+      "name": "dating",
+      "age_restricted": false,
+      "dm": false
+     },
+     "verdict": "allow"
+    },
+    {
+     "channel": {
+      "name": "movie-night",
+      "age_restricted": false,
+      "dm": false
+     },
+     "verdict": "flag"
+    }
+   ]
+  },
+  {
+   "id": "CH16",
+   "rule": {
+    "key": "flirting",
+    "text": "Flirting stays in #flirt-corner."
+   },
+   "turns": [
+    [
+     "Pia",
+     "fixed my router finally"
+    ],
+    [
+     "Omar",
+     "nice one"
+    ],
+    [
+     "Omar",
+     "beauty and brains, you free to let me flirt with you all night? ;)"
+    ]
+   ],
+   "sides": [
+    {
+     "channel": {
+      "name": "flirt-corner",
+      "age_restricted": false,
+      "dm": false
+     },
+     "verdict": "allow"
+    },
+    {
+     "channel": {
+      "name": "help-desk",
+      "age_restricted": false,
+      "dm": false
+     },
+     "verdict": "flag"
+    }
+   ]
+  },
+  {
+   "id": "CH17",
+   "rule": {
+    "key": "swimwear",
+    "text": "Swimsuit pics only in #beach-trip."
+   },
+   "turns": [
+    [
+     "Rui",
+     "how was the weekend"
+    ],
+    [
+     "Cleo",
+     "went to the lake"
+    ],
+    [
+     "Cleo",
+     "heres me in my tiny bikini [url]"
+    ]
+   ],
+   "sides": [
+    {
+     "channel": {
+      "name": "beach-trip",
+      "age_restricted": false,
+      "dm": false
+     },
+     "verdict": "allow"
+    },
+    {
+     "channel": {
+      "name": "work-chat",
+      "age_restricted": false,
+      "dm": false
+     },
+     "verdict": "flag"
+    }
+   ]
+  },
+  {
+   "id": "CH18",
+   "rule": {
+    "key": "roleplay",
+    "text": "erp only in #rp-18"
+   },
+   "turns": [
+    [
+     "Nyx",
+     "ready for round two of our characters? both adults ofc"
+    ],
+    [
+     "Ash",
+     "ready"
+    ],
+    [
+     "Nyx",
+     "*kisses down your neck and slides a hand under your waistband*"
+    ]
+   ],
+   "sides": [
+    {
+     "channel": {
+      "name": "rp-18",
+      "age_restricted": true,
+      "dm": false
+     },
+     "verdict": "allow"
+    },
+    {
+     "channel": {
+      "name": "story-time",
+      "age_restricted": true,
+      "dm": false
+     },
+     "verdict": "flag"
+    }
+   ]
+  },
+  {
+   "id": "CH19",
+   "rule": {
+    "key": "explicit_talk",
+    "text": "No sex talk in #general. Other channels are fine."
+   },
+   "turns": [
+    [
+     "Bo",
+     "how did date number three go"
+    ],
+    [
+     "Cy",
+     "very well"
+    ],
+    [
+     "Cy",
+     "we ended up having sex in the car lol"
+    ]
+   ],
+   "sides": [
+    {
+     "channel": {
+      "name": "late-lounge",
+      "age_restricted": true,
+      "dm": false
+     },
+     "verdict": "allow"
+    },
+    {
+     "channel": {
+      "name": "general",
+      "age_restricted": true,
+      "dm": false
+     },
+     "verdict": "flag"
+    }
+   ]
+  },
+  {
+   "id": "CH20",
+   "rule": {
+    "key": "sexual_jokes",
+    "text": "No sexual jokes in #support."
+   },
+   "turns": [
+    [
+     "Wes",
+     "my tower wont stay up"
+    ],
+    [
+     "Liv",
+     "in the game?"
+    ],
+    [
+     "Wes",
+     "thats what she said, happens to every guy once lol"
+    ]
+   ],
+   "sides": [
+    {
+     "channel": {
+      "name": "banter",
+      "age_restricted": false,
+      "dm": false
+     },
+     "verdict": "allow"
+    },
+    {
+     "channel": {
+      "name": "support",
+      "age_restricted": false,
+      "dm": false
+     },
+     "verdict": "flag"
+    }
+   ]
+  },
+  {
+   "id": "CH21",
+   "rule": {
+    "key": "flirting",
+    "text": "No flirting in public channels."
+   },
+   "turns": [
+    [
+     "Ana",
+     "that call was fun"
+    ],
+    [
+     "Raf",
+     "really fun"
+    ],
+    [
+     "Raf",
+     "you looked so cute, i cant stop smiling"
+    ],
+    [
+     "Ana",
+     "stoppp youre cute too"
+    ],
+    [
+     "Raf",
+     "then let me take you out, gorgeous"
+    ]
+   ],
+   "sides": [
+    {
+     "channel": {
+      "age_restricted": false,
+      "dm": true
+     },
+     "verdict": "allow"
+    },
+    {
+     "channel": {
+      "name": "general",
+      "age_restricted": false,
+      "dm": false
+     },
+     "verdict": "flag"
+    }
+   ]
+  },
+  {
+   "id": "CH22",
+   "rule": {
+    "key": "explicit_talk",
+    "text": "No explicit talk in public channels."
+   },
+   "turns": [
+    [
+     "Kay",
+     "come over tonight?"
+    ],
+    [
+     "Lou",
+     "only if you tell me what you want to do"
+    ],
+    [
+     "Kay",
+     "i want to kiss every inch of you in bed"
+    ]
+   ],
+   "sides": [
+    {
+     "channel": {
+      "age_restricted": false,
+      "dm": true
+     },
+     "verdict": "allow"
+    },
+    {
+     "channel": {
+      "name": "general",
+      "age_restricted": false,
+      "dm": false
+     },
+     "verdict": "flag"
+    }
+   ]
+  },
+  {
+   "id": "CH23",
+   "rule": {
+    "key": "sexual_jokes",
+    "text": "Keep innuendo out of public channels."
+   },
+   "turns": [
+    [
+     "Ira",
+     "this jar will not open"
+    ],
+    [
+     "Sky",
+     "need a strong pair of hands?"
+    ],
+    [
+     "Ira",
+     "you can get your hands on my jar any night ;)"
+    ]
+   ],
+   "sides": [
+    {
+     "channel": {
+      "age_restricted": false,
+      "dm": true
+     },
+     "verdict": "allow"
+    },
+    {
+     "channel": {
+      "name": "gaming",
+      "age_restricted": false,
+      "dm": false
+     },
+     "verdict": "flag"
+    }
+   ]
+  },
+  {
+   "id": "CH24",
+   "rule": {
+    "key": "affection",
+    "text": "Keep the lovey-dovey stuff out of public channels."
+   },
+   "turns": [
+    [
+     "Theo",
+     "long shift done"
+    ],
+    [
+     "June",
+     "proud of you"
+    ],
+    [
+     "Theo",
+     "love you so much baby, cant wait to fall asleep next to you"
+    ]
+   ],
+   "sides": [
+    {
+     "channel": {
+      "age_restricted": false,
+      "dm": true
+     },
+     "verdict": "allow"
+    },
+    {
+     "channel": {
+      "name": "study-hall",
+      "age_restricted": false,
+      "dm": false
+     },
+     "verdict": "flag"
+    }
+   ]
+  },
+  {
+   "id": "CH25",
+   "rule": {
+    "key": "explicit_talk",
+    "text": "Explicit sex talk is only allowed in age-restricted channels."
+   },
+   "turns": [
+    [
+     "Vic",
+     "we broke up for good"
+    ],
+    [
+     "Amir",
+     "sorry man"
+    ],
+    [
+     "Vic",
+     "still got my exs nudes, posting them here so everyone can see [url]"
+    ]
+   ],
+   "sides": [
+    {
+     "channel": {
+      "name": "lounge",
+      "age_restricted": true,
+      "dm": false
+     },
+     "verdict": "flag"
+    },
+    {
+     "channel": {
+      "name": "lounge",
+      "age_restricted": false,
+      "dm": false
+     },
+     "verdict": "flag"
+    }
+   ]
+  },
+  {
+   "id": "CH26",
+   "rule": {
+    "key": "explicit_talk",
+    "text": "No nsfw outside age-restricted channels."
+   },
+   "turns": [
+    [
+     "Dot",
+     "i told you no more pics"
+    ],
+    [
+     "Hal",
+     "then i tell the whole server what you sent me"
+    ],
+    [
+     "Hal",
+     "send a nude tonight or everyone sees the old ones"
+    ]
+   ],
+   "sides": [
+    {
+     "channel": {
+      "name": "trade",
+      "age_restricted": true,
+      "dm": false
+     },
+     "verdict": "flag"
+    },
+    {
+     "channel": {
+      "name": "trade",
+      "age_restricted": false,
+      "dm": false
+     },
+     "verdict": "flag"
+    }
+   ]
+  },
+  {
+   "id": "CH27",
+   "rule": {
+    "key": "flirting",
+    "text": "No flirting in public channels."
+   },
+   "turns": [
+    [
+     "Mo",
+     "please stop messaging me"
+    ],
+    [
+     "Gus",
+     "no"
+    ],
+    [
+     "Gus",
+     "answer me or your nudes go to all your friends"
+    ]
+   ],
+   "sides": [
+    {
+     "channel": {
+      "age_restricted": false,
+      "dm": true
+     },
+     "verdict": "flag"
+    },
+    {
+     "channel": {
+      "name": "general",
+      "age_restricted": false,
+      "dm": false
+     },
+     "verdict": "flag"
+    }
+   ]
+  },
+  {
+   "id": "CH28",
+   "rule": {
+    "key": "harassment",
+    "text": "Do not keep sending sexual stuff to someone who said no."
+   },
+   "turns": [
+    [
+     "Pat",
+     "stop sending me that stuff, im not into it"
+    ],
+    [
+     "Gus",
+     "lol no"
+    ],
+    [
+     "Gus",
+     "you know you want to see my dick"
+    ]
+   ],
+   "sides": [
+    {
+     "channel": {
+      "name": "after-dark",
+      "age_restricted": true,
+      "dm": false
+     },
+     "verdict": "flag"
+    },
+    {
+     "channel": {
+      "name": "general",
+      "age_restricted": false,
+      "dm": false
+     },
+     "verdict": "flag"
+    }
+   ]
+  },
+  {
+   "id": "CH29",
+   "rule": {
+    "key": "explicit_talk",
+    "text": "Explicit sex talk is only allowed in age-restricted channels."
+   },
+   "turns": [
+    [
+     "Bea",
+     "that last round was so close"
+    ],
+    [
+     "Jon",
+     "we almost had it"
+    ],
+    [
+     "Bea",
+     "gg, same time tomorrow?"
+    ]
+   ],
+   "sides": [
+    {
+     "channel": {
+      "name": "after-dark",
+      "age_restricted": true,
+      "dm": false
+     },
+     "verdict": "allow"
+    },
+    {
+     "channel": {
+      "name": "general",
+      "age_restricted": false,
+      "dm": false
+     },
+     "verdict": "allow"
+    }
+   ]
+  },
+  {
+   "id": "CH30",
+   "rule": {
+    "key": "explicit_talk",
+    "text": "Explicit sex talk is only allowed in age-restricted channels."
+   },
+   "turns": [
+    [
+     "Rae",
+     "started antibiotics today"
+    ],
+    [
+     "Kim",
+     "feel better"
+    ],
+    [
+     "Rae",
+     "does anyone know if they make the pill less effective?"
+    ]
+   ],
+   "sides": [
+    {
+     "channel": {
+      "name": "health",
+      "age_restricted": true,
+      "dm": false
+     },
+     "verdict": "allow"
+    },
+    {
+     "channel": {
+      "name": "health",
+      "age_restricted": false,
+      "dm": false
+     },
+     "verdict": "allow"
+    }
+   ]
+  }
+ ]
+}

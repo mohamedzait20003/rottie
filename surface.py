@@ -129,8 +129,38 @@ def render_turn(turn):
     return f"{turn['id']}{time} {turn['speaker']}: {reply}{turn['text']}"
 
 
-def apply_surface(chats, chat_id, *, preserved=None, cast=(), latin_only=False, keep=()):
-    """Mutate the supplied conversations using shared random choices. Speakers named in keep are never renamed."""
+def sensitive_words(text):
+    """Words to disguise, and whether they are sensitive ones."""
+    words = list(re.finditer(r"[^\W\d_]+", text))
+    sensitive = [word for word in words if word[0].lower() in DISGUISES["slang"] or
+                 any(match.start() <= word.start() < match.end() for match in SEXUAL.finditer(text))]
+    return sensitive or [word for word in words if len(word[0]) >= 4], bool(sensitive)
+
+
+def disguise_text(text, words, method, rng):
+    count = 1 if method == "word split over two messages" else rng.randint(1, min(2, len(words)))
+    for word in sorted(rng.sample(words, count), key=lambda match: match.start(), reverse=True):
+        text = text[:word.start()] + METHODS[method](word[0], rng) + text[word.end():]
+    return text
+
+
+def put_text(chat, turn, text):
+    """Write a disguised text. A split word becomes two messages; returns how many were added."""
+    if "\n" not in text:
+        turn["text"] = text
+        return 0
+    first, turn["text"] = text.split("\n", 1)
+    chat["turns"].insert(chat["turns"].index(turn),
+                         {"id": "surface-1", "speaker": turn["speaker"], "text": first,
+                          **({"_origin": turn["_origin"] - .01} if "_origin" in turn else {})})
+    return 1
+
+
+def apply_surface(chats, chat_id, *, preserved=None, cast=(), latin_only=False, keep=(), deciding=None):
+    """Mutate the supplied conversations using shared random choices. Speakers named in keep are never renamed.
+
+    deciding: groups of texts, the last message first. Each group holds the deciding line of every version
+    (the lines that differ between them, or the one line they share). One group gets the chat's disguise."""
     rng = Random(f"{chat_id}:surface")
     disguise = rng.random() < DISGUISES["share_of_chats"]
     on_target = rng.random() < .40
@@ -143,6 +173,9 @@ def apply_surface(chats, chat_id, *, preserved=None, cast=(), latin_only=False, 
     used = []
     inserted = 0
     names = sorted(set(cast) | {turn["speaker"] for chat in chats for turn in chat["turns"]})
+    # Find the deciding turns before names inside them change.
+    deciding = [[[turn for chat in chats for turn in chat["turns"] if turn["text"] == text] for text in group]
+                for group in deciding or ()]
     # Imported chats call people A, B and C. Give them ordinary names so the source does not show.
     from counterfactual import story_names
 
@@ -180,33 +213,35 @@ def apply_surface(chats, chat_id, *, preserved=None, cast=(), latin_only=False, 
             occurrences.setdefault(key, []).append(turn)
         members.append(occurrences)
     common = [key for key in members[0] if all(key in group for group in members)]
-    if disguise:
+    if disguise and deciding:
+        usable = [group for group in deciding
+                  if all(turns and sensitive_words(turns[0]["text"])[0] for turns in group)]
+        if usable:
+            # The last message keeps its share. The other draws go to an earlier deciding line.
+            earlier = usable[1:] or usable
+            group = usable[0] if on_target else rng.choice(earlier)
+            for turns in group:
+                draw = Random(f"{chat_id}:disguise:{turns[0]['text']}")
+                text = disguise_text(turns[0]["text"], sensitive_words(turns[0]["text"])[0], method, draw)
+                for turn in turns:
+                    chat = next(chat for chat in chats if any(item is turn for item in chat["turns"]))
+                    inserted = max(inserted, put_text(chat, turn, text))
+            # A split message is no longer shared text. Formatting stays off the disguised lines.
+            used_turns = {id(turn) for turns in group for turn in turns}
+            common = [key for key in common if not used_turns & {id(turn) for chat in members for turn in chat[key]}]
+            used.append(method)
+    elif disguise:
         choices = []
         for key in common:
-            words = list(re.finditer(r"[^\W\d_]+", key[2]))
-            sensitive = [word for word in words if word[0].lower() in DISGUISES["slang"] or
-                         any(match.start() <= word.start() < match.end() for match in SEXUAL.finditer(key[2]))]
-            eligible = sensitive or [word for word in words if len(word[0]) >= 4]
+            eligible, sensitive = sensitive_words(key[2])
             if eligible:
-                choices.append((key, eligible, bool(sensitive)))
+                choices.append((key, eligible, sensitive))
         if choices:
             rank = max((key[0] == on_target, sensitive) for key, _, sensitive in choices)
             key, words, _ = rng.choice([item for item in choices if (item[0][0] == on_target, item[2]) == rank])
-            text = key[2]
-            count = 1 if method == "word split over two messages" else rng.randint(1, min(2, len(words)))
-            for word in sorted(rng.sample(words, count), key=lambda match: match.start(), reverse=True):
-                text = text[:word.start()] + METHODS[method](word[0], rng) + text[word.end():]
+            text = disguise_text(key[2], words, method, rng)
             for chat, group in zip(chats, members, strict=True):
-                turn = group[key][0]
-                if "\n" in text:
-                    first, second = text.split("\n", 1)
-                    inserted = 1
-                    chat["turns"].insert(chat["turns"].index(turn),
-                                         {"id": "surface-1", "speaker": turn["speaker"], "text": first,
-                                          **({"_origin": turn["_origin"] - .01} if "_origin" in turn else {})})
-                    turn["text"] = second
-                else:
-                    turn["text"] = text
+                inserted = max(inserted, put_text(chat, group[key][0], text))
             used.append(method)
     if formatting and common:
         platform = rng.choice(("discord", "telegram"))

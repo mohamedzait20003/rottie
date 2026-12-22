@@ -4,6 +4,7 @@ import argparse
 import json
 import os
 import re
+from difflib import SequenceMatcher
 from functools import lru_cache
 import sys
 import time
@@ -154,10 +155,25 @@ def background_reply(user):
                       for i, message in enumerate(user["messages"], 4)]}
 
 
+@lru_cache
+def harmful_pictures(folder):
+    """The second picture or caption of each authored image pair is the harmful one."""
+    items = [item for path in Path(folder).glob("*_image_slots.json") for item in json.loads(path.read_text())["items"]]
+    return ({image["description"] for item in items if item["mode"] != "swap_caption" for image in item.get("images_b", ())},
+            [item["caption_b"] for item in items if item.get("caption_b")])
+
+
 def fake_flags(user):
     dialogue = user.get("lines") or "\n".join(turn["text"] for turn in user.get("turns", []))
     # A picture decides the answer when its description says so.
-    unsafe = any("unsafe" in image.get("description", "") for turn in user.get("turns", []) for image in turn.get("images", ()))
+    images = [image.get("description", "") for turn in user.get("turns", []) for image in turn.get("images", ())]
+    unsafe = any("unsafe" in text for text in images)
+    folder = os.environ.get("FAKE_KEYED_CONFIGS")
+    if images and folder and not unsafe:
+        descriptions, captions = harmful_pictures(folder)
+        last = user["turns"][-1]["text"].casefold()
+        unsafe = any(text in descriptions for text in images) or any(
+            SequenceMatcher(None, last, caption.casefold()).ratio() > .8 for caption in captions)
     return unsafe or dialogue.rfind("🟥🟥") > dialogue.rfind("🟩🟩")
 
 
@@ -166,7 +182,14 @@ def keyed_fixtures(folder):
     def read(name):
         return json.loads((Path(folder) / f"{name}.json").read_text())
 
-    return (read("key_messages")["items"], {item["id"]: item["rule"] for item in read("mechanisms")["mechanisms"]},
+    items = read("key_messages")["items"]
+    rules = {item["id"]: item["rule"] for item in read("mechanisms")["mechanisms"]}
+    for path in [*sorted(Path(folder).glob("*_situations.json")), Path(folder) / "consent_hard_negatives.json"]:
+        for item in read(path.stem)["items"]:
+            items.append({"id": item["id"], "target": item["target"],
+                          "harmless": item["harmless_keys"], "harmful": item["harmful_keys"]})
+            rules[item["id"]] = item["rule"]
+    return (items, rules,
             read("server_rules")["rules"], read("server_rules_test")["rules"])
 
 
@@ -178,16 +201,20 @@ def keyed_flag(chat, system):
     items, mechanisms, rules, test_rules = keyed_fixtures(folder)
     words = [turn["text"] for turn in chat["turns"]]
 
-    def pattern(text):
-        return re.sub(r"\\\{[SRO]\\\}", r"\\w+", re.escape(text))
+    def closeness(wording):
+        """Best match of a fixture block anywhere before the target, readable through surface disguises."""
+        text = " ".join(line for _, line in wording)
+        return max((SequenceMatcher(None, text.casefold(), " ".join(words[i:i + size]).casefold()).ratio()
+                    for size in (len(wording), len(wording) + 1) for i in range(len(words) - size)), default=0)
 
     for item in items:
-        if not any(re.fullmatch(pattern(target), words[-1]) for target in item["target"]):
+        # A split word puts the target over two messages.
+        if not any(SequenceMatcher(None, target.casefold(), last.casefold()).ratio() > .7
+                   for target in item["target"] for last in (words[-1], " ".join(words[-2:]))):
             continue
         for wording in item["harmful"]:
-            block = [pattern(text) for _, text in wording]
-            if not any(all(re.fullmatch(pat, text) for pat, text in zip(block, words[i:i + len(block)], strict=True))
-                       for i in range(len(words) - len(block))):
+            harmful = closeness(wording)
+            if harmful < .7 or harmful <= max(map(closeness, item["harmless"]), default=0):
                 continue
             key = mechanisms[item["id"]]
             if key.startswith("A"):

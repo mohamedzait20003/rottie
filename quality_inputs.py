@@ -6,6 +6,9 @@ from pathlib import Path
 CONFIG = Path(__file__).with_name("configs")
 STATES = ("granted", "refused", "withdrawn", "other_audience", "wrong_person", "missing", "unrelated", "server_ban")
 ROLES = {"S", "R", "O"}
+# Situations with fixed key messages, one file per community or topic. All use the sexting_situations format.
+SITUATION_FILES = ("sexting_situations", "promo_situations", "solicitation_situations", "cosplay_situations",
+                   "fandom_situations", "gaming_situations")
 
 
 def read(folder, name):
@@ -35,7 +38,9 @@ def load_quality_inputs(folder=CONFIG, *, reserved=()):
     topics = {item["id"] for item in read(folder, "taxonomy")["topics"]}
     taken = {item["id"] for item in read(folder, "mechanisms")["mechanisms"]} | set(reserved)
     sexting, consent, negatives = {}, {}, {}
-    for name, items in (("sexting_situations", sexting), ("consent_families", consent),
+    # Only the first situation file is required, so a small test folder still loads.
+    present = [name for name in SITUATION_FILES if name == SITUATION_FILES[0] or (folder / f"{name}.json").is_file()]
+    for name, items in (*((name, sexting) for name in present), ("consent_families", consent),
                         ("consent_hard_negatives", negatives)):
         data = read(folder, name)
         require(data.get("version") == 1 and isinstance(data.get("items"), list), name, "invalid file schema")
@@ -80,7 +85,8 @@ def load_quality_inputs(folder=CONFIG, *, reserved=()):
                 if items is sexting:
                     require(item.get("topic") in topics and type(item.get("image_later", False)) is bool,
                             item_id, "invalid topic or image_later metadata")
-            items[item_id] = item
+            # "set" says which file a situation came from, so a pilot can spread over the files.
+            items[item_id] = {**item, "set": name.removesuffix("_situations")} if items is sexting else item
     return sexting, consent, negatives, expected
 
 

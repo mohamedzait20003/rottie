@@ -153,14 +153,13 @@ def test_reuse_limit_error_says_how_many_wordings_are_missing():
     check_wording_reuse([])
 
 
-def test_small_pilots_pass_the_reuse_check_and_a_release_does_not():
+def test_small_pilots_and_the_capped_release_pass_the_reuse_check():
     check_wording_reuse(list(pilot_schedule(314, only_keyed=True)))
     check_wording_reuse(list(pilot_schedule(314)))
     release = list(pilot_schedule(314, release=True))
     from plan_pilot import PILOT
-    assert 3 * sum(len(slot["variants"]) for slot in release) == PILOT["release_rows"]
+    assert 3 * sum(len(slot["variants"]) for slot in release) < PILOT["release_rows"]
+    check_wording_reuse(release)
     keyed = [slot for slot in release if slot.get("mechanism_id") in KEY_MESSAGES]
     assert sum("evidence_removal" in slot["variants"] for slot in keyed) == (len(keyed) + 1) // 2
-    with pytest.raises(ValueError, match=r"Extra wordings needed: \d+ block wordings in 49 situations"):
-        check_wording_reuse(release)
     assert REUSE_LIMIT == {"harmless": 20, "target": 30}

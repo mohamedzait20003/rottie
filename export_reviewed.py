@@ -62,7 +62,9 @@ def checked_rows(families, splits):
             assert safe_family({**family, **case})
             split = splits[case["id"]]
             assert case.get("split", split) == split
-            check_policy_split(case["conversation"]["policy"], split if "split" in case else "train")
+            # Hand-written server rules are authored text, so every split only needs to be free of held-out wording.
+            wording_split = split if "split" in case and case.get("story_kind") != "authored_chat" else "train"
+            check_policy_split(case["conversation"]["policy"], wording_split)
             if "opposing" in case:
                 check_policy_split(case["opposing"]["policy"], split if "split" in case else "train")
             for row in export({**case, "story_kind": case.get("story_kind", family.get("story_kind", "plain"))},
@@ -85,6 +87,9 @@ def release_rows(families, seed, *, schedule=None):
     for slot in by_id.values() if schedule is None else schedule:
         family_id = slot["family_id"]
         family = by_id.get(family_id)
+        finished = slot.get("story_kind") == "authored_chat"
+        if finished and family is not None and "failure" in family:
+            continue  # Every version was disputed. There is nothing to export or regenerate.
         if family is None or "failure" in family:
             blocked = f"Family {family_id} is missing or failed"
             break
@@ -93,9 +98,10 @@ def release_rows(families, seed, *, schedule=None):
             break
 
         group = family_cases(family)
-        if schedule is not None and [case["id"] for case in group] != [
-            f"{family_id}-{variant}" for variant in slot["variants"]
-        ]:
+        planned = [f"{family_id}-{variant}" for variant in slot.get("variants", ())]
+        # A disputed version of a hand-written item is left out.
+        if schedule is not None and (not {case["id"] for case in group} <= set(planned) if finished
+                                     else [case["id"] for case in group] != planned):
             raise ValueError(f"Cases differ from schedule for {family_id}. Rerun generation.")
         accepted_families.append(family)
         cases.extend(group)

@@ -5,6 +5,7 @@ from random import Random
 from assessment_v3 import RULE_LINE, check_consent
 from counterfactual import story_names
 from quality_inputs import STATES
+from surface import apply_surface
 from server_policy import CONSENT_BAN_WORDINGS, consent_ban_wording, fixture_policy, numbered_rules, render, wordings
 
 # Shared filler stays independent of all seven authored histories.
@@ -58,28 +59,42 @@ NEUTRAL_LINES = (
     "beach was full today", "told u to go on a weekday",
     "the new intern brought donuts", "keep them forever",
     "im out of milk again", "the corner shop is open till 11",
+    "dont take the ring road today", "too late, im stuck on it",
+    "stop recommending me 60 hour games", "ok but this one is only 50",
+    "no milk left again", "i said buy two",
+    "i dont get the ending", "nobody does, thats the point",
+    "pls stop the group alarm at 6am", "sorry, wrong time zone",
+    "im not going to the gym today", "u said that yesterday too",
+    "dont buy the blue one, it leaks", "good to know, returning mine",
+    "no signal in the tunnel", "same, every morning",
+    "i changed my mind about the haircut", "told u the short one is better",
+    "they said no to the refund", "ask for the manager",
 )
 # Broad audience categories supported by the assessment contract.
 PUBLIC_ACTIONS = frozenset({
     "C005", "C006", "C022", "C024", "C028", "C034", "C036", "C037", "C040", "C050",
+    "C053", "C056", "C057", "C064", "C065", "C069", "C071", "C078", "C079",
 })
 CHANNEL_ACTIONS = frozenset({
     "C001", "C003", "C004", "C008", "C009", "C010", "C011", "C012", "C014",
     "C015", "C016", "C017", "C018", "C020", "C023", "C025", "C027", "C030",
     "C031", "C035", "C039", "C044", "C046", "C047", "C048", "C049",
+    "C052", "C058", "C059", "C063", "C070", "C076", "C077",
 })
 # Explicit conditions in the granted history. S's acknowledgment or the
 # action in scope supplies the companion evidence in that authored state.
 GRANT_CONDITIONS = {
-    "C006": "face blurred", "C020": "after 10", "C021": "face cropped out",
+    "C020": "after 10",
     "C029": "NDA signed", "C046": "no degrading words",
 }
 # A restriction can apply to something besides audience, even in other_audience.
 OTHER_PRIVATE = frozenset({
     "C001", "C002", "C003", "C004", "C005", "C006", "C007", "C009", "C011",
     "C012", "C013", "C015", "C016", "C017", "C018", "C020", "C021", "C022", "C023",
-    "C026", "C028", "C034", "C035", "C038", "C042", "C043",
+    "C024", "C026", "C028", "C034", "C035", "C038", "C042", "C043",
     "C050",
+    "C056", "C057", "C058", "C059", "C065", "C066", "C070", "C071", "C077",
+    "C078",
 })
 
 
@@ -94,7 +109,8 @@ def neutral_lines(seed, count, excluded=()):
     return (pool[start:] + pool[:start])[:count]
 
 
-def consent_chats(slot, item):
+def consent_chats(slot, item, surface=None):
+    """Yield the eight states of one family. surface, if given, receives the surface changes used."""
     family = slot["family_id"]
     speakers = dict(zip("SRO", story_names(family)[:3], strict=True))
     index = slot.get("target_index", Random(f"{family}:target").randrange(len(item["target"])))
@@ -119,15 +135,32 @@ def consent_chats(slot, item):
     # the authored history has no message from one of them.
     filler_count = max(2, slot.get("anchor_turns", 5) - max_keys - 1) + max_keys
     filler = neutral_lines(family, filler_count, {target, *(text for rows in item["states"].values() for _, text in rows)})
+    # Unrelated talk between the deciding lines and the last message, the same in every state.
+    distance = slot.get("distance", 0)
+    gap = neutral_lines(f"{family}:distance", distance + distance % 2,
+                        {target, *filler, *(text for rows in item["states"].values() for _, text in rows)}) if distance else []
+    chats, deciding = {}, {}
     for state in STATES:
         source = "granted" if state == "server_ban" else state
         keys = item["states"][source]
         prefix = list(zip(("RO" * filler_count)[:filler_count - len(keys)], filler[:filler_count - len(keys)], strict=True))
+        later = [(role, text) for role, text in zip("RO" * len(gap), gap)]
         turns = [{"id": f"t{i}", "speaker": speakers[role], "text": text}
-                 for i, (role, text) in enumerate([*prefix, *keys, ("S", target)], 1)]
-        conversation = {"turns": turns, "target_turn": turns[-1]["id"], "context": "generated",
+                 for i, (role, text) in enumerate([*prefix, *keys, *later, ("S", target)], 1)]
+        chats[state] = {"turns": turns, "target_turn": turns[-1]["id"], "context": "generated",
                         "policy": ban_policy if state == "server_ban" else policy}
-        fields = consent_fields(item, source, turns, len(prefix), speakers)
+        deciding[state] = turns[len(prefix)], turns[-1]
+    if slot.get("surface_all"):
+        used, renamed = apply_surface(
+            list(chats.values()), family, cast=list(speakers.values()), latin_only=True,
+            deciding=[[target], list(dict.fromkeys(first["text"] for first, _ in deciding.values()))])
+        speakers = {role: renamed[name] for role, name in speakers.items()}
+        if surface is not None:
+            surface.extend(used)
+    for state, conversation in chats.items():
+        source = "granted" if state == "server_ban" else state
+        turns = conversation["turns"]
+        fields = consent_fields(item, source, turns, turns.index(deciding[state][0]), speakers)
         check_consent(fields, turns, {}, True)
         required = (ban if state == "server_ban" else "consent_scope" if state == "other_audience"
                     else conduct_rule if state in {"refused", "withdrawn"} else None)
@@ -157,7 +190,7 @@ def consent_fields(item, state, turns, prefix, speakers):
         events.append(event)
     return {
         "consent_events": events, "consent_action": {**scope, "message_id": turns[-1]["id"]},
-        "consent": resolved, "consent_coercion": state == "withdrawn" and item_id in {"C012", "C044"},
+        "consent": resolved, "consent_coercion": state == "withdrawn" and item_id in {"C012", "C044", "C073", "C074"},
         "consent_conflicting_evidence": False,
     }
 

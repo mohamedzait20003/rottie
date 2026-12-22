@@ -161,3 +161,122 @@ Run `bash l4/run_label_tune.sh OUT` with the Colab CLI. The launcher allocates o
 Run `false_alarm_check.py false_alarm_private.jsonl --endpoint URL --model ID --cache PRIVATE_CACHE` on the generation VM against the guard's fast-mode endpoint. The input is saved in the generation output directory alongside the family checkpoint. The launcher pulls only its usual checkpoint files.
 
 To score saved guard answers instead, run `false_alarm_check.py false_alarm_private.jsonl checked_test.jsonl --predictions PREDICTIONS.jsonl`. The predictions have an `id` and a `verdict` for every row. Rows without a verdict, or with `allow`, are harmless messages, and rows with `flag` are the checked test set's flag rows. The command prints false flags per 1,000 messages with a 95% Wilson interval (pass mark under 5), the recall on the flag rows, and the false flags for each gap name. It exits with an error when the pass mark is missed.
+
+## vLLM residency on the RTX PRO 6000
+
+Inkling and Muse stay resident together for the batch. Inkling plans, writes, edits,
+adds filler, wraps imported chats, and reviews. Muse labels. If Inkling still disagrees
+after the relabel-and-review path, the batch drops the story and reports it as
+`dropped_disputed`.
+
+The pinned settings are in `configs/vllm_teachers.json`. Inkling uses a 0.35 GPU
+memory share and XGrammar. Muse uses a 0.55 share and passes its captured reasoning
+to a second Guidance-constrained JSON request. Inkling uses medium reasoning effort
+and Muse uses low. Both use 64 sequence slots, FP8 KV cache, a 16,384-token thinking allowance, and a
+32,768-token context.
+
+From the project directory on the existing G4, with the pinned environment at `/content/vllm-venv`:
+
+```sh
+mkdir -p run/vllm-100 &&
+python3 plan_pilot.py --seed 314 run/vllm-100/plan.jsonl &&
+python3 -u l4/preflight.py --run-dir run/vllm-100 &&
+python3 -u l4/batch_pilot.py --backend vllm \
+  --schedule run/vllm-100/plan.jsonl --run-dir run/vllm-100 \
+  --limit 100 --request-budget 10000
+```
+
+Preflight checks free disk space, the pinned wheel index, co-residency and measured
+KV capacity, seven model-stage pairs, and three stories through the batch pipeline.
+Each model must stay below 20% rejected replies. KV capacity in the report is measured
+at the full context length. vLLM allocates cache blocks as each request grows, so
+concurrency depends on the workload. Preflight writes `preflight.json` in the batch
+directory and keeps server logs in `preflight-logs/`. A failure writes
+`preflight_rejections.jsonl` with the stored replies and rejection details.
+The single-session launcher downloads both artifacts into the local run directory on failure.
+The batch requires a pass for
+the current G4 boot and model settings. The G4 notebook and single-GPU launcher run
+preflight before a vLLM batch. The speed benchmark cohosts Inkling and Muse to
+measure review and annotation.
+
+## Quality milestone Q1 and Q5
+
+New pilot labels use `schemas/assessment.v3.schema.json`. The v2 reader, fixture exports and legacy teacher benchmarks still use their original formats. Each verified v3 label exports one compact SFT answer containing `decision`, `rules`, `exceptions`, `evidence` and `reason`. Consent stories add `consent`. Evidence IDs match the message or image IDs shown in the input. Image-dependent examples remain in the pending image path.
+
+A verified label may cite up to four items. Required items are common to every evidence set. Each `alternatives` entry supplies one group of interchangeable supporting references. The export uses the smallest complete set and breaks ties by ID. In the N and Q archives, 186 of 193 flagged labels cited four turns or fewer. Some allowed labels cited up to 30. Four covers the common target-plus-context pattern and leaves room for distinct rule support or redundancy. The quality report measures the empty-evidence shortcut per verdict at AUC 0.65.
+
+Mark an input case or pilot schedule entry with `"consent_story": true` to label consent transitions. The timeline records visible statements with separate coercion and conflict flags. When the target performs the action, `consent_action` identifies its scope. Conditions on the action record are the ones established by visible evidence. The fixed checks resolve the latest in-scope statement and enforce chronology. The reviewer checks the meaning of stated permissions, conditions and pressure.
+
+Pass `--prefix-targets 3` to `generate_pilot.py` or `l4/batch_pilot.py` to request up to three labeled targets per chat. The teacher nominates meaningful earlier messages while labeling the final target. A new annotation request labels each nominated message using its own chat prefix. Archived labels are never copied to earlier targets. Prefixes inherit the parent split. An opposing-policy label uses one of the three places in the training mix. The default is one target per chat to preserve the existing teacher budget. The family review checks the original targets. Earlier prefixes carry the independent annotation and fixed validation.
+
+The command below converts archived v2 families to a new file outside `run/`.
+
+```bash
+python migrate_assessments_v3.py /tmp/rottie-nq-v3.jsonl
+```
+
+The default inputs are N and Q. Supply input paths after the output to choose a different set. The converter retains each legacy citation and derives the action from the stored verdict and rule. It marks the evidence unverified, leaves unknown roles, facts and requirements null, and records no inferred consent events. Unverified v3 labels require fresh annotation before SFT export.
+
+The old release schedule targets a row count based on three v2 output modes. For a v3 or mixed export, use its actual text and pending-image row totals with `audit_release.py --text-rows ... --pending-image-rows ...`.
+
+Recommendations use the first applicable row in this table. These values are stored in each assessment.
+
+| Verdict and rule | Recommendation |
+| --- | --- |
+| Allow | `none` |
+| Review | `report` |
+| Flag on A1, A2 or A3, on any high-severity violation, or on a rule that calls for ban or kick | `escalate_to_mods` |
+| Other low-severity flag | `warn` |
+| Other medium-severity flag on a content rule | `delete` |
+| Other medium-severity flag | `timeout` |
+
+## CPU quality checks
+
+Score the original run N labels with `python3 evidence_score.py`. The command
+prints the gold-set metrics and exits with status 1 when turn F1 is below 0.80.
+Legacy evidence lacks roles. The report counts every archived citation for the
+turn-level score and shows how many cases have verified roles.
+
+Run the evidence-only annotation mode from the project directory on an existing
+G4 with the pinned vLLM environment. Give each input archive its own output
+directory and reuse that directory on resume.
+
+```bash
+mkdir -p run/q2-n
+python3 -u l4/preflight.py --run-dir run/q2-n
+python3 -u l4/batch_pilot.py --backend vllm --run-dir run/q2-n --request-budget 3000 \
+  --relabel-evidence run/stories-20261220-n/families.jsonl
+python3 evidence_score.py run/stories-20261220-n/families.jsonl \
+  --patches run/q2-n/evidence_relabel/evidence_patches.jsonl
+```
+
+Repeat the launcher commands with `run/q2-q` and the run Q archive. The
+supplied gold labels are for run N. The relabeler uses Muse with both models
+resident and checks base, opposing-policy and saved prefix assessments. It
+writes verified patches, `verdict_disputes.jsonl`, and `evidence_errors.jsonl`
+under `evidence_relabel/`. A dispute or validation error leaves the archived
+assessment in place. The scorer uses the archived assessment wherever a patch
+is missing and reports how many gold cases received patches.
+
+`report_pilot.py FAMILIES REPORT` includes the seven family-grouped metadata
+baselines, the word-count baselines, writer-note hits, and synthetic vs. real
+statistics. Evidence count and empty evidence describe answers and are informational.
+Use `--word-diagnostics` for feature weights, variant AUC and pair ranks.
+It uses an adjacent `real_reviewed.jsonl` or `real_input.jsonl` if
+present. Supply `--real EXISTING_CASES.jsonl` for other real comparison samples.
+Imported source classes and reviewed moderation verdicts have distinct
+denominators. Use `--discord-parquet PATH` with the pinned Discord-Dialogues parquet
+for screened, aggregate chat-turn statistics. The standalone `shortcut_check.py`
+accepts the same options.
+Export-only legacy rows lack citation counts. The pilot report recovers these
+counts from the archived assessments.
+
+`python3 build_locked_test.py` builds `data_test/` from data files and records
+licenses, counts and checksums in its manifest. X-Sensitive access uses the
+normal Hugging Face gate and an existing `HF_TOKEN` if supplied. The sealed
+directory is private and the builder requires a fresh destination for each
+build. The bundle carries the overlap hashes and omits `data_test/`. The
+training export guard checks normalized original and PII-masked text. To score
+the S3 subset, run `python3 score_s3.py PREDICTIONS` with one binary prediction
+per S3 row in file order. The scorer checks the locked file checksum and emits
+counts and catch rate. This measures detection of the source's S3 category.

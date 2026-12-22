@@ -40,9 +40,11 @@ def compact_chat(chat, *, omit_filler=False, grounded_ids=False):
             skipping = True
             continue
         skipping = False
-        extras = {key: turn[key] for key in ("reply_to", "reply_parent_unavailable", "images", "attachments") if key in turn}
+        extras = {key: turn[key] for key in ("reply_to", "reply_parent_unavailable", "gap_before", "images", "attachments") if key in turn}
         lines.append(render_turn(turn) + (" " + json.dumps(extras, ensure_ascii=False) if extras else ""))
-    return {"target_turn": chat["target_turn"], "lines": "\n".join(lines),
+    return {**({"channel": visible["channel"]} if "channel" in visible else {}),
+            "target_turn": chat["target_turn"], **({"model_notes": visible["model_notes"]} if "model_notes" in visible else {}),
+            "lines": "\n".join(lines),
             **({"context": chat["context"]} if chat.get("context", "generated") != "generated" else {})}
 
 

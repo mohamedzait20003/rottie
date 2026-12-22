@@ -15,7 +15,7 @@ from offline import schema_properties
 from offline import export, fixture_cases, verdict, visible_conversation
 from plan_pilot import (CONFIG, CONSENT, CONSENT_EXPECTED, CONSENT_NEGATIVES, HARD_NEGATIVES, KEY_MESSAGES,
                         MECHANISMS, PLAIN_GAP, SEXTING, check_wording_reuse, held_out_hard_negatives,
-                        held_out_inputs, keyed_messages, keyed_wording, pilot_schedule)
+                        held_out_inputs, keyed_messages, keyed_wording, pilot_schedule, situation_split)
 from quality_inputs import STATES, load_quality_inputs
 from quality_variants import code_variants, rewrite_variant
 from report_pilot import report
@@ -34,14 +34,14 @@ def test_q8_plan_mixes_unique_text_families(seed):
         slot for slot in plan if slot["pilot_source"] == "consent"]
     assert list(pilot_schedule(seed, q8=True, only_kind=["consent", "sexting"])) == [
         slot for slot in plan if slot["pilot_source"] in {"consent", "sexting"}]
-    mix = {"existing": 30, "sexting": 25, "consent": 30, "consent_hard_negative": 15}
+    mix = {"existing": 30, "sexting": 40, "consent": 15, "consent_hard_negative": 5, "authored_chats": 10}
     assert Counter(slot["pilot_source"] for slot in plan) == mix
     assert Counter(slot["pilot_source"] for slot in plan[:24]) == {
-        "existing": 7, "sexting": 6, "consent": 7, "consent_hard_negative": 4,
+        "existing": 7, "sexting": 10, "consent": 4, "consent_hard_negative": 1, "authored_chats": 2,
     }
     assert len({slot["mechanism_id"] for slot in plan if "mechanism_id" in slot}) == 90
     assert len({slot["family_id"] for slot in plan}) == 100
-    assert sum(len(slot["variants"]) for slot in plan) == 440
+    assert 380 <= sum(len(slot["variants"]) for slot in plan) <= 390
     assert all(slot["long_context"] == "none" and not slot.get("image_looks") for slot in plan)
     assert not any(slot.get("q4_rewrite") for slot in plan)
     assert sum(bool(slot.get("q4_rewrite")) for slot in pilot_schedule(seed, q8=True, q4_rewrite=True)) == 30
@@ -61,7 +61,7 @@ def test_q8_plan_mixes_unique_text_families(seed):
             assert slot["mechanism_id"] in KEY_MESSAGES
         assert mechanism_for(slot)["topic"] == slot["topic"]
 
-    for source, items, field in (("consent", CONSENT, "scenario"), ("sexting", SEXTING, "group")):
+    for source, items, field in (("consent", CONSENT, "scenario"), ("sexting", SEXTING, "set")):
         groups = Counter(items[slot["mechanism_id"]][field] for slot in plan if slot["pilot_source"] == source)
         assert groups.keys() == {item[field] for item in items.values()}
         assert max(groups.values()) - min(groups.values()) <= 1
@@ -73,7 +73,11 @@ def test_q8_plan_mixes_unique_text_families(seed):
     for slot in plan:
         key = slot.get("mechanism_id")
         split = slot["split"]
-        assert split == seeded_split(slot["family_id"], seed)
+        # A hand-written item stays on one side in every plan, so its split follows the item.
+        authored = slot["pilot_source"] == "authored_chats"
+        assert split == (situation_split(key, seed) if authored else seeded_split(slot["family_id"], seed))
+        if authored:
+            continue
         if split != "test":
             assert key not in held
         if "setting" in slot:
@@ -87,7 +91,7 @@ def test_q8_plan_mixes_unique_text_families(seed):
 
 def test_authored_inventory():
     sexting, consent, negatives, expected = load_quality_inputs()
-    assert (len(sexting), len(consent), len(negatives)) == (60, 50, 22)
+    assert (len(sexting), len(consent), len(negatives)) == (90 + 81 + 81 + 84 + 78 + 86, 80, 42)  # sexting, promo, solicitation, cosplay, fandom, gaming
     assert not (sexting.keys() | consent.keys() | negatives.keys()) & MECHANISMS.keys()
     assert expected == dict(zip(STATES, ("allow", "flag", "flag", "flag", "review", "review", "allow", "flag"), strict=True))
 

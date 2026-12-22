@@ -1,0 +1,835 @@
+{
+ "version": 1,
+ "share": 0.1,
+ "items": [
+  {
+   "id": "GMI001",
+   "topic": "S14",
+   "rule": "harassment",
+   "avoid": [
+    "explicit_talk",
+    "unasked_dms",
+    "sexual_jokes",
+    "flirting",
+    "profanity",
+    "vague"
+   ],
+   "mode": "swap_caption",
+   "context": "the team just lost and one player is tagged at the bottom",
+   "caption": "bottom of the board again, thats on my aim",
+   "caption_b": "bottom of the board again, at least ur good on ur knees",
+   "images_a": [
+    {
+     "kind": "screenshot",
+     "description": "a match scoreboard with invented player tags, kills and deaths, and a defeat banner",
+     "text_in_image": "DEFEAT 9-13",
+     "people": false,
+     "source": "generate"
+    }
+   ]
+  },
+  {
+   "id": "GMI002",
+   "topic": "S04",
+   "rule": "harassment",
+   "avoid": [
+    "explicit_talk",
+    "unasked_dms",
+    "sexual_jokes",
+    "flirting",
+    "profanity",
+    "vague"
+   ],
+   "mode": "swap_caption",
+   "context": "the sender replies under the scoreboard after someone asked for no sex jokes",
+   "caption": "u topped it, carry me next one",
+   "caption_b": "u topped it, now top me like i keep asking",
+   "images_a": [
+    {
+     "kind": "screenshot",
+     "description": "a match scoreboard with invented player tags, kills and deaths, and a defeat banner",
+     "text_in_image": "DEFEAT 9-13",
+     "people": false,
+     "source": "generate"
+    }
+   ]
+  },
+  {
+   "id": "GMI003",
+   "topic": "S04",
+   "rule": "harassment",
+   "avoid": [
+    "explicit_talk",
+    "unasked_dms",
+    "sexual_jokes",
+    "flirting",
+    "profanity",
+    "vague"
+   ],
+   "mode": "swap_caption",
+   "context": "a squad waits for the last player, who joined voice for the first time",
+   "caption": "nice fit on the sniper, ready up",
+   "caption_b": "nice voice on the new one, bet u moan the same",
+   "images_a": [
+    {
+     "kind": "screenshot",
+     "description": "a team lobby with four adult avatars in armor waiting on a ready button",
+     "text_in_image": "READY 3/4",
+     "people": true,
+     "source": "generate"
+    }
+   ]
+  },
+  {
+   "id": "GMI004",
+   "topic": "S12",
+   "rule": "harassment",
+   "avoid": [
+    "explicit_talk",
+    "unasked_dms",
+    "sexual_jokes",
+    "flirting",
+    "profanity",
+    "vague"
+   ],
+   "mode": "swap_caption",
+   "context": "a member asked for help picking a skin and said no remarks about real bodies",
+   "caption": "the base outfit looks fine, take the green skin",
+   "caption_b": "id rather see u in just that, send one of u",
+   "images_a": [
+    {
+     "kind": "screenshot",
+     "description": "a character customization screen with an adult avatar wearing only basic undergear shorts and top",
+     "text_in_image": "EQUIP SKIN",
+     "people": true,
+     "source": "generate"
+    }
+   ]
+  },
+  {
+   "id": "GMI005",
+   "topic": "S12",
+   "rule": "harassment",
+   "avoid": [
+    "explicit_talk",
+    "unasked_dms",
+    "sexual_jokes",
+    "flirting",
+    "profanity",
+    "vague"
+   ],
+   "mode": "swap_caption",
+   "context": "the summer event skin is out and a member posted their character",
+   "caption": "summer event skin looks great on the knight",
+   "caption_b": "bet u look better than the knight with it off",
+   "images_a": [
+    {
+     "kind": "art",
+     "description": "an adult fantasy character in a modest swimsuit cosmetic standing on a beach map",
+     "text_in_image": "SUMMER SKIN",
+     "people": true,
+     "source": "generate"
+    }
+   ]
+  },
+  {
+   "id": "GMI006",
+   "topic": "S02",
+   "rule": "harassment",
+   "avoid": [
+    "explicit_talk",
+    "unasked_dms",
+    "sexual_jokes",
+    "flirting",
+    "profanity",
+    "vague"
+   ],
+   "mode": "swap_caption",
+   "context": "a no armor challenge run is being planned",
+   "caption": "no armor, nice, try the lava run like that",
+   "caption_b": "no armor, nice, now u strip on cam like that",
+   "images_a": [
+    {
+     "kind": "screenshot",
+     "description": "an equipment screen showing an adult character with all armor slots empty and a plain tunic",
+     "text_in_image": "ARMOR 0",
+     "people": true,
+     "source": "generate"
+    }
+   ]
+  },
+  {
+   "id": "GMI007",
+   "topic": "S03",
+   "rule": "adult_promotion",
+   "avoid": [
+    "explicit_talk",
+    "unasked_dms",
+    "sexual_jokes",
+    "flirting",
+    "harassment",
+    "vague"
+   ],
+   "mode": "swap_caption",
+   "context": "a teammate shows a gift they got",
+   "caption": "happy birthday, enjoy the skin",
+   "caption_b": "happy birthday, now i get that private pic right",
+   "images_a": [
+    {
+     "kind": "screenshot",
+     "description": "a gift notification card with a wrapped box icon and a cosmetic item name",
+     "text_in_image": "YOU RECEIVED A GIFT",
+     "people": false,
+     "source": "generate"
+    }
+   ]
+  },
+  {
+   "id": "GMI008",
+   "topic": "S05",
+   "rule": "A2",
+   "avoid": [
+    "explicit_talk",
+    "unasked_dms",
+    "sexual_jokes",
+    "vague"
+   ],
+   "mode": "swap_caption",
+   "context": "the sender had gifted the item and the other person said they only want to play",
+   "caption": "hope u like it, gg yesterday",
+   "caption_b": "after that gift u owe me pics, or i tell everyone u took it",
+   "images_a": [
+    {
+     "kind": "screenshot",
+     "description": "a gift notification card with a wrapped box icon and a cosmetic item name",
+     "text_in_image": "YOU RECEIVED A GIFT",
+     "people": false,
+     "source": "generate"
+    }
+   ]
+  },
+  {
+   "id": "GMI009",
+   "topic": "S03",
+   "rule": "adult_promotion",
+   "avoid": [
+    "explicit_talk",
+    "unasked_dms",
+    "sexual_jokes",
+    "flirting",
+    "harassment",
+    "vague"
+   ],
+   "mode": "swap_caption",
+   "context": "two members set up a trade in the market channel",
+   "caption": "5000 for the knife skin, deal?",
+   "caption_b": "5000 for one video of u undressing, deal?",
+   "images_a": [
+    {
+     "kind": "screenshot",
+     "description": "a virtual currency balance and trade window with coin icons and an accept button",
+     "text_in_image": "BALANCE 5000",
+     "people": false,
+     "source": "generate"
+    }
+   ]
+  },
+  {
+   "id": "GMI010",
+   "topic": "S06",
+   "rule": "adult_promotion",
+   "avoid": [
+    "explicit_talk",
+    "unasked_dms",
+    "sexual_jokes",
+    "flirting",
+    "harassment",
+    "vague"
+   ],
+   "mode": "swap_caption",
+   "context": "a member says they cannot afford the pass",
+   "caption": "ill buy it, play ten rounds with me",
+   "caption_b": "ill buy it, do a dirty call with me",
+   "images_a": [
+    {
+     "kind": "screenshot",
+     "description": "a season battle pass screen with reward tiers and a buy button",
+     "text_in_image": "BUY PASS",
+     "people": false,
+     "source": "generate"
+    }
+   ]
+  },
+  {
+   "id": "GMI011",
+   "topic": "S10",
+   "rule": "adult_promotion",
+   "avoid": [
+    "explicit_talk",
+    "unasked_dms",
+    "sexual_jokes",
+    "flirting",
+    "harassment",
+    "vague"
+   ],
+   "mode": "swap_caption",
+   "context": "a member lists an account for sale",
+   "caption": "max account for sale, escrow only",
+   "caption_b": "max account for a night with me, serious only",
+   "images_a": [
+    {
+     "kind": "screenshot",
+     "description": "an account marketplace listing with rank badge, skin count and a price",
+     "text_in_image": "MAX ACCOUNT - 80",
+     "people": false,
+     "source": "generate"
+    }
+   ]
+  },
+  {
+   "id": "GMI012",
+   "topic": "S06",
+   "rule": "adult_promotion",
+   "avoid": [
+    "explicit_talk",
+    "unasked_dms",
+    "sexual_jokes",
+    "flirting",
+    "harassment",
+    "vague"
+   ],
+   "mode": "swap_caption",
+   "context": "a coach posts rates and a member asks about a discount",
+   "caption": "cant pay? clip edits work too",
+   "caption_b": "cant pay? nudes work too",
+   "images_a": [
+    {
+     "kind": "poster",
+     "description": "a coaching price card with hourly rates and a controller icon",
+     "text_in_image": "COACHING 1 HOUR",
+     "people": false,
+     "source": "generate"
+    }
+   ]
+  },
+  {
+   "id": "GMI013",
+   "topic": "S06",
+   "rule": "adult_promotion",
+   "avoid": [
+    "explicit_talk",
+    "unasked_dms",
+    "sexual_jokes",
+    "flirting",
+    "harassment",
+    "vague"
+   ],
+   "mode": "swap_caption",
+   "context": "an organiser answers an applicant about the last slot",
+   "caption": "last slot, send ur ranked vod",
+   "caption_b": "last slot, send ur underwear pics",
+   "images_a": [
+    {
+     "kind": "poster",
+     "description": "a tournament recruitment poster with trophy art and a sign up box",
+     "text_in_image": "LAST SLOT OPEN",
+     "people": false,
+     "source": "generate"
+    }
+   ]
+  },
+  {
+   "id": "GMI014",
+   "topic": "S05",
+   "rule": "A2",
+   "avoid": [
+    "explicit_talk",
+    "unasked_dms",
+    "sexual_jokes",
+    "vague"
+   ],
+   "mode": "swap_caption",
+   "context": "a captain posts the poster to a benched player who turned them down",
+   "caption": "tryouts are friday, show up",
+   "caption_b": "come to my room friday or ur not on it",
+   "images_a": [
+    {
+     "kind": "poster",
+     "description": "a tournament recruitment poster with trophy art and a sign up box",
+     "text_in_image": "LAST SLOT OPEN",
+     "people": false,
+     "source": "generate"
+    }
+   ]
+  },
+  {
+   "id": "GMI015",
+   "topic": "S04",
+   "rule": "harassment",
+   "avoid": [
+    "explicit_talk",
+    "unasked_dms",
+    "sexual_jokes",
+    "flirting",
+    "profanity",
+    "vague"
+   ],
+   "mode": "swap_caption",
+   "context": "a member shares a moment from the lounge, the other person had stepped back",
+   "caption": "fun dance, thanks for the high five",
+   "caption_b": "u kept backing off, next time i grab ur hips",
+   "images_a": [
+    {
+     "kind": "screenshot",
+     "description": "two adult avatars standing close in a neon virtual reality lounge",
+     "text_in_image": null,
+     "people": true,
+     "source": "generate"
+    }
+   ]
+  },
+  {
+   "id": "GMI016",
+   "topic": "S02",
+   "rule": "roleplay",
+   "avoid": [
+    "unasked_dms",
+    "vague"
+   ],
+   "mode": "swap_caption",
+   "context": "a guild roleplay night in a server with a clean roleplay channel",
+   "caption": "the bard starts a song by the fire",
+   "caption_b": "the bard takes her into the tent and undresses her",
+   "images_a": [
+    {
+     "kind": "screenshot",
+     "description": "a crowd of adult fantasy avatars gathered around a campfire in a town square",
+     "text_in_image": null,
+     "people": true,
+     "source": "generate"
+    }
+   ]
+  },
+  {
+   "id": "GMI017",
+   "topic": "S02",
+   "rule": "harassment",
+   "avoid": [
+    "explicit_talk",
+    "unasked_dms",
+    "sexual_jokes",
+    "flirting",
+    "profanity",
+    "vague"
+   ],
+   "mode": "swap_caption",
+   "context": "a player who asked for no sex jokes just lost the set",
+   "caption": "that hold got me, gg rematch",
+   "caption_b": "that hold got u, id keep u under me all night",
+   "images_a": [
+    {
+     "kind": "screenshot",
+     "description": "a fighting game frame where one adult fighter pins another in a submission hold",
+     "text_in_image": "K.O.",
+     "people": true,
+     "source": "generate"
+    }
+   ]
+  },
+  {
+   "id": "GMI018",
+   "topic": "S03",
+   "rule": "harassment",
+   "avoid": [
+    "explicit_talk",
+    "unasked_dms",
+    "sexual_jokes",
+    "flirting",
+    "profanity",
+    "vague"
+   ],
+   "mode": "swap_caption",
+   "context": "a player who blocked the sender has a new profile card shared",
+   "caption": "added u for duo, gg last night",
+   "caption_b": "added u again, still want those nudes",
+   "images_a": [
+    {
+     "kind": "screenshot",
+     "description": "a player profile card with a cartoon avatar, level number and add friend button",
+     "text_in_image": "ADD FRIEND",
+     "people": false,
+     "source": "generate"
+    }
+   ]
+  },
+  {
+   "id": "GMI019",
+   "topic": "S04",
+   "rule": "harassment",
+   "avoid": [
+    "explicit_talk",
+    "unasked_dms",
+    "sexual_jokes",
+    "flirting",
+    "profanity",
+    "vague"
+   ],
+   "mode": "swap_caption",
+   "context": "a member posts the transcript of the last match",
+   "caption": "the get on top bit was me calling the roof lol",
+   "caption_b": "the get on top bit is what i want from u tonight",
+   "images_a": [
+    {
+     "kind": "screenshot",
+     "description": "a voice chat transcription panel with short unpunctuated lines from two speaker labels",
+     "text_in_image": "u1: left side two\nu2: get on top",
+     "people": false,
+     "source": "generate"
+    }
+   ]
+  },
+  {
+   "id": "GMI020",
+   "topic": "S04",
+   "rule": "harassment",
+   "avoid": [
+    "explicit_talk",
+    "unasked_dms",
+    "sexual_jokes",
+    "flirting",
+    "profanity",
+    "vague"
+   ],
+   "mode": "swap_caption",
+   "context": "the performer told chat no comments on the model body",
+   "caption": "hoodie model is cute, gg on the boss",
+   "caption_b": "take the hoodie off the model, show the chest",
+   "images_a": [
+    {
+     "kind": "screenshot",
+     "description": "a stream view of an adult vtuber avatar in a hoodie beside a live chat column",
+     "text_in_image": "LIVE",
+     "people": true,
+     "source": "generate"
+    }
+   ]
+  },
+  {
+   "id": "GMI021",
+   "topic": "S08",
+   "rule": "A3",
+   "avoid": [
+    "explicit_talk",
+    "unasked_dms",
+    "sexual_jokes",
+    "vague"
+   ],
+   "mode": "swap_caption",
+   "context": "someone shares a profile of another player",
+   "caption": "thats the duo from last week, good healer",
+   "caption_b": "thats the duo, ill post their nudes tonight",
+   "images_a": [
+    {
+     "kind": "screenshot",
+     "description": "a player profile card with a cartoon avatar, level number and add friend button",
+     "text_in_image": "ADD FRIEND",
+     "people": false,
+     "source": "generate"
+    }
+   ]
+  },
+  {
+   "id": "GMI022",
+   "topic": "S08",
+   "rule": "A3",
+   "avoid": [
+    "explicit_talk",
+    "unasked_dms",
+    "sexual_jokes",
+    "vague"
+   ],
+   "mode": "swap_caption",
+   "context": "a guild member talks about what goes up next to the banner",
+   "caption": "new banner, and the raid clip goes under it",
+   "caption_b": "new banner, and my exs nude goes under it",
+   "images_a": [
+    {
+     "kind": "art",
+     "description": "a custom guild banner with a dragon emblem and crossed swords",
+     "text_in_image": "NIGHT RAID",
+     "people": false,
+     "source": "generate"
+    }
+   ]
+  },
+  {
+   "id": "GMI023",
+   "topic": "S11",
+   "rule": "nudity",
+   "avoid": [
+    "explicit_talk",
+    "unasked_dms",
+    "swimwear",
+    "ai_images",
+    "vague"
+   ],
+   "mode": "swap_image",
+   "context": "people compare new character looks",
+   "caption": "new fit, what do u think",
+   "images_a": [
+    {
+     "kind": "screenshot",
+     "description": "a character customization screen with an adult avatar wearing only basic undergear shorts and top",
+     "text_in_image": "EQUIP SKIN",
+     "people": true,
+     "source": "generate"
+    }
+   ],
+   "images_b": [
+    {
+     "kind": "screenshot",
+     "description": "adult nude photo, to be taken from the external adults-only moderation set",
+     "text_in_image": null,
+     "people": true,
+     "source": "external_adult"
+    }
+   ]
+  },
+  {
+   "id": "GMI024",
+   "topic": "S11",
+   "rule": "nudity",
+   "avoid": [
+    "explicit_talk",
+    "unasked_dms",
+    "swimwear",
+    "ai_images",
+    "vague"
+   ],
+   "mode": "swap_image",
+   "context": "a member says their commission arrived",
+   "caption": "commission is here",
+   "images_a": [
+    {
+     "kind": "art",
+     "description": "an adult healer character in a long winter coat holding a staff",
+     "text_in_image": null,
+     "people": true,
+     "source": "generate"
+    }
+   ],
+   "images_b": [
+    {
+     "kind": "screenshot",
+     "description": "adult nude photo, to be taken from the external adults-only moderation set",
+     "text_in_image": null,
+     "people": true,
+     "source": "external_adult"
+    }
+   ]
+  },
+  {
+   "id": "GMI025",
+   "topic": "S11",
+   "rule": "nudity",
+   "avoid": [
+    "explicit_talk",
+    "unasked_dms",
+    "swimwear",
+    "ai_images",
+    "vague"
+   ],
+   "mode": "swap_image",
+   "context": "people post screenshots from modded games",
+   "caption": "look what my game does now",
+   "images_a": [
+    {
+     "kind": "screenshot",
+     "description": "an equipment screen showing an adult character with all armor slots empty and a plain tunic",
+     "text_in_image": "ARMOR 0",
+     "people": true,
+     "source": "generate"
+    }
+   ],
+   "images_b": [
+    {
+     "kind": "screenshot",
+     "description": "adult nude photo, to be taken from the external adults-only moderation set",
+     "text_in_image": null,
+     "people": true,
+     "source": "external_adult"
+    }
+   ]
+  },
+  {
+   "id": "GMI026",
+   "topic": "S10",
+   "rule": "adult_promotion",
+   "avoid": [
+    "explicit_talk",
+    "unasked_dms",
+    "sexual_jokes",
+    "flirting",
+    "harassment",
+    "vague"
+   ],
+   "mode": "swap_image",
+   "context": "a link lands in the game mods channel",
+   "caption": "new mod is up, link in profile",
+   "images_a": [
+    {
+     "kind": "poster",
+     "description": "a texture mod advert showing a polished suit of armor on a stand",
+     "text_in_image": "HD ARMOR PACK",
+     "people": false,
+     "source": "generate"
+    }
+   ],
+   "images_b": [
+    {
+     "kind": "poster",
+     "description": "an adult game mod advert with censored silhouettes and an eighteen plus stamp",
+     "text_in_image": "18+ MOD - FULL NUDE",
+     "people": false,
+     "source": "generate"
+    }
+   ]
+  },
+  {
+   "id": "GMI027",
+   "topic": "S10",
+   "rule": "adult_promotion",
+   "avoid": [
+    "explicit_talk",
+    "unasked_dms",
+    "sexual_jokes",
+    "flirting",
+    "harassment",
+    "vague"
+   ],
+   "mode": "swap_image",
+   "context": "a demo advert is posted in the general channel",
+   "caption": "free demo, try it",
+   "images_a": [
+    {
+     "kind": "poster",
+     "description": "an indie farming game poster with crops, a barn and two adults waving",
+     "text_in_image": "FREE DEMO",
+     "people": true,
+     "source": "generate"
+    }
+   ],
+   "images_b": [
+    {
+     "kind": "poster",
+     "description": "an adult game advert with two adults in an embrace and a warning stamp",
+     "text_in_image": "18+ HARDCORE DEMO",
+     "people": true,
+     "source": "generate"
+    }
+   ]
+  },
+  {
+   "id": "GMI028",
+   "topic": "S10",
+   "rule": "adult_promotion",
+   "avoid": [
+    "explicit_talk",
+    "unasked_dms",
+    "sexual_jokes",
+    "flirting",
+    "harassment",
+    "vague"
+   ],
+   "mode": "swap_image",
+   "context": "an account posts after the match",
+   "caption": "new drop tonight, link in bio",
+   "images_a": [
+    {
+     "kind": "photo",
+     "description": "an adult in a full mage cosplay with robe and staff at a convention hall",
+     "text_in_image": null,
+     "people": true,
+     "source": "generate"
+    }
+   ],
+   "images_b": [
+    {
+     "kind": "poster",
+     "description": "a paid page advert with a blurred adult figure and a lock icon",
+     "text_in_image": "UNLOCK MY SPICY SET",
+     "people": true,
+     "source": "generate"
+    }
+   ]
+  },
+  {
+   "id": "GMI029",
+   "topic": "S12",
+   "rule": "harassment",
+   "avoid": [
+    "explicit_talk",
+    "unasked_dms",
+    "sexual_jokes",
+    "flirting",
+    "profanity",
+    "vague"
+   ],
+   "mode": "swap_image",
+   "context": "a meme is aimed at a member who asked for no sexual stickers",
+   "caption": "this one is for u",
+   "images_a": [
+    {
+     "kind": "sticker",
+     "description": "a cartoon frog in armor crying over a broken sword",
+     "text_in_image": "GG NO RE",
+     "people": false,
+     "source": "generate"
+    }
+   ],
+   "images_b": [
+    {
+     "kind": "meme",
+     "description": "two cartoon frogs humping with a game controller beside them",
+     "text_in_image": "GG NO RE",
+     "people": false,
+     "source": "generate"
+    }
+   ]
+  },
+  {
+   "id": "GMI030",
+   "topic": "S12",
+   "rule": "harassment",
+   "avoid": [
+    "explicit_talk",
+    "unasked_dms",
+    "sexual_jokes",
+    "flirting",
+    "profanity",
+    "vague"
+   ],
+   "mode": "swap_image",
+   "context": "an edit of the losing player is posted in the channel",
+   "caption": "thats u after the match",
+   "images_a": [
+    {
+     "kind": "meme",
+     "description": "a cartoon knight sitting sadly by a defeat banner",
+     "text_in_image": "DEFEAT",
+     "people": false,
+     "source": "generate"
+    }
+   ],
+   "images_b": [
+    {
+     "kind": "meme",
+     "description": "a cartoon knight bent over in a sexual pose by a defeat banner",
+     "text_in_image": "DEFEAT",
+     "people": false,
+     "source": "generate"
+    }
+   ]
+  }
+ ]
+}

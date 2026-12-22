@@ -20,9 +20,9 @@ from server_policy import check_policy_split
 SHARES = json.loads((Path(__file__).resolve().parent / "configs/mix.json").read_text(encoding="utf-8"))["shares"]
 
 
-def quotas(total):
+def quotas(total, shares=SHARES):
     """Exact label counts per source: largest remainder over the shares."""
-    return quota_counts(SHARES, total) if total else dict.fromkeys(SHARES, 0)
+    return quota_counts(shares, total) if total else dict.fromkeys(shares, 0)
 
 
 def mix_plan(synthetic_labels):
@@ -39,9 +39,9 @@ def chat_key(case):
     return digest([(speakers.setdefault(t["speaker"], len(speakers)), t["text"]) for t in turns])
 
 
-def seal_batch(sources, total, output):
-    assert sources.keys() == SHARES.keys() and type(total) is int and total > 0
-    quota = quotas(total)
+def seal_batch(sources, total, output, shares=SHARES):
+    assert sources.keys() == shares.keys() and type(total) is int and total > 0
+    quota = quotas(total, shares)
     assert not output.exists(), "Batch is already sealed"
     held_out_ids = set()
     held_out_chats = set()
@@ -123,10 +123,12 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output", type=Path)
     parser.add_argument("--quota", required=True, type=int, help="Total text labels in the batch")
-    parser.add_argument("sources", nargs=len(SHARES), metavar="NAME=PATH")
+    parser.add_argument("--mix", type=Path, help="Shares file to use instead of configs/mix.json")
+    parser.add_argument("sources", nargs="+", metavar="NAME=PATH")
     args = parser.parse_args()
     sources = {name: Path(path) for name, path in (entry.split("=", 1) for entry in args.sources)}
-    seal_batch(sources, args.quota, args.output)
+    shares = json.loads(args.mix.read_text(encoding="utf-8"))["shares"] if args.mix else SHARES
+    seal_batch(sources, args.quota, args.output, shares)
 
 
 if __name__ == "__main__":
