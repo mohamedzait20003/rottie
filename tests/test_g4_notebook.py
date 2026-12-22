@@ -14,6 +14,7 @@ import unittest
 from itertools import islice
 from pathlib import Path
 from threading import Timer
+from time import monotonic, sleep
 from types import ModuleType, SimpleNamespace
 from unittest.mock import patch
 from zipfile import ZipFile
@@ -103,7 +104,17 @@ def runtime(mode):
         if mode != "interrupt":
             assert session.cutoffs["review"] == 1, session.cutoffs
         if mode == "interrupt":
-            timer = Timer(0.12, lambda: os.kill(os.getpid(), signal.SIGINT))
+            before_run = signal.getsignal(signal.SIGINT)
+
+            def interrupt_run():
+                # Planning the stories can take seconds on a slow machine. Wait until the long run takes the signal.
+                deadline = monotonic() + 60
+                while signal.getsignal(signal.SIGINT) is before_run and monotonic() < deadline:
+                    sleep(.01)
+                sleep(.12)
+                os.kill(os.getpid(), signal.SIGINT)
+
+            timer = Timer(0, interrupt_run)
             timer.start()
         cell(6)
         if mode == "crash":
