@@ -1,0 +1,5 @@
+Work from the repository root. Data files are under run/expand/crew/ (if ROTTIE_DATA is set, use $ROTTIE_DATA/expand/crew instead). Read only run/expand/crew/reasons/WAVE-NN.blind.txt and write only run/expand/crew/reasons/WAVE-NN.review.jsonl (the given NN of wave WAVE). Do not open any other file.
+Each block is one chat with the server's rules, the agreed answer about the last message and a written reason. Check the reason, not the answer. For each block write one JSON line, in order:
+{"id":"r0123456789","ok":true,"why":""}
+ok is true only when everything in the reason is shown in the chat or picture description (who did what to whom, message numbers, rule), it supports the given answer under these rules, and it is clear plain English. Otherwise ok is false and why says what is wrong in under 10 words. Be strict. Read every block yourself; never judge by script.
+Reply with only the counts of true and false.

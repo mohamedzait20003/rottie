@@ -27,7 +27,9 @@ def batch_name(index):
 
 
 def full_size(family):
-    # Everyday stories have only an anchor.
+    # Everyday stories have only an anchor. A hand-written item keeps the versions the labeler agreed on.
+    if family.get("story_kind") == "authored_chat":
+        return len(family["cases"])
     return 1 if family.get("story_kind") == "everyday" else 4
 
 

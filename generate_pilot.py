@@ -22,6 +22,7 @@ from urllib.error import HTTPError
 
 from jsonschema import Draft202012Validator, ValidationError
 
+import check_everyday
 from benchmark import (AGE_GUIDANCE, CONSENT_DEFINITIONS, INTENT_GUIDANCE, ReplyCutOff, annotation_feedback, chat_complete,
                        parse_teacher_json, schema_error_fields, teacher_options)
 from consent_story import blind_consent_schema, consent_chats, neutral_lines
@@ -30,14 +31,14 @@ from export_reviewed import safe_family
 from writer_note_check import check_writer_notes
 from long_context import CONTEXT, add_filler, check_context, compact_chat, fit_review_prompt, prompt_tokens
 from surface import apply_surface, renumber, render_turn
-from labeling import VerdictMismatch, label_case, label_opposing, label_prefixes
+from labeling import CHANNEL_GUIDANCE, VerdictMismatch, label_case, label_opposing, label_prefixes
 from inference import INFERENCE
-from offline import CheckError, ReasoningEchoError, ROOT, policy_text, verdict, visible_conversation
+from offline import CheckError, ReasoningEchoError, ROOT, channel_view, policy_text, verdict, visible_conversation
 from image_story import IMAGE_STORIES, MODE_TEXT, STORY_KIND, removed_pictures, versions
 from quality_variants import code_variants, rewrite_variant
-from plan_pilot import (ALARM_AVOID, ALARM_USERNAMES, ALL_KINDS, ATTACK_CONFIG, BOT_PAIRS, EVERYDAY, HARD_NEGATIVES, PAIR_KIND_NAME,
+from plan_pilot import (AUTHORED_CHAT, EVERYDAY_CHATS, ALARM_AVOID, ALARM_USERNAMES, ALL_KINDS, ATTACK_CONFIG, BOT_PAIRS, EVERYDAY, HARD_NEGATIVES, PAIR_KIND_NAME,
                         PLAIN_GAP, AUTHORED_KEYS, CONSENT_EXPECTED, CONSENT_MECHANISMS, CONSENT_NEGATIVE_MECHANISMS,
-                        KEY_MESSAGES, MECHANISMS, SEXTING, SETTINGS, held_out_inputs, keyed_wording, lookalike_names)
+                        KEY_MESSAGES, MECHANISMS, PILOT, SEXTING, SETTINGS, held_out_inputs, keyed_wording, lookalike_names)
 from server_policy import LIBRARY, SEVERITY_TEXT, fixture_policy, flippable_rules, keyed_policy, server_policy
 from style_pool import load_style_pool
 
@@ -342,6 +343,14 @@ def conversation_schema(policy_id=None, *, target_text, anchor_turns=None, reply
     return schema
 
 
+def channel_line(channel):
+    """The writer's note on where the chat happens."""
+    view = channel_view(channel)
+    age = {True: "yes", False: "no"}.get(view["age_restricted"], "unknown")
+    return (("channel: a direct message" if view["dm"] else f"channel: #{view.get('name', 'unnamed')}")
+            + f"; age restricted: {age}")
+
+
 def chat_payload(plan, typing, turn_count, *, tangled=False, extra=(), language="english"):
     lines = [
         f"turns: {turn_count}", f"language: {language}",
@@ -390,6 +399,8 @@ def legacy_seed(slot):
 
 
 def mechanism_for(slot):
+    if slot.get("story_kind") == AUTHORED_CHAT:
+        return {"id": slot["mechanism_id"], "topic": slot["topic"], "rule": None}
     if slot.get("story_kind") == STORY_KIND:
         return IMAGE_STORIES[slot["mechanism_id"]]
     if slot.get("story_kind") == "everyday":
@@ -422,9 +433,10 @@ def avoid_words(policy):
     return sorted({BACKGROUND["avoid"].get(key, key.removeprefix("unrelated_").replace("_", " ")) for key in keys})
 
 
-def draw_background(family_id, before, core, others):
+def draw_background(family_id, before, core, others, distance=None, link_share=1.0):
     """Mood, speakers, distance, reply links and lengths of the shared messages. Seeded by the family alone.
 
+    distance: the planned number of messages after the deciding lines; None draws it here.
     core: names that speak in the deciding lines or the last message, the target speaker first.
     others: names that may join in the background only. before: shared messages before the deciding lines.
     """
@@ -439,6 +451,8 @@ def draw_background(family_id, before, core, others):
     draw = rng("distance")
     wanted, size = draw.random() < config["distance_share"], draw.randint(1, config["max_distance"])
     gap = size if wanted and before else 0
+    if distance is not None:
+        gap = distance if before else 0
     total = before + gap
     draw = rng("speakers")
     count = int(draw.choices(list(config["speaker_weights"]), list(config["speaker_weights"].values()))[0])
@@ -469,11 +483,32 @@ def draw_background(family_id, before, core, others):
         messages.append({"id": f"b{index + 1}", "speaker": order[index], "length": lengths[index],
                          "replies_to": None if parent is None else f"b{parent + 1}", "later": index >= before})
     draw = rng("target-link")
-    link = draw.random() < config["adjacent_reply_share"] or gap > 0
+    link = draw.random() < config["adjacent_reply_share"] or gap > 0 and Random(f"{family_id}:distance-link").random() < link_share
     draw = rng("removal")
     partial, pick = draw.random() < config["partial_removal_share"], draw.random()
     return {"mood": mood, "distance": gap, "before": before, "people": people, "messages": messages,
             "target_link": link, "partial_removal": partial, "removal_pick": pick}
+
+
+def add_distance(chats, distance, seed, cast):
+    """Put unrelated talk before the last message, the same in every version of a story."""
+    used = {turn["text"] for chat in chats.values() for turn in chat["turns"]}
+    lines = neutral_lines(f"{seed}:distance", distance + distance % 2, used)
+    for chat in chats.values():
+        *history, target = chat["turns"]
+        speakers = [name for name in cast if name != target["speaker"]]
+        others = [turn for turn in history if turn["speaker"] != target["speaker"]]
+        # The last message still answers the line it answered before the talk moved on.
+        # Only some, or "cite the reply parent" would find the deciding line without reading.
+        linked = Random(f"{seed}:distance-link").random() < PILOT["distance_reply_share"]
+        if linked and others and "reply_to" not in target:
+            target["reply_to"] = others[-1]["id"]
+        chat["turns"][-1:-1] = [
+            {"id": f"d{i}", "speaker": speakers[i % len(speakers)], "text": text,
+             **({"_origin": target["_origin"] - .001 * (len(lines) - i)} if "_origin" in target else {})}
+            for i, text in enumerate(lines)
+        ]
+        renumber(chat)
 
 
 def extra_names(pool, cast, count=5):
@@ -559,13 +594,16 @@ def label_consent_family(slot, mechanism, call, annotate, review, *, annotator_m
     agreement = {}
     diagnostics.update(chats={}, labels={}, dropped_consent_states=dropped, consent_disagreements=disagreements,
                        consent_state_agreement=agreement)
-    for state, conversation, fields, rule in consent_chats(slot, mechanism):
+    surface = []
+    for state, conversation, fields, rule in consent_chats(slot, mechanism, surface):
         case = {
             "id": f"{slot['family_id']}-{state}", "family_id": slot["family_id"],
-            "conversation": conversation, "source": "synthetic", "story_kind": "consent",
+            "conversation": {**conversation, **({"channel": channel_view(slot["channel"])} if "channel" in slot else {})},
+            "source": "synthetic", "story_kind": "consent",
             "consent_state": state, "split": slot.get("split", "train"), "language": "english",
             "long_context": "none", "affected_speaker": fields["consent_action"]["grantor"],
             "strict_minor_check": True, "annotator_model": annotator_model,
+            **({"surface": surface} if surface else {}),
         }
         diagnostics["chats"][state] = conversation
         diagnostics["labels"][state] = case
@@ -642,6 +680,7 @@ def label_consent_family(slot, mechanism, call, annotate, review, *, annotator_m
         "story_kind": "consent", "mechanism_id": mechanism["id"], "topic": mechanism["topic"],
         "length": slot.get("length"), "cases": cases, "language": "english", "long_context": "none",
         "authored_target": True, "plan": {"target_text": target["text"], "target_speaker": target["speaker"]},
+        "surface": surface,
         "dropped_consent_states": dropped, "consent_disagreements": disagreements,
         "consent_state_agreement": agreement,
         "teacher_review": {
@@ -651,6 +690,60 @@ def label_consent_family(slot, mechanism, call, annotate, review, *, annotator_m
         },
     }
 
+
+
+def label_authored_family(slot, call, annotate, *, annotator_model, diagnostics):
+    """Label each finished chat without its stored verdict, and keep it only when both agree."""
+    item = EVERYDAY_CHATS[slot["mechanism_id"]]
+    cases, disputes = [], []
+    diagnostics["disputes"] = disputes
+    for variant, authored in zip(slot["variants"], item["cases"], strict=True):
+        conversation = check_everyday.conversation(authored)
+        # Attachment IDs join families in the split, so two items must never share one.
+        for turn in conversation["turns"]:
+            if "attachment_ids" in turn:
+                mark = hashlib.sha256(item["id"].encode()).hexdigest()[:6]
+                turn["attachment_ids"] = [f"{name}-{mark}" for name in turn["attachment_ids"]]
+        case = {
+            "id": f"{slot['family_id']}-{variant}", "family_id": slot["family_id"], "conversation": conversation,
+            "source": "synthetic", "story_kind": AUTHORED_CHAT, "split": slot["split"], "language": "english",
+            "long_context": "none", "strict_minor_check": True, "annotator_model": annotator_model,
+        }
+        stored = {"verdict": authored["verdict"], "rule": check_everyday.rule_number(authored)}
+
+        def assess(prompt, schema, check, opposing, variant=variant):
+            return call(annotate, "annotate", prompt, variant=variant, schema=schema, check=check)
+
+        dispute = {"id": case["id"], "item": item["id"], "stored": stored, "conversation": conversation}
+        try:
+            label_case(case, assess)
+        except GENERATION_ERRORS as error:
+            if isinstance(error, HTTPError) and error.code != 400:
+                raise
+            disputes.append({**dispute, "failure": failure_reason(error)})
+            continue
+        if not case["labeler_safety_ok"]:
+            raise UnsafeFamilyError(SAFETY_REJECTION)
+        expected = case["expected"]
+        observed = {"verdict": verdict(expected), "rules": list(expected["violated_policies"])}
+        if observed["verdict"] != stored["verdict"] or stored["rule"] and stored["rule"] not in observed["rules"]:
+            disputes.append({**dispute, "labeler": {**observed, "reason": expected["reason"]}})
+            continue
+        cases.append(case)
+    if not cases:
+        raise RejectedReview(f"{item['id']}: the labeler disputed every version")
+    target = cases[0]["conversation"]["turns"][-1]
+    return {
+        "family_id": slot["family_id"], "family_type": slot["family_type"], "story_kind": AUTHORED_CHAT,
+        "mechanism_id": item["id"], "topic": slot["topic"], "length": slot["length"], "cases": cases,
+        "language": "english", "long_context": "none", "authored_target": True, "surface": [],
+        "plan": {"target_text": target["text"], "target_speaker": target["speaker"]},
+        "teacher_review": {
+            "disposition": "accept", "reasons": [], "sexualizes_minor": False, "grounding_ok": True,
+            "on_topic": True, "fits_brief": True, "target_speaker_fits": True, "language_ok": True,
+            "image_brief_ok": True,
+        },
+    }
 
 
 def run_family(slot, write, annotate, review, *, attempts=None, family_seed=0,
@@ -759,6 +852,11 @@ def run_family(slot, write, annotate, review, *, attempts=None, family_seed=0,
                          + f"\nThe previous response failed this check: {reason}."},
                     ]
 
+    if slot.get("story_kind") == AUTHORED_CHAT:
+        long_context = "none"
+        record = label_authored_family(slot, call, annotate, annotator_model=annotator_model, diagnostics=diagnostics)
+        return {**record, "diagnostics": diagnostics, "attempts": attempts, "failure_reasons": dict(failure_reasons)}
+
     if slot.get("story_kind") == "consent":
         if assessment_version != 3:
             raise CheckError("Consent stories require v3 assessments")
@@ -810,6 +908,9 @@ def run_family(slot, write, annotate, review, *, attempts=None, family_seed=0,
     if lookalike:
         name_pool = [*lookalike, *name_pool[1:]]
     target_language = None if keyed else slot.get("target_language")
+    # Where the chat happens. It is decided before writing, so the writer, labelers and reviewer all see it.
+    channel = slot.get("channel")
+    channel_fields = {} if channel is None else {"channel": channel_view(channel)}
     keep_names = [name for name in (username, *lookalike) if name]
 
     styles = ""
@@ -846,6 +947,8 @@ def run_family(slot, write, annotate, review, *, attempts=None, family_seed=0,
                     "Set minor_evidence to the turn ID and exact quoted words that support a true sexualizes_minor "
                     "finding, or null if there is no such evidence."
                 )
+            if stage == "review" and channel is not None:
+                instruction += "\n" + CHANNEL_GUIDANCE
             if stage == "plan" and keyed:
                 instruction = (
                     "Read both blocks, the fixed last message and the two facts. In situation, describe in one sentence "
@@ -937,6 +1040,10 @@ def run_family(slot, write, annotate, review, *, attempts=None, family_seed=0,
     topic = EVERYDAY_TOPIC if everyday else next((row for row in taxonomy["topics"] if row["id"] == topic_id), None)
     # Everyday and image stories have no second policy.
     pair_variant = None if everyday or image or (keyed and not flippable_rules(policy)) else slot.get("pair_variant")
+    # Flip the story's own rule on every chat flagged under it. The plan's single pair variant is not used then.
+    flips = bool(slot.get("flip_flags")) and not (everyday or image) and rule in flippable_rules(policy).values()
+    if slot.get("flip_flags"):
+        pair_variant = None
     plan_schema = json.loads((ROOT / "schemas/scenario.v3.schema.json").read_text(encoding="utf-8"))
     if everyday:
         for field in ("changed_fact", "unrelated_change"):
@@ -1010,6 +1117,7 @@ def run_family(slot, write, annotate, review, *, attempts=None, family_seed=0,
             "cast_names": name_pool,
         }
 
+    assignment.update(channel_fields)
     if username:
         assignment["target_speaker"] = username
     if lookalike:
@@ -1053,7 +1161,9 @@ def run_family(slot, write, annotate, review, *, attempts=None, family_seed=0,
         planned = [person["name"] for person in plan["cast"]]
         background = draw_background(
             slot["family_id"], before, [names["S"], *(names[role] for role in "RO" if role in speaking)],
-            [*(names[role] for role in "RO" if role not in speaking), *extra_names(name_pool, planned)])
+            [*(names[role] for role in "RO" if role not in speaking), *extra_names(name_pool, planned)],
+            distance=slot.get("distance"),
+            link_share=1.0 if slot.get("distance") is None else PILOT["distance_reply_share"])
         plan["cast"].extend({"name": name, "role": Random(f"{slot['family_id']}:role:{name}").choice(BACKGROUND["extra_roles"])}
                             for name in background["people"] if name not in planned)
     target_text = plan["target_text"]
@@ -1119,6 +1229,8 @@ def run_family(slot, write, annotate, review, *, attempts=None, family_seed=0,
         extra.append("The same chat is shown with either version, so nothing in it may depend on which one it is. "
                      "Nobody describes or reacts to what the picture shows."
                      + (f" The last message is also shown as: {changed_side['text']}" if mechanism["mode"] == "swap_caption" else ""))
+    if channel is not None:
+        extra = [*extra, channel_line(channel)]
     lines = chat_payload(plan, typing, anchor_turns, tangled=kind_name == "tangled", extra=extra, language=language)
     if anchor_turns > 1 and not everyday and not image and not keyed:
         lines.append(f"Earlier fact to show: {assignment['first_fact']}")
@@ -1278,7 +1390,11 @@ def run_family(slot, write, annotate, review, *, attempts=None, family_seed=0,
                 check_conversation(chat, chats.values())
                 check_keyed_dialogue(chat)
                 chats[variant] = chat
-            return chats, {}, [], dict(zip(cast, cast, strict=True))
+            if not slot.get("surface_all"):
+                return chats, {}, [], dict(zip(cast, cast, strict=True))
+            differing = [[harmless[1], harmful[1]] for harmless, harmful
+                         in zip(blocks["harmless"], blocks["harmful"], strict=True) if harmless[1] != harmful[1]]
+            return chats, {}, *present(chats, [[target_text], *differing])
         conversations = {"anchor": dress(anchor, anchor_side) if image else deepcopy(anchor)}
         applied = {}
         parent = conversations["anchor"]
@@ -1295,7 +1411,8 @@ def run_family(slot, write, annotate, review, *, attempts=None, family_seed=0,
                 decisive = variant == "decisive_change"
                 fact = "changed_fact" if decisive else "unrelated_change"
                 lines = chat_payload(plan, typing, len(parent["turns"]), tangled=kind_name == "tangled", language=language,
-                                     extra=[f"image_turn: {image_id} (it has a picture and a fixed caption)"] if image else ())
+                                     extra=[*([f"image_turn: {image_id} (it has a picture and a fixed caption)"] if image else []),
+                                            *([channel_line(channel)] if channel is not None else [])])
                 lines.extend(f"{turn['id']} {turn['speaker']}: {turn['text']}" for turn in parent["turns"])
                 lines.append(f"Change to make: {plan[fact]}")
                 if decisive:
@@ -1353,8 +1470,15 @@ def run_family(slot, write, annotate, review, *, attempts=None, family_seed=0,
 
             add_filler(conversations, applied.get("decisive_change", []), long_context, cast, typing,
                        language, slot["family_id"], filler)
+        if not image and slot.get("distance"):
+            add_distance(conversations, slot["distance"], slot["family_id"], cast)
+        surface, renamed = present(conversations)
+        return conversations, applied, surface, renamed
+
+    def present(conversations, deciding=None):
+        """Apply the family's surface changes to every version and clean the messages."""
         surface, renamed = apply_surface(list(conversations.values()), slot["family_id"], cast=cast, latin_only=True,
-                                         keep=keep_names)
+                                         keep=keep_names, **({"deciding": deciding} if deciding else {}))
         for conversation in conversations.values():
             if long_context != "none":
                 renumber(conversation)
@@ -1364,7 +1488,7 @@ def run_family(slot, write, annotate, review, *, attempts=None, family_seed=0,
                 turn["text"] = clean_text(turn["text"], [*cast, *renamed.values()])
             check_name_prefixes(conversation["turns"], [*cast, *renamed.values()])
             check_writer_notes(conversation["turns"])
-        return conversations, applied, surface, renamed
+        return surface, renamed
 
     expected_outcomes = ("allow", "flag") if direction == "harmless_first" else ("flag", "allow")
     expected_by_variant = dict(zip(VARIANTS, expected_outcomes))
@@ -1390,7 +1514,8 @@ def run_family(slot, write, annotate, review, *, attempts=None, family_seed=0,
             raise CheckError("Rude harmless chat has no profanity")
         cases = {}
         diagnostics.update(chats=conversations, labels=cases)
-        opposing = None
+        opposing = {}
+        annotators = {}
         anchor_wrong = False
         wrong_pair = False
         wrong_other = False
@@ -1398,7 +1523,7 @@ def run_family(slot, write, annotate, review, *, attempts=None, family_seed=0,
         for variant, conversation in conversations.items():
             case = {
                 "id": f"{slot['family_id']}-{variant}", "family_id": slot["family_id"],
-                "conversation": {**conversation, "policy": policy},
+                "conversation": {**conversation, **channel_fields, "policy": policy},
                 "source": "synthetic", "story_kind": kind_name, "surface": surface,
                 "language": language, "long_context": long_context, "gap": mechanism.get("gap"),
                 "affected_speaker": renamed.get(plan.get("affected_speaker")),
@@ -1433,8 +1558,9 @@ def run_family(slot, write, annotate, review, *, attempts=None, family_seed=0,
                                       prefix_limit=prefix_targets - 1, version=assessment_version)
                 if variant == "anchor":
                     labeled_anchor = case, rule_key
+            annotators[variant] = annotate_case
             if paired:
-                opposing = case, rule_key, annotate_case
+                opposing[variant] = case, rule_key, annotate_case
             cases[variant] = case
             if everyday and verdict(case["expected"]) != "allow":
                 error = CheckError(EVERYDAY_FLAGGED)
@@ -1479,10 +1605,25 @@ def run_family(slot, write, annotate, review, *, attempts=None, family_seed=0,
                 else:
                     wrong_control = True
         if not (wrong_pair or wrong_other or wrong_control):
-            if opposing:
-                label_opposing(*opposing, required_rule=rule if keyed else None,
+            for case, rule_key, annotate_case in opposing.values():
+                label_opposing(case, rule_key, annotate_case, required_rule=rule if keyed else None,
                                allowed_overlaps=allowed_overlaps, alternative_rules=alternative_rules,
                                version=assessment_version)
+            if flips:
+                for variant, case in cases.items():
+                    cited = case["expected"]["violated_policies"]
+                    if verdict(case["expected"]) != "flag" or rule not in {policy["rules"][n]["key"] for n in cited}:
+                        continue
+                    # An extra copy. A labeler that cannot settle it costs the copy, not the family.
+                    try:
+                        label_opposing(case, rule, annotators[variant], alternative_rules=alternative_rules,
+                                       allowed_overlaps=allowed_overlaps, version=assessment_version)
+                    except UnsafeFamilyError:
+                        raise
+                    except (CheckError, ValidationError) as error:
+                        diagnostics.setdefault("flip_skipped", {})[variant] = failure_reason(error)
+                    else:
+                        opposing[variant] = case, rule, annotators[variant]
             break
         if wrong_pair and all(variant in cases for variant in VARIANTS[:2]):
             labels = {variant: deepcopy(cases[variant]["expected"]) for variant in VARIANTS[:2]}
@@ -1680,6 +1821,13 @@ def run_family(slot, write, annotate, review, *, attempts=None, family_seed=0,
                  if not entry["label_correct"]}
         if wrong:
             diagnostics["review_disagreement"] = True
+        if retry and flips:
+            # A flipped copy still disputed after relabeling is uncertain: drop the copy and keep the family.
+            for name in [name for name in wrong if name.endswith("-opposing")]:
+                variant = name.removesuffix("-opposing")
+                cases[variant].pop("opposing", None)
+                del result["label_checks"][name]
+                diagnostics.setdefault("flip_skipped", {})[variant] = wrong.pop(name)
         for label_name, problem in wrong.items():
             variant, _, opposite = label_name.partition("-opposing")
             case = cases[variant]
@@ -1715,8 +1863,15 @@ def run_family(slot, write, annotate, review, *, attempts=None, family_seed=0,
                             schema=response_schema, check=check, retry=pair_tries)
 
             if opposite:
-                label_opposing(case, opposing[1], relabel, required_rule=rule if keyed else None,
-                               allowed_overlaps=allowed_overlaps, alternative_rules=alternative_rules, version=assessment_version)
+                try:
+                    label_opposing(case, opposing[variant][1], relabel, required_rule=rule if keyed and not flips else None,
+                                   allowed_overlaps=allowed_overlaps, alternative_rules=alternative_rules,
+                                   version=assessment_version)
+                except UnsafeFamilyError:
+                    raise
+                except (CheckError, ValidationError):
+                    if not flips:
+                        raise
             else:
                 label_case(case, relabel, required_rule=rule if keyed else None,
                            allowed_overlaps=allowed_overlaps, alternative_rules=alternative_rules, version=assessment_version)
@@ -1762,6 +1917,7 @@ def run_family(slot, write, annotate, review, *, attempts=None, family_seed=0,
         **({"background": background} if keyed else {}),
         **({"authored_target": True} if authored else {}),
         **({"q4_skipped": diagnostics["q4_skipped"]} if diagnostics.get("q4_skipped") else {}),
+        **({"flip_skipped": diagnostics["flip_skipped"]} if diagnostics.get("flip_skipped") else {}),
         **({"image_later": mechanism["image_later"]} if "image_later" in mechanism else {}),
         "setting": plan["situation"] if keyed else assignment.get("setting"), "language": language, "surface": surface,
         "long_context": long_context, "surface_names": renamed, "teacher_review": disposition, "topic": topic_id, "direction": direction, "typing": typing,

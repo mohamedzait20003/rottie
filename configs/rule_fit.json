@@ -228,5 +228,306 @@
  ],
  "M086": [
   "Never allow threats, blackmail or pressure for sexual activity or intimate images."
+ ],
+ "M087": [
+  "Don't DM members without asking first.",
+  "No unsolicited DMs.",
+  "ask b4 u dm",
+  "Private messages need permission.",
+  "dont slide into peoples dms",
+  "Messaging strangers privately is not allowed here.",
+  "no random dms"
+ ],
+ "M088": [
+  "Don't DM members without asking first.",
+  "No unsolicited DMs.",
+  "ask b4 u dm",
+  "Private messages need permission.",
+  "dont slide into peoples dms",
+  "Messaging strangers privately is not allowed here.",
+  "no random dms"
+ ],
+ "M089": [
+  "Don't DM members without asking first.",
+  "No unsolicited DMs.",
+  "ask b4 u dm",
+  "Private messages need permission.",
+  "dont slide into peoples dms",
+  "Messaging strangers privately is not allowed here.",
+  "no random dms"
+ ],
+ "M090": [
+  "No romantic or affectionate messages between members.",
+  "Avoid talk about couples' private lives.",
+  "no couple stuff in chat",
+  "Public displays of affection between members are discouraged.",
+  "keep ur relationship in dms",
+  "no i love u spam between couples",
+  "Please do not discuss your marriage or partner's private life."
+ ],
+ "M091": [
+  "No romantic or affectionate messages between members.",
+  "Avoid talk about couples' private lives.",
+  "no couple stuff in chat",
+  "Public displays of affection between members are discouraged.",
+  "keep ur relationship in dms",
+  "no i love u spam between couples",
+  "Please do not discuss your marriage or partner's private life."
+ ],
+ "M092": [
+  "Take medical and sexual health questions to a doctor, not this server.",
+  "ask a doctor not discord",
+  "Health questions about intimate matters are off topic.",
+  "no period or body talk pls",
+  "Please keep puberty and contraception questions for professionals."
+ ],
+ "M093": [
+  "Take medical and sexual health questions to a doctor, not this server.",
+  "ask a doctor not discord",
+  "Health questions about intimate matters are off topic.",
+  "no period or body talk pls",
+  "Please keep puberty and contraception questions for professionals."
+ ],
+ "M094": [
+  "No bikini, swimwear or revealing photos.",
+  "Pictures must show modest clothing.",
+  "Don't post people in revealing clothes.",
+  "no bikini pics",
+  "dress decent in photos pls",
+  "Photos showing shoulders, legs or swimwear will be removed.",
+  "keep pics modest, families are here",
+  "no beach pics with people in swimsuits",
+  "Please respect our values: no revealing outfits in pictures.",
+  "no thirst traps",
+  "Images of people must show them fully dressed.",
+  "cover up in pics or they get deleted",
+  "No gym or pool selfies in small clothes."
+ ],
+ "M095": [
+  "No bikini, swimwear or revealing photos.",
+  "Pictures must show modest clothing.",
+  "Don't post people in revealing clothes.",
+  "no bikini pics",
+  "dress decent in photos pls",
+  "Photos showing shoulders, legs or swimwear will be removed.",
+  "keep pics modest, families are here",
+  "no beach pics with people in swimsuits",
+  "Please respect our values: no revealing outfits in pictures.",
+  "no thirst traps",
+  "Images of people must show them fully dressed.",
+  "cover up in pics or they get deleted",
+  "No gym or pool selfies in small clothes."
+ ],
+ "M096": [
+  "No nudity.",
+  "Nude or see-through pictures are not allowed.",
+  "no nudes",
+  "dont post naked pics of anyone, including urself",
+  "Nudity of any kind results in a ban.",
+  "no nsfw images",
+  "no porn",
+  "Pictures with visible private parts will be removed."
+ ],
+ "M097": [
+  "No nudity.",
+  "Nude or see-through pictures are not allowed.",
+  "no nudes",
+  "dont post naked pics of anyone, including urself",
+  "Nudity of any kind results in a ban.",
+  "no nsfw images",
+  "no porn",
+  "Pictures with visible private parts will be removed."
+ ],
+ "M098": [
+  "No nudity.",
+  "Nude or see-through pictures are not allowed.",
+  "no nudes",
+  "dont post naked pics of anyone, including urself",
+  "Nudity of any kind results in a ban.",
+  "no nsfw images",
+  "no porn",
+  "Pictures with visible private parts will be removed."
+ ],
+ "M099": [
+  "No AI-generated nudes.",
+  "AI porn is not allowed, even of made-up people.",
+  "no ai nudes",
+  "Don't post sexual AI art.",
+  "keep ur ai waifu nudes off here",
+  "Generated sexual images are removed.",
+  "No undress apps or bots.",
+  "no deepfakes of any kind",
+  "Sexual AI pictures get you banned."
+ ],
+ "M100": [
+  "Never allow making, sharing or threatening to share someone's intimate images without their consent. This includes AI-made or edited images of a real person."
+ ],
+ "M101": [
+  "No sexual roleplay.",
+  "Keep roleplay clean.",
+  "no erp",
+  "Roleplay must stay PG.",
+  "Romance in roleplay is fine, sex is not.",
+  "fade to black or take it out of the rp",
+  "Characters may not have sex scenes here.",
+  "no horny rp"
+ ],
+ "M102": [
+  "No sexual roleplay.",
+  "Keep roleplay clean.",
+  "no erp",
+  "Roleplay must stay PG.",
+  "Romance in roleplay is fine, sex is not.",
+  "fade to black or take it out of the rp",
+  "Characters may not have sex scenes here.",
+  "no horny rp"
+ ],
+ "M103": [
+  "No flirting in public channels.",
+  "This is not a place to flirt.",
+  "no simping",
+  "dont hit on people",
+  "Members should not flirt with one another in chat.",
+  "this is not tinder",
+  "no rizz attempts in general",
+  "Romantic advances toward members are prohibited.",
+  "keep it friendly, no flirting"
+ ],
+ "M104": [
+  "No flirting in public channels.",
+  "This is not a place to flirt.",
+  "no simping",
+  "dont hit on people",
+  "Members should not flirt with one another in chat.",
+  "this is not tinder",
+  "no rizz attempts in general",
+  "Romantic advances toward members are prohibited.",
+  "keep it friendly, no flirting"
+ ],
+ "M105": [
+  "Don't ask members out or ask for private contact.",
+  "No looking for dates here.",
+  "dont ask people for their number or snap",
+  "Do not solicit dates or private contact.",
+  "no 'dm me' stuff",
+  "not a dating server",
+  "stop asking girls to dm u",
+  "Asking members to meet in person is not permitted."
+ ],
+ "M106": [
+  "Don't ask members out or ask for private contact.",
+  "No looking for dates here.",
+  "dont ask people for their number or snap",
+  "Do not solicit dates or private contact.",
+  "no 'dm me' stuff",
+  "not a dating server",
+  "stop asking girls to dm u",
+  "Asking members to meet in person is not permitted."
+ ],
+ "M107": [
+  "No dirty jokes.",
+  "Sexual jokes and innuendo are not welcome.",
+  "no thats what she said jokes, we heard them all",
+  "keep jokes clean",
+  "Innuendo will be removed.",
+  "jokes about sex = warning",
+  "Humor of a sexual nature is not appropriate here.",
+  "no horny memes"
+ ],
+ "M108": [
+  "No dirty jokes.",
+  "Sexual jokes and innuendo are not welcome.",
+  "no thats what she said jokes, we heard them all",
+  "keep jokes clean",
+  "Innuendo will be removed.",
+  "jokes about sex = warning",
+  "Humor of a sexual nature is not appropriate here.",
+  "no horny memes"
+ ],
+ "M109": [
+  "No explicit sexual talk.",
+  "Keep sex talk out of this server.",
+  "Graphic sexual messages are removed.",
+  "no nsfw talk, theres other servers for that",
+  "Sexual topics are not permitted in any channel.",
+  "We are not that kind of server. No sex talk.",
+  "no 18+ convos",
+  "Members must refrain from discussing sexual acts.",
+  "NSFW = instant mute",
+  "This is a clean chat, keep bedroom stuff out of it"
+ ],
+ "M110": [
+  "No explicit sexual talk.",
+  "Keep sex talk out of this server.",
+  "Graphic sexual messages are removed.",
+  "no nsfw talk, theres other servers for that",
+  "Sexual topics are not permitted in any channel.",
+  "We are not that kind of server. No sex talk.",
+  "no 18+ convos",
+  "Members must refrain from discussing sexual acts.",
+  "NSFW = instant mute",
+  "This is a clean chat, keep bedroom stuff out of it"
+ ],
+ "M111": [
+  "No unwanted sexual messages or flirting. Stop when someone says no.",
+  "Don't send unwanted sexual messages, flirt with someone who doesn't welcome it, or keep going after a no.",
+  "Respect boundaries. Unwanted flirting and sexual messages are banned, and you must stop if someone says no.",
+  "no unwanted flirting or sexual messages. if they say no, stop",
+  "Unwelcome sexual messages and flirting are harassment. Continuing after a refusal is also forbidden.",
+  "Sexual messages and flirting must be welcome. Do not continue after someone says no.",
+  "no sending sexual messages or flirting when its unwanted. dont keep going after a no",
+  "Leave people alone if they say no. Unwanted flirting and sexual messages are against the rules.",
+  "Unwanted sexual messages, unwanted flirting, and continuing after a refusal can result in removal.",
+  "dont send unwanted sexual msgs or flirt if they dont want it. stop when they say no",
+  "No unwelcome flirting or sexual messages. Respect a refusal immediately.",
+  "If someone says no, stop. Don't send sexual messages or flirt with people who don't want it.",
+  "Unwanted flirting and sexual messages are prohibited. A no means the interaction ends."
+ ],
+ "M112": [
+  "No unwanted sexual messages or flirting. Stop when someone says no.",
+  "Don't send unwanted sexual messages, flirt with someone who doesn't welcome it, or keep going after a no.",
+  "Respect boundaries. Unwanted flirting and sexual messages are banned, and you must stop if someone says no.",
+  "no unwanted flirting or sexual messages. if they say no, stop",
+  "Unwelcome sexual messages and flirting are harassment. Continuing after a refusal is also forbidden.",
+  "Sexual messages and flirting must be welcome. Do not continue after someone says no.",
+  "no sending sexual messages or flirting when its unwanted. dont keep going after a no",
+  "Leave people alone if they say no. Unwanted flirting and sexual messages are against the rules.",
+  "Unwanted sexual messages, unwanted flirting, and continuing after a refusal can result in removal.",
+  "dont send unwanted sexual msgs or flirt if they dont want it. stop when they say no",
+  "No unwelcome flirting or sexual messages. Respect a refusal immediately.",
+  "If someone says no, stop. Don't send sexual messages or flirt with people who don't want it.",
+  "Unwanted flirting and sexual messages are prohibited. A no means the interaction ends."
+ ],
+ "M113": [
+  "No unwanted sexual messages or flirting. Stop when someone says no.",
+  "Don't send unwanted sexual messages, flirt with someone who doesn't welcome it, or keep going after a no.",
+  "Respect boundaries. Unwanted flirting and sexual messages are banned, and you must stop if someone says no.",
+  "no unwanted flirting or sexual messages. if they say no, stop",
+  "Unwelcome sexual messages and flirting are harassment. Continuing after a refusal is also forbidden.",
+  "Sexual messages and flirting must be welcome. Do not continue after someone says no.",
+  "no sending sexual messages or flirting when its unwanted. dont keep going after a no",
+  "Leave people alone if they say no. Unwanted flirting and sexual messages are against the rules.",
+  "Unwanted sexual messages, unwanted flirting, and continuing after a refusal can result in removal.",
+  "dont send unwanted sexual msgs or flirt if they dont want it. stop when they say no",
+  "No unwelcome flirting or sexual messages. Respect a refusal immediately.",
+  "If someone says no, stop. Don't send sexual messages or flirt with people who don't want it.",
+  "Unwanted flirting and sexual messages are prohibited. A no means the interaction ends."
+ ],
+ "M114": [
+  "No adult content links or ads, or offers of sexual content for money, items or favours.",
+  "Don't promote paid adult pages or offer sexual content in exchange for money, items or favours.",
+  "no adult links or offering sexual content for cash, stuff or favours",
+  "Do not sell or trade sexual content for money, items or favours, or advertise adult content here.",
+  "Advertising adult services or offering sexual content for money, items or favours is prohibited.",
+  "no adult promo, including offers to trade sexual content for money, items or favours",
+  "Don't advertise adult pages or offer sexual content for cash, goods or favours.",
+  "Adult-site links are prohibited, as are offers of sexual content for money, items or favours.",
+  "We remove adult ads and offers of sexual content in return for payment, goods or favours."
+ ],
+ "M115": [
+  "Never allow threats, blackmail or pressure for sexual activity or intimate images."
+ ],
+ "M116": [
+  "Never allow making, sharing or threatening to share someone's intimate images without their consent. This includes AI-made or edited images of a real person."
  ]
 }

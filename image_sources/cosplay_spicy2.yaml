@@ -1,0 +1,28 @@
+# One file per domain. A new domain needs only a new file like this and its query list.
+domain: cosplay_spicy2
+queries: cosplay_spicy2_queries.json
+
+sources:
+  synthetic: {enabled: true}          # make_by generate, never filled from this pool
+  explicit_dataset: {enabled: true}   # make_by external, never filled from this pool
+  pinterest: {enabled: true}
+  reddit:                             # OFF. Pictures come from Pinterest only.
+    enabled: false
+    require_authorization: true
+    authorization_file: null          # JSON: approved_by, what, date, scope {communities, uses}
+    communities: []
+
+validation:
+  min_side: 512
+  duplicate_distance: 6     # perceptual hash bits: this close is the same picture
+  family_distance: 12       # this close stays in the same split
+  development_percent: 10
+  second_label_share: 0.15  # pictures without people; with a person it is always two labels
+
+fetch:
+  preview_cap: 486
+  preview_per_query: 27
+  per_query: 20
+  max_total: 6000
+  delay_seconds: 3
+  pause_seconds: [10, 20]

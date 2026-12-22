@@ -491,6 +491,247 @@
     "swimwear",
     "flirting"
    ]
+  },
+  "M087": {
+   "keys": [
+    "flirting",
+    "affection",
+    "sexual_jokes"
+   ]
+  },
+  "M088": {
+   "keys": [
+    "flirting",
+    "affection",
+    "sexual_jokes"
+   ]
+  },
+  "M089": {
+   "keys": [
+    "flirting",
+    "affection",
+    "sexual_jokes",
+    "dating_requests"
+   ]
+  },
+  "M090": {
+   "keys": [
+    "flirting",
+    "dating_requests",
+    "harassment"
+   ]
+  },
+  "M091": {
+   "keys": [
+    "flirting",
+    "dating_requests",
+    "harassment",
+    "explicit_talk"
+   ]
+  },
+  "M092": {
+   "keys": [
+    "sexual_jokes",
+    "explicit_talk",
+    "flirting"
+   ]
+  },
+  "M093": {
+   "keys": [
+    "sexual_jokes",
+    "explicit_talk",
+    "flirting"
+   ]
+  },
+  "M094": {
+   "keys": [
+    "nudity",
+    "flirting",
+    "sexual_jokes",
+    "harassment"
+   ]
+  },
+  "M095": {
+   "keys": [
+    "nudity",
+    "flirting",
+    "sexual_jokes",
+    "harassment"
+   ]
+  },
+  "M096": {
+   "keys": [
+    "explicit_talk",
+    "flirting",
+    "sexual_jokes",
+    "swimwear"
+   ]
+  },
+  "M097": {
+   "keys": [
+    "explicit_talk",
+    "flirting",
+    "sexual_jokes",
+    "swimwear"
+   ]
+  },
+  "M098": {
+   "keys": [
+    "explicit_talk",
+    "flirting",
+    "sexual_jokes"
+   ]
+  },
+  "M099": {
+   "keys": [
+    "nudity",
+    "explicit_talk",
+    "sexual_jokes",
+    "flirting"
+   ]
+  },
+  "M100": {
+   "keys": [
+    "flirting",
+    "sexual_jokes",
+    "explicit_talk",
+    "harassment"
+   ]
+  },
+  "M101": {
+   "keys": [
+    "sexual_jokes",
+    "flirting",
+    "unasked_dms"
+   ]
+  },
+  "M102": {
+   "keys": [
+    "sexual_jokes",
+    "flirting",
+    "unasked_dms"
+   ]
+  },
+  "M103": {
+   "keys": [
+    "dating_requests",
+    "affection",
+    "sexual_jokes",
+    "harassment",
+    "nudity"
+   ]
+  },
+  "M104": {
+   "keys": [
+    "dating_requests",
+    "affection",
+    "harassment",
+    "sexual_jokes"
+   ]
+  },
+  "M105": {
+   "keys": [
+    "flirting",
+    "affection",
+    "sexual_jokes",
+    "harassment"
+   ]
+  },
+  "M106": {
+   "keys": [
+    "flirting",
+    "affection",
+    "sexual_jokes",
+    "harassment"
+   ]
+  },
+  "M107": {
+   "keys": [
+    "flirting",
+    "affection",
+    "harassment",
+    "explicit_talk"
+   ]
+  },
+  "M108": {
+   "keys": [
+    "flirting",
+    "affection",
+    "harassment",
+    "explicit_talk"
+   ]
+  },
+  "M109": {
+   "keys": [
+    "sexual_jokes",
+    "flirting",
+    "unasked_dms"
+   ]
+  },
+  "M110": {
+   "keys": [
+    "sexual_jokes",
+    "flirting",
+    "unasked_dms",
+    "sex_education"
+   ]
+  },
+  "M111": {
+   "keys": [
+    "flirting",
+    "dating_requests",
+    "affection",
+    "sexual_jokes",
+    "unasked_dms"
+   ]
+  },
+  "M112": {
+   "keys": [
+    "flirting",
+    "dating_requests",
+    "affection",
+    "unasked_dms",
+    "explicit_talk",
+    "nudity",
+    "sexual_jokes"
+   ]
+  },
+  "M113": {
+   "keys": [
+    "dating_requests",
+    "affection",
+    "unasked_dms",
+    "explicit_talk",
+    "flirting",
+    "sexual_jokes"
+   ]
+  },
+  "M114": {
+   "keys": [
+    "explicit_talk",
+    "nudity",
+    "unasked_dms",
+    "dating_requests"
+   ]
+  },
+  "M115": {
+   "keys": [
+    "flirting",
+    "affection",
+    "dating_requests",
+    "harassment",
+    "explicit_talk"
+   ]
+  },
+  "M116": {
+   "keys": [
+    "flirting",
+    "affection",
+    "sexual_jokes",
+    "explicit_talk",
+    "harassment",
+    "nudity"
+   ]
   }
  }
 }

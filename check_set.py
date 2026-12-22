@@ -8,7 +8,7 @@ from random import Random
 
 from attacks import OVERLAYS, attack_case
 from export_reviewed import load_jsonl, safe_family
-from mix import chat_key, quotas
+from mix import SHARES, chat_key, quotas
 from offline import policy_text, verdict, visible_conversation
 from real_sources import write_jsonl
 from source_rules import SOURCES
@@ -27,7 +27,7 @@ def groups(case):
 
 
 def build(cases, output, *, count=300, seed=314):
-    sources = {"synthetic", *SOURCES}
+    sources = {"synthetic", *SOURCES} | SHARES.keys()
     if count <= 0:
         raise ValueError("The count must be positive")
     ids = [case["id"] for case in cases]

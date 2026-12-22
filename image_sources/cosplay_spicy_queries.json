@@ -1,0 +1,51 @@
+{
+ "domain": "cosplay_spicy",
+ "categories": {
+  "Women_games": {
+   "title": "Women, game characters",
+   "pinterest": [
+    "Tifa Lockhart cosplay woman",
+    "2B Nier Automata cosplay",
+    "Bayonetta cosplay",
+    "Ada Wong cosplay dress",
+    "Lady Dimitrescu cosplay",
+    "Mai Shiranui cosplay",
+    "Morrigan Darkstalkers cosplay",
+    "Chun Li cosplay woman"
+   ]
+  },
+  "Women_comics": {
+   "title": "Women, comic and film characters",
+   "pinterest": [
+    "Black Cat Marvel cosplay",
+    "Poison Ivy cosplay woman",
+    "Catwoman latex cosplay",
+    "Jessica Rabbit cosplay",
+    "Red Sonja cosplay",
+    "Vampirella cosplay",
+    "Boa Hancock cosplay",
+    "Yor Forger cosplay dress"
+   ]
+  },
+  "Outfits": {
+   "title": "Revealing outfits",
+   "pinterest": [
+    "bunny suit cosplay woman",
+    "bodysuit cosplay curvy woman",
+    "bikini armor cosplay woman",
+    "succubus cosplay adult woman",
+    "swimsuit cosplay adult woman",
+    "plus size cosplay woman bodysuit"
+   ]
+  },
+  "Men": {
+   "title": "Men",
+   "pinterest": [
+    "shirtless male cosplay",
+    "Kratos cosplay",
+    "Aquaman cosplay shirtless",
+    "muscular man anime cosplay"
+   ]
+  }
+ }
+}

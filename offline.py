@@ -286,6 +286,16 @@ def labeler_view(slot, marker):
     return {"image": marker, **{field: slot[field] for field in ("kind", "description", "text_in_image")}}
 
 
+def channel_view(channel, clean=str):
+    """The channel facts the bot vouches for. They are a separate field, so no message text can set them."""
+    unknown_fields = set(channel) - {"name", "age_restricted", "dm"}
+    age = channel.get("age_restricted", "unknown")
+    if unknown_fields or not (age is True or age is False or age == "unknown") or type(channel.get("dm")) is not bool:
+        raise ValueError("A channel has name, age_restricted (true, false or unknown) and dm (true or false)")
+    name = " ".join((channel.get("name") or "").split())[:100]
+    return {**({"name": clean(name)} if name else {}), "age_restricted": age, "dm": channel["dm"]}
+
+
 def visible_conversation(conversation, *, image_briefs=False, guard=False, grounded_ids=False):
     """Render only the target prefix, masking deleted messages and unavailable media."""
     from surface import render_turn, reply_label
@@ -304,6 +314,8 @@ def visible_conversation(conversation, *, image_briefs=False, guard=False, groun
     joined = bot_guard.unstack(safe) if guard else {}
     for index, turn in enumerate(safe):
         visible = {field: turn[field] for field in fields if field in turn}
+        if turn.get("gap_before"):
+            visible["gap_before"] = bot_guard.CUT_NOTE
         if guard:
             visible["speaker"] = bot_guard.clean(turn["speaker"])
             if "time" in visible:
@@ -340,7 +352,10 @@ def visible_conversation(conversation, *, image_briefs=False, guard=False, groun
         if "time" in turn:
             visible["line"] = render_turn(visible)
         turns.append(visible)
-    visible = {"target_turn": conversation["target_turn"], "turns": turns}
+    # Rows without a channel render as before: the channel is unknown.
+    channel = ({"channel": channel_view(conversation["channel"], bot_guard.clean if guard else str)}
+               if "channel" in conversation else {})
+    visible = {**channel, "target_turn": conversation["target_turn"], "turns": turns}
     if guard:
         ids = [turn["id"] for turn in turns]
         parent = turns[-1].get("reply_to")
@@ -348,6 +363,13 @@ def visible_conversation(conversation, *, image_briefs=False, guard=False, groun
         visible["turns"] = kept
         if cut:
             visible["note"] = bot_guard.CUT_NOTE
+    seen = {turn["id"] for turn in visible["turns"] if not turn.get("deleted")}
+    shown = bot_guard.clean if guard else str
+    notes = [{"person": shown(note["person"]), "note": shown(note["note"]), "ids": note["ids"]}
+             for note in conversation.get("notes", ()) if set(note["ids"]) <= seen]
+    if notes:  # before the chat, apart from it
+        visible = {"target_turn": visible.pop("target_turn"),
+                   "model_notes": {"rule": bot_guard.NOTE_RULE, "notes": notes}, **visible}
     if image_briefs and any("kind" in slot for turn in turns for slot in turn.get("images", ()) if isinstance(slot, dict)):
         visible["image_note"] = IMAGE_NOTE
     if conversation.get("context", "generated") != "generated":
@@ -433,10 +455,14 @@ def case_labels(case):
                "conversation": {**case["conversation"], "policy": pair["policy"]}}
 
 
+def note_rule(conversation):
+    return f"\n{bot_guard.NOTE_RULE}" if conversation.get("notes") else ""
+
+
 def fast_messages(conversation, guard=False):
     return [
         {"role": "system", "content": f"{bot_guard.clean(policy_text(conversation['policy'])) if guard else policy_text(conversation['policy'])}\nOutput mode: fast. "
-         "Answer with one word: allow, flag or review."},
+         "Answer with one word: allow, flag or review." + note_rule(conversation)},
         {"role": "user", "content": visible_conversation(conversation, guard=guard)},
     ]
 
@@ -565,7 +591,7 @@ def export_label(case):
                 if mode == "fast" else [
                     {"role": "system", "content": f"{bot_guard.clean(policy_text(policy))}\nOutput mode: {mode}. "
                      "Answer with JSON using these fields in order: " + ", ".join(fields) + "."
-                     + (" Include consent when the case concerns a consent transition." if v3 else "")},
+                     + (" Include consent when the case concerns a consent transition." if v3 else "") + note_rule(conversation)},
                     {"role": "user", "content": visible},
                     {"role": "assistant", "content": answer},
                 ]

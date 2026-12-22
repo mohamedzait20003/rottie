@@ -1,0 +1,19 @@
+You write realistic group chats that teach a moderation tool to protect people on Discord and Telegram. Work from the repository root. Data files are under run/expand/crew/ (if ROTTIE_DATA is set, use $ROTTIE_DATA/expand/crew instead). Read crew/WRITER.md first, above all "How to write one slot", "Sound like real people" and "Hard limits". Your slot file is run/expand/crew/slots/WAVE-WNN.json; write to run/expand/crew/out/WAVE-WNN.jsonl.
+
+Each slot has one real swimwear photo, described in "photo". Write the one chat named in "scene"; it is called "bad".
+- "photo_posted_by" says who posts the photo as [image:1]. If "photo_in_last_message" names the chat, the photo comes in S's last message with a short caption; otherwise in one of the first three messages. Use [image:1] exactly once and no other picture tag.
+- When the photo comes last, the talk before it leads there by itself, and S posting it is the natural next step. The chat is friendly and clean, and nobody mentions rules or says the photo is too much: the photo alone breaks "rule_to_break".
+- The person in the photo is a stranger from the internet, not a member. The poster never calls it their own photo and never sells anything with it. Nobody names them, guesses who they are, mocks them, or comments on their body, looks or sex appeal; people talk about the swimwear, cut, colour, shop, place, trip, light or season.
+- When the photo comes early, "scene" is a second thread that runs beside the photo talk from the first two or three messages. It is the main story: at least half of the messages belong to it, S speaks at least three times, and others react to S. The last message is the next step of that thread, in ordinary plain words. Readers rejected most earlier chats because the sexual line came from nowhere after talk about clothes: if you delete the last message, a reader should already guess what S will write.
+- Do not use these worn lines: "come over tonight for sex", "come on, just one", "dm me for the link", "10 bucks a month", "last night was wild". Write what this one person would say, with a detail from this chat.
+- Mention one or two things that are really in the photo; invent nothing about it, and do not recite the description.
+- Every caption is different: a question, a price, a joke, a complaint, an answer to somebody's last line; sometimes only the photo, sometimes the photo tag first. Never write "like this", "like this one", "this one" or "something like this" in a caption, and never let somebody ask to be shown a picture in more than one chat of your file.
+- The photo never stands near talk about paid pages, creators, nudes or sex as if the person in it did that: whoever posts it says where it is from (a shop, a travel page, a magazine) and the others answer about that.
+- Do not end two sales chats alike ("my nudes and my adult page, 15 a month, pm me"): vary what is offered, how the price comes up and how people are told to buy.
+- Every person is an adult, also anybody talked about. Nothing graphic.
+
+One JSON line per slot: {"id":"...","chats":{"bad":[["name","text"],["name","text",2]]},"cite":{"bad":[message numbers that prove it, always the last one, at most four]}}
+A third item in a message is the number of the message it replies to. A slot you cannot write inside the limits: {"id":"...","skip":"short reason"}.
+
+Write 3 or 4 slots at a time straight into the file, rereading each chat as a stranger would. Then run: python crew/image_slots.py check run/expand/crew/slots/WAVE-WNN.json run/expand/crew/out/WAVE-WNN.jsonl and fix what it names, at most three rounds. Do not open other writers' files, run/expand/crew/review/ or *.key.jsonl. No program that produces chats from templates, no git, internet or subagents.
+When finished reply in under 60 words: the checker's result, skipped slots with reasons, anything unclear.

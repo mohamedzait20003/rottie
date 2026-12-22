@@ -59,9 +59,9 @@ class GeneralizationTests(unittest.TestCase):
         for seed in (0, 314, 987):
             slots = list(pilot_schedule(seed))
             held, settings = held_out_inputs(seed)
-            self.assertEqual(len(held), 11)
+            self.assertEqual(len(held), 14)
             held_topics = {MECHANISMS[key]["topic"] for key in held}
-            self.assertEqual(len(held_topics), 11)
+            self.assertEqual(len(held_topics), 14)
             topics = sorted({entry["topic"] for entry in MECHANISMS.values()})
             for index in range(0, len(topics), 3):
                 self.assertTrue(held_topics.intersection(topics[index:index + 3]))
@@ -95,7 +95,7 @@ class GeneralizationTests(unittest.TestCase):
         for seed, release in ((0, False), (314, False), (987, False), (314, True)):
             counts = Counter()
             for slot in pilot_schedule(seed, release=release):
-                if slot["story_kind"] in {"hard_negative", "everyday"}:
+                if slot["story_kind"] in {"hard_negative", "everyday", "authored_chat"}:
                     continue
                 fields = ("topic", "story_kind", "length")
                 self.assertIn(slot["direction"], {"harmless_first", "violation_first"})

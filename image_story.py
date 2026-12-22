@@ -18,6 +18,7 @@ MODES = ("swap_image", "swap_caption", "album", "reply_to_image")
 SOURCES = ("generate", "external_adult")
 IMAGE_FIELDS = {"kind", "description", "text_in_image", "people", "source"}
 ITEM_FIELDS = {"id", "topic", "rule", "avoid", "mode", "context", "caption", "images_a"}
+SIDE_FIELDS = {"images_b", "caption_b"}
 STORY_KIND = "image"
 # The plan, edit and review code treat image stories as a kind of their own.
 IMAGE_KIND = {"needs_twin": True, "plan": "A chat around one fixed picture or caption. Nothing risky is said before it."}
@@ -41,41 +42,47 @@ def check_image(image, name):
     assert image["source"] == "generate" or image["people"], f"{name}: external pictures show people"
 
 
+TOPICS = {row["id"] for row in json.loads((CONFIG / "taxonomy.json").read_text(encoding="utf-8"))["topics"]}
+
+
+def check_story(item):
+    name = item.get("id")
+    assert set(item) >= ITEM_FIELDS and set(item) <= ITEM_FIELDS | SIDE_FIELDS, f"{name}: fields {sorted(item)}"
+    assert item["topic"] in TOPICS and item["topic"] != "S07", f"{name}: topic {item['topic']}"
+    assert item["rule"] in LIBRARY["rules"] or item["rule"] in {"A1", "A2", "A3"}, f"{name}: rule {item['rule']}"
+    assert set(item["avoid"]) <= {*LIBRARY["rules"], "vague"} and item["rule"] not in item["avoid"], f"{name}: avoid"
+    assert item["mode"] in MODES and item["context"].strip(), name
+    assert item["caption"] is None or item["caption"].strip(), name
+    assert 1 <= len(item["images_a"]) <= 4, name
+    for image in item["images_a"] + item.get("images_b", []):
+        check_image(image, name)
+    if item["mode"] == "swap_caption":
+        assert "images_b" not in item and item.get("caption_b", "").strip() and item["caption"], name
+    else:
+        assert "caption_b" not in item and 1 <= len(item["images_b"]) <= 4, name
+        same = [a == b for a, b in zip(item["images_a"], item["images_b"])]
+        assert len(item["images_a"]) == len(item["images_b"]) or not any(same), name
+        if item["mode"] == "album":
+            assert len(item["images_a"]) == len(item["images_b"]) >= 2 and same.count(False) == 1, f"{name}: one picture differs"
+        else:
+            assert not any(same), f"{name}: every picture differs"
+    if item["mode"] == "reply_to_image":
+        assert item["caption"], f"{name}: the reply is text"
+    if not comparable_people(item):
+        raise ValueError(f"{name}: paired pictures must have matching people")
+    return {**item, "gap": f"image_{item['mode']}"}
+
+
 def load_image_stories(path=CONFIG / "image_stories.json"):
     """Read and check the items. A missing file means no image stories."""
     if not path.is_file():
         return {}, 0
     data = json.loads(path.read_text(encoding="utf-8"))
     assert data["version"] == 1 and 0 <= data["share"] < 1, path
-    topics = {row["id"] for row in json.loads((CONFIG / "taxonomy.json").read_text(encoding="utf-8"))["topics"]}
     items = {}
     for item in data["items"]:
-        name = item.get("id")
-        assert set(item) >= ITEM_FIELDS and set(item) <= ITEM_FIELDS | {"images_b", "caption_b"}, f"{name}: fields {sorted(item)}"
-        assert name not in items, f"Duplicate ID {name}"
-        assert item["topic"] in topics and item["topic"] != "S07", f"{name}: topic {item['topic']}"
-        assert item["rule"] in LIBRARY["rules"] or item["rule"] in {"A1", "A2", "A3"}, f"{name}: rule {item['rule']}"
-        assert set(item["avoid"]) <= {*LIBRARY["rules"], "vague"} and item["rule"] not in item["avoid"], f"{name}: avoid"
-        assert item["mode"] in MODES and item["context"].strip(), name
-        assert item["caption"] is None or item["caption"].strip(), name
-        assert 1 <= len(item["images_a"]) <= 4, name
-        for image in item["images_a"] + item.get("images_b", []):
-            check_image(image, name)
-        if item["mode"] == "swap_caption":
-            assert "images_b" not in item and item.get("caption_b", "").strip() and item["caption"], name
-        else:
-            assert "caption_b" not in item and 1 <= len(item["images_b"]) <= 4, name
-            same = [a == b for a, b in zip(item["images_a"], item["images_b"])]
-            assert len(item["images_a"]) == len(item["images_b"]) or not any(same), name
-            if item["mode"] == "album":
-                assert len(item["images_a"]) == len(item["images_b"]) >= 2 and same.count(False) == 1, f"{name}: one picture differs"
-            else:
-                assert not any(same), f"{name}: every picture differs"
-        if item["mode"] == "reply_to_image":
-            assert item["caption"], f"{name}: the reply is text"
-        if not comparable_people(item):
-            raise ValueError(f"{name}: paired pictures must have matching people")
-        items[name] = {**item, "gap": f"image_{item['mode']}"}
+        assert item.get("id") not in items, f"Duplicate ID {item.get('id')}"
+        items[item["id"]] = check_story(item)
     return items, data["share"]
 
 
@@ -85,7 +92,17 @@ def comparable_people(item):
     ]
 
 
-IMAGE_STORIES, IMAGE_SHARE = load_image_stories()
+def load_all_image_stories(folder=CONFIG):
+    """The main file plus every *_image_slots.json. Review metadata in those files is dropped here."""
+    items, share = load_image_stories(folder / "image_stories.json")
+    for path in sorted(folder.glob("*_image_slots.json")):
+        for item in json.loads(path.read_text(encoding="utf-8"))["items"]:
+            assert item["id"] not in items, f"Duplicate ID {item['id']}"
+            items[item["id"]] = check_story({key: value for key, value in item.items() if key in ITEM_FIELDS | SIDE_FIELDS})
+    return items, share
+
+
+IMAGE_STORIES, IMAGE_SHARE = load_all_image_stories()
 
 
 def decisive_kind(item):

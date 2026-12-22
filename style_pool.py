@@ -3,6 +3,8 @@
 from random import Random
 
 FALSE_ALARM_FILE = "false_alarm_private.jsonl"
+# Every chat the two samples are drawn from. normalize_real.py keeps the training chat stream away from them.
+RESERVED_FILE = "reserved_chats_private.jsonl"
 
 
 class StylePool:
@@ -39,6 +41,7 @@ def select_chats(load, private_directory):
     private_directory.mkdir(parents=True, exist_ok=True, mode=0o700)
     write_jsonl(private_directory / FALSE_ALARM_FILE,
                 ({"id": digest(chat), "turns": chat} for chat in held_out))
+    write_jsonl(private_directory / RESERVED_FILE, ({"turns": chat} for chat in chats))
     return StylePool(styles)
 
 

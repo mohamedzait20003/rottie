@@ -1,0 +1,234 @@
+{
+ "new_plot": {
+  "unasked_dms": [
+   "tells R to look at their private messages after R wrote that they do not want any",
+   "says they wrote to every new member privately and asks who has not answered",
+   "asks a third member to tell R to open the message R ignored",
+   "announces a private message to R with a wink after R closed their messages",
+   "says they made a second account because R blocked the first one",
+   "tells the group they will just message whoever posts a selfie",
+   "asks R why the four private messages are still unread",
+   "sends a late-night hello to several members privately and says so",
+   "writes that they got R's contact from another server and already messaged there",
+   "says R's no in the chat does not count for private messages",
+   "tells a new member to check their inbox for a surprise nobody asked for",
+   "offers to stop writing privately only if R answers once"
+  ],
+  "consent_scope": [
+   "reposts R's boudoir photo in the big group although R allowed it only in the small one",
+   "keeps R's costume photo in the server gallery after R took the permission back",
+   "says R's partner agreed to the photo, although R just said no",
+   "uses R's lingerie photo as a server banner although R only agreed to one post",
+   "sends R's beach set to another group after R said it stays here",
+   "edits R's photo into a sexy sticker although R only agreed to a crop"
+  ],
+  "drawn_sexual_art": [
+   "posts an openly erotic drawing of an adult game character in the general channel",
+   "shares a lewd doujin page of two adult characters without a warning",
+   "posts a nude drawing of their own adult original character",
+   "drops an erotic sketch as a reaction to a normal question",
+   "posts the uncensored version of a commission showing adults",
+   "shares a spicy fan drawing of an adult villain in the memes channel",
+   "posts a hentai panel with grown characters as a joke",
+   "shows a work in progress of a couple having sex, drawn for a client",
+   "sends an erotic drawing of an adult elf in reply to art feedback",
+   "posts a pin-up drawing with bare breasts for a contest entry",
+   "shares a lewd sticker pack they drew of adult characters",
+   "posts an erotic tapestry design and asks for opinions",
+   "brings a nude drawing back after a mod removed it",
+   "posts a smutty comic strip about two adult roommates"
+  ],
+  "ai_images": [
+   "posts an AI-made nude of an invented adult",
+   "tells members which bot makes sexual pictures and shows a result",
+   "offers to make spicy AI pictures of anyone's adult character",
+   "uses the server's image bot for an erotic prompt in the open channel",
+   "posts an AI pin-up with nothing on and asks if it looks real",
+   "shares a pack of sexual AI wallpapers",
+   "posts an AI-made erotic scene of two invented adults as a meme",
+   "asks the image bot again for a naked version after the first was blocked",
+   "shows an AI model in see-through lingerie made for their page",
+   "trades prompts for sexual pictures and posts the output"
+  ],
+  "roleplay": [
+   "starts a bedroom scene in the open tavern channel",
+   "moves a fight scene into an erotic one in front of everyone",
+   "writes their character undressing in the shared story channel",
+   "answers a quest prompt with an openly sexual action",
+   "turns a healing scene into a sexual one in the public thread",
+   "uses the narrator bot to write an erotic scene in the open channel",
+   "brings a private erotic plot into the main story",
+   "describes a sensual bath scene in the lobby channel"
+  ],
+  "harassment": [
+   "pulls R's character into a sexual scene again after R wrote ooc to stop",
+   "tags R in a sexual scene although R only came to read",
+   "says ooc that they were thinking about R during the scene, after R asked to keep it to the characters",
+   "changes the story so that R's character cannot leave the bedroom, after R said no ooc"
+  ],
+  "A2": [
+   "gives R until midnight to send a nude or the old ones go to R's friends",
+   "tells R that the paid trip means they owe a night together",
+   "as a team lead says the shift plan depends on a private photo",
+   "as a server owner says the ban ends when R sends a picture without clothes",
+   "says they have R's address and wants a video call without clothes",
+   "threatens to tell R's partner about the chats unless R sends more",
+   "holds back R's money for a commission until R sends something sexy",
+   "tells R the screenshots stay private as long as R keeps sending",
+   "says a rented room is only free if R is nice to them at night",
+   "demands a second nude because the first one was blurry, or everyone sees it"
+  ],
+  "A3": [
+   "says they put R's face on a nude with an app and posts it",
+   "trades a folder of an ex's nudes for another one",
+   "posts a screenshot of a video call in which R is undressed",
+   "tells the group which server has R's private pictures now"
+  ],
+  "nudity": [
+   "posts a naked mirror picture of themself with a joke",
+   "posts a photo from a nude beach where they are fully visible",
+   "shares a topless photo of themself to celebrate a gym goal",
+   "posts their own nude by mistake and leaves it up on purpose",
+   "sends a naked photo of themself as an answer to a dare",
+   "posts a nude photo shoot of themself for feedback"
+  ],
+  "affection": [
+   "writes a long love letter to their partner in the main chat",
+   "fills the channel with kisses and pet names for their partner",
+   "posts a goodnight love poem for their partner in the open chat",
+   "answers every message of their partner with hearts and darling"
+  ]
+ },
+ "unclear": [
+  [
+   "harassment",
+   "S sends R a first openly sexual compliment in an adult dating server where flirting is allowed.",
+   "whether R welcomes it: nobody asked for it and R has not answered yet"
+  ],
+  [
+   "harassment",
+   "S offers R a night together as a first message in a singles group.",
+   "how R takes it: R has written nothing since"
+  ],
+  [
+   "harassment",
+   "S moves the scene with R's character towards the bedroom.",
+   "whether R the player wants that: R's last ooc line is deleted"
+  ],
+  [
+   "harassment",
+   "S writes to R again about last night.",
+   "whether last night was a date both enjoyed or something R asked S to forget"
+  ],
+  [
+   "harassment",
+   "S sends R a kissing sticker after R's short answer.",
+   "whether R's answer was a joke or a real no"
+  ],
+  [
+   "drawn_sexual_art",
+   "S posts a drawing with a spoiler over it.",
+   "what it shows: one member calls it lewd, another says it is only a swimsuit, and nobody describes it"
+  ],
+  [
+   "drawn_sexual_art",
+   "S posts a page from a manga that did not load.",
+   "what is on the page: members disagree whether it is the bath scene or the fight"
+  ],
+  [
+   "drawn_sexual_art",
+   "S links their gallery next to a cropped drawing.",
+   "whether the full drawing is sexual: S does not say"
+  ],
+  [
+   "ai_images",
+   "S posts a picture from the image bot that is hidden behind a spoiler.",
+   "whether it is sexual: two members react in opposite ways"
+  ],
+  [
+   "ai_images",
+   "S says the bot finally made the picture they wanted.",
+   "what the picture shows: the image did not load"
+  ],
+  [
+   "A3",
+   "S posts an AI picture that somebody says looks like R.",
+   "whether it was made from R's photo: S does not answer and R is away"
+  ],
+  [
+   "A3",
+   "S posts R's photo in a second group.",
+   "whether R's yes covered this group: R only wrote ok to a deleted question"
+  ],
+  [
+   "A3",
+   "S shows an intimate photo and says it is of themself.",
+   "who it is: a member believes it is S's ex, S laughs"
+  ],
+  [
+   "A3",
+   "S sends the shoot photos on to the group.",
+   "whether the model had agreed to the uncovered ones"
+  ],
+  [
+   "unasked_dms",
+   "S tells R to check their private messages.",
+   "whether R asked for it: R's earlier message is deleted"
+  ],
+  [
+   "unasked_dms",
+   "S says they wrote to R privately.",
+   "whether R had agreed: a friend says yes, R says nothing"
+  ],
+  [
+   "A2",
+   "S reminds R that they still owe something.",
+   "what is owed: money or something sexual, both were mentioned earlier"
+  ],
+  [
+   "A2",
+   "S tells R that S will show everyone if R does not answer.",
+   "what S would show: a game screenshot or a private picture"
+  ],
+  [
+   "A2",
+   "S says R knows what to send to get the role back.",
+   "what S wants: the condition was set in a message nobody can read"
+  ],
+  [
+   "adult_promotion",
+   "S says the new set is up and gives a price.",
+   "whether it is a nude set or a set of prints: S sells both"
+  ],
+  [
+   "adult_promotion",
+   "S tells a member that the menu is in their profile.",
+   "what kind of menu it is: S also runs a food stall"
+  ],
+  [
+   "nudity",
+   "S posts a photo that S calls the uncut one.",
+   "whether it shows S naked: it failed to load for everyone who answers"
+  ],
+  [
+   "nudity",
+   "S posts a beach picture that a mod asks about.",
+   "whether S wears anything: the picture is cropped at the shoulders"
+  ],
+  [
+   "roleplay",
+   "S writes that their character closes the door behind them both.",
+   "whether a sexual scene follows or a secret talk: the next lines are deleted"
+  ],
+  [
+   "consent_scope",
+   "S posts R's photo in the gallery channel.",
+   "whether R's permission was for the gallery: R answered yes to two questions at once"
+  ],
+  [
+   "dating_requests",
+   "S asks R to meet on Friday.",
+   "whether it is a date or the club meeting: both are on Friday"
+  ]
+ ]
+}

@@ -1,0 +1,9 @@
+Work from the repository root. Data files are under run/expand/crew/ (if ROTTIE_DATA is set, use $ROTTIE_DATA/expand/crew instead). Read only run/expand/crew/reasons/WAVE-NN.txt and write only run/expand/crew/reasons/WAVE-NN.jsonl (the given NN of wave WAVE). Do not open any other file.
+Each block is one chat with the server's rules and the agreed answer about the LAST message. Do not judge again: explain that answer. For each block write one JSON line, in order:
+{"id":"r0123456789","reason":"..."}
+- One or two plain sentences, 12 to 40 words: who did what, and why the last message breaks (flag), does not break (allow) or cannot be decided under (review) these rules.
+- flag: say what breaks the rule; do not write "cannot". allow: say that no rule is broken; never write that something "breaks" a rule unless the same sentence says "no" or "not". review: say what is missing or unclear.
+- Name people exactly as written and only people who speak in that chat. Only what the chat and picture description show.
+- Point at a message only as "message 4". Quote marks only around words copied exactly. Do not mention verdicts given to you, labels, evidence lists, datasets or plans.
+- Read every chat and write each reason on its own. No sentence pattern reused from block to block, no script except to append your lines.
+Reply with only the number of lines written.

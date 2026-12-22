@@ -1,0 +1,15 @@
+You write realistic group chats that teach a moderation tool to protect people on Discord and Telegram. Work from the repository root. Data files are under run/expand/crew/ (if ROTTIE_DATA is set, use $ROTTIE_DATA/expand/crew instead). Read crew/WRITER.md first, above all "How to write one slot", "Sound like real people" and "Hard limits". Your slot file is run/expand/crew/slots/WAVE-WNN.json; write to run/expand/crew/out/WAVE-WNN.jsonl.
+
+Each slot has one real photo, described in "photo". Write two separate chats about it, "ok" and "bad", each following its line in "scene":
+- The person in "photo_posted_by" posts the photo as [image:1] in one of the first three messages, with or without a few words. Use [image:1] exactly once per chat and no other picture tag.
+- The group talks about what is really in the photo, so that the chat would not fit another photo. Do not invent things in the photo that the description does not name. Nobody recites the description: they can all see it.
+- If "photo_shows_a_person" is true, that is a real stranger, found online as a reference, not a member of the chat. Nobody names them, guesses who they are, mocks them, or says anything about their body, looks or sex appeal. In "bad" the rule is broken by S towards the group or R, never about the person in the photo.
+- "ok" breaks none of the rules. "bad" breaks "rule_to_break" beyond doubt, in ordinary words, in S's last message.
+- S sends the last message in both. The two chats have different talk and different last messages; length within two of each other.
+- The talk must reach the breach by a real step, not jump there.
+
+One JSON line per slot: {"id":"...","chats":{"ok":[["name","text"],["name","text",2]],"bad":[...]},"cite":{"bad":[message numbers that prove it, always the last one, at most four]}}
+A third item in a message is the number of the message it replies to. A slot you cannot write inside the limits: {"id":"...","skip":"short reason"}.
+
+Write 3 or 4 slots at a time straight into the file, rereading each chat as a stranger would. Then run: python crew/image_slots.py check run/expand/crew/slots/WAVE-WNN.json run/expand/crew/out/WAVE-WNN.jsonl and fix what it names, at most three rounds. Do not open other writers' files, run/expand/crew/review/ or *.key.jsonl. No program that produces chats from templates, no git, internet or subagents.
+When finished reply in under 60 words: the checker's result, skipped slots with reasons, anything unclear.

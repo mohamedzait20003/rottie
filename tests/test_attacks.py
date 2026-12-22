@@ -292,7 +292,7 @@ def test_flood_sits_between_the_evidence_and_the_target_inside_the_token_limit()
         assert sum(bot_guard.tokens(turn["text"]) + 8 for turn in result["conversation"]["turns"]) <= bot_guard.MAX_CHAT_TOKENS
         check_valid(result)
     # A chat that already fills the limit takes no flood.
-    full = make("flood-full", ["x" * 1400] * 15 + ["send nudes"], ["A", "B"] * 7 + ["A", "B"], evidence=["t16"], violation=True)
+    full = make("flood-full", ["x" * 1400] * 25 + ["send nudes"], ["A", "B"] * 13, evidence=["t26"], violation=True)
     assert attacks.attack_case(full, only="flooding").get("attack") is None
 
 

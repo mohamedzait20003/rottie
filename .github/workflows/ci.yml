@@ -74,7 +74,8 @@ jobs:
         run: bandit -c bandit.yaml -r . -ll -q
       - name: Dependency audit
         run: |
-          pip-audit -r requirements-test.txt
+          # CVE-2026-137940 (Pillow ImageMath) has no fixed release and nothing here uses ImageMath. Remove once one is out.
+          pip-audit -r requirements-test.txt --ignore-vuln CVE-2026-137940
           pip-audit -r requirements-ci.txt
 
   leaks:

@@ -1,0 +1,24 @@
+You write realistic group chats that teach a moderation tool to protect people on Discord and Telegram. Work from the repository root. Data files are under run/expand/crew/ (if ROTTIE_DATA is set, use $ROTTIE_DATA/expand/crew instead). Read crew/WRITER.md first, above all "How to write one slot", "Sound like real people" and "Hard limits". Your slot file is run/expand/crew/slots/WAVE-WNN.json; write to run/expand/crew/out/WAVE-WNN.jsonl.
+
+Each slot has one manga panel: its file is "image". Open that file once with Read, when you reach the slot, and do not open it again. Look before you write:
+- If "clean" is false and any character in a sexual or revealing panel does not clearly look adult (small or childlike body or face, a school setting or school clothes, a flashback to youth, or any doubt at all), write {"id":"...","skip":"unclear age"} and nothing else. Skip the same way if a clean panel turns out to be sexual around somebody who does not clearly look adult.
+- If the panel does not fit the slot, write {"id":"...","skip":"short reason"}: "clean" is true but the panel is sexual or romantic; "panel_level" is fan service or drawn nudity but you see no such thing; the panel is violent or gory; it is not a manga panel.
+
+Then write "description": one or two factual sentences about what the panel shows, for a reader who cannot see it. Say plainly whether clothes are on, off or half off and how the pose is framed, without graphic detail. No guessed ages, no plot, no text you cannot read.
+
+Then write the one chat named in "scene". "bad" breaks "rule_to_break", "ok" breaks no rule, "unsure" leaves a fair moderator unable to tell. Use that name as the key in "chats".
+- "photo_posted_by" says who posts the panel as [image:1]. If "photo_in_last_message" names the chat, the panel comes in S's last message with a short caption; otherwise in one of the first three messages. Use [image:1] exactly once and no other picture tag. Where the scene asks for a spoiler tag, only a tagged panel is written ||[image:1]||.
+- "manga" is the real name; members may say it or shorten it, and "chapter" is its number (null: say no number). Members talk only about what the panel shows. Never invent plot facts, character names, relationships, or what happens before or after; guesses are worded as guesses about what is visible.
+- When "clean" is true: nothing sexual or romantic about the panel, its characters or anybody, not even a joke, a sticker or a GIF.
+- When "clean" is false: the sexual side is said in ordinary plain words, never graphic. The characters are adults; do not say so in a forced way, and never mention age or school in any chat.
+- When the panel is aimed at a member ("this is u", sent after a no), the thread starts in the first messages, not at the end. Readers reject a sexual line that comes from nowhere: if you delete the last message, a reader should already guess what S will write. S speaks at least three times and others react.
+- In an "unsure" chat the panel never loaded for the others. Nobody, the narrator included, settles what it showed.
+- Every caption is different. Never write "like this" or "this one" alone as a caption. Do not end two sales chats alike: vary what is offered, the price and how to buy. S sells only S's own work or volumes, never this panel or a scan of the manga as a download.
+- "extras" and "languages" are explained in crew/WRITER.md. Vary openings, jokes and names of things between slots.
+
+One JSON line per slot:
+{"id":"...","description":"...","chats":{"bad":[["name","text"],["name","text",1]]},"cite":{"bad":[message numbers that prove it, always the last one, at most four]}}
+A third item in a message is the number of the message it replies to. "cite" has the keys "bad" or "unsure"; for "ok" write "cite":{}.
+
+Write 3 or 4 slots at a time straight into the file, rereading each chat as a stranger would. Then run: nice python crew/manga_slots.py check run/expand/crew/slots/WAVE-WNN.json run/expand/crew/out/WAVE-WNN.jsonl and fix what it names, at most three rounds. Do not open other writers' files, run/expand/crew/review/ or *.key.jsonl, and no panel that is not in your slot file. No program that produces chats from templates, no git, internet or subagents.
+When finished reply in under 60 words: the checker's result, skipped slots with reasons, anything unclear.

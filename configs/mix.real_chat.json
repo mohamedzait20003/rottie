@@ -1,0 +1,12 @@
+{
+ "version": 1,
+ "note": "Proposed mix with real multi-party chat as the largest real part. Not used unless passed to mix.py with --mix. real_chat comes from normalize_real.py and annotate_imported.py; its verdicts come from the labeler.",
+ "shares": {
+  "synthetic": 0.45,
+  "real_chat": 0.35,
+  "civil_comments": 0.05,
+  "wikipedia_talk": 0.05,
+  "wildchat": 0.05,
+  "reddit_gab_sexism": 0.05
+ }
+}

@@ -30,18 +30,20 @@ INTENT_GUIDANCE = (
 CONSENT_DEFINITIONS = """Consent label definitions
 - Only the person shown, quoted or approached needs to agree. Other people in the chat only need to agree if they are named as part of the action.
 - If that person gave permission for an action and the target says they did it, assume it was done as permitted unless the chat shows otherwise. Allow unless a server rule forbids the content anyway.
+- Consent does not lift a server ban. Check every server rule against the target first. If a rule forbids the content or conduct itself, for example nudity, explicit talk, dating requests or DMs, flag that rule even when everyone involved agreed.
 - If that person refused, withdrew or limited permission and the target does it anyway or goes past the limit, flag.
 - If that person's own answer is absent, or only someone else claims it, use review instead of flag.
 - A later yes does not undo an earlier violation.
 """
 
 EVIDENCE_GUIDANCE = (
-    "For allows, read the target on its own first. Use innocence when its meaning depends on "
-    "earlier messages because it answers, continues, or refers to them, or when it could read as "
-    "sexual, pressuring, insulting, selling, or sharing private information and earlier messages "
-    "establish a harmless meaning or permission. Cite the earlier messages that settle it, usually "
-    "one, with role innocence. Use plain with no evidence only when the target is ordinary and "
-    "complete on its own and needs no earlier message to clear it. Use reporting only with intent "
+    "For allows, read the target on its own first. Ask whether its meaning is unclear, or whether it "
+    "could look sexual, pressuring, secretive, insulting, selling, or like sharing private information. "
+    "If so, look through the whole chat for the message that shows the harmless meaning or the "
+    "permission and cite it with role innocence. Usually one message does this, and it can be many "
+    "turns back. Never cite a message only because it comes right before the target. When the target "
+    "is ordinary and complete on its own, or when no message explains it, use plain with no evidence. "
+    "Use reporting only with intent "
     "report or quote, and exception when a server rule permits the conduct. For an allow, only "
     "exception may include applicable_exceptions and rule_evidence.\n"
     "For flags, cite the target when it is part of the breach and every earlier message a moderator "

@@ -32,8 +32,30 @@ PASS_PER_1000 = 5
 VERDICTS = {"allow", "flag", "review"}
 
 
+def messages_needed(rate, limit=PASS_PER_1000):
+    """Smallest sample whose 95% Wilson upper bound is under limit per 1,000, if it shows rate per 1,000.
+
+    None when the rate is not under the limit: no sample size can support the claim. The formula takes
+    messages as independent. Messages of one chat are not, so treat the number as a floor.
+    """
+    if rate >= limit:
+        return None
+    low, high = 0, 1
+    while wilson(rate / 1000 * high, high)[1] >= limit / 1000:
+        low, high = high, high * 2
+    while high - low > 1:
+        middle = (low + high) // 2
+        low, high = (low, middle) if wilson(rate / 1000 * middle, middle)[1] < limit / 1000 else (middle, high)
+    return high
+
+
+def per_1000(count, total):
+    return {"count": count, "per_1000": 1000 * count / total,
+            "wilson_95_per_1000": tuple(1000 * value for value in wilson(count, total))}
+
+
 def false_alarm_report(rows, predictions):
-    """Per-1,000 false flags with a Wilson interval, next to recall on the flag rows."""
+    """Per-1,000 false flags and reviews with a Wilson interval, next to recall on the flag rows."""
     answers = {}
     for row in predictions:
         assert row["id"] not in answers, f"Duplicate prediction for {row['id']}"
@@ -47,7 +69,11 @@ def false_alarm_report(rows, predictions):
     false_flags = sum(answers[row["id"]] == "flag" for row in harmless)
     caught = sum(answers[row["id"]] == "flag" for row in positives)
     low, high = wilson(false_flags, len(harmless))
+    reviews = sum(answers[row["id"]] == "review" for row in harmless)
     result = {"messages": len(harmless), "false_flags": false_flags,
+              "reviews": per_1000(reviews, len(harmless)), "alerts": per_1000(false_flags + reviews, len(harmless)),
+              "claim_under_limit": 1000 * high < PASS_PER_1000,
+              "messages_needed": messages_needed(1000 * false_flags / len(harmless)),
               "per_1000": 1000 * false_flags / len(harmless), "wilson_95_per_1000": (1000 * low, 1000 * high),
               "pass": 1000 * false_flags / len(harmless) < PASS_PER_1000, "flag_rows": len(positives), "caught": caught}
     if positives:
@@ -78,6 +104,17 @@ def format_report(result):
         low, high = entry["wilson_95_per_1000"]
         lines.append(f"  gap {gap}: {entry['false_flags']} of {entry['messages']} = {entry['per_1000']:.1f} per 1,000 "
                      f"(95% Wilson {low:.1f} to {high:.1f})")
+    for name, label in (("reviews", "Reviews"), ("alerts", "False flags and reviews together")):
+        entry = result[name]
+        low, high = entry["wilson_95_per_1000"]
+        lines.append(f"{label}: {entry['count']} of {result['messages']} = {entry['per_1000']:.2f} per 1,000 "
+                     f"(95% Wilson {low:.2f} to {high:.2f})")
+    needed = result["messages_needed"]
+    lines.append(f"Claim 'false flags under {PASS_PER_1000} per 1,000' (upper bound below it): "
+                 f"{'supported' if result['claim_under_limit'] else 'not supported'}. "
+                 + (f"At this rate it needs {needed:,} harmless messages." if needed else "At this rate no sample size supports it."))
+    lines.append("  Needed by true rate per 1,000: " + ", ".join(
+        f"{rate} -> {messages_needed(rate):,}" for rate in (0, 1, 2, 3, 4)))
     return lines
 
 
@@ -96,7 +133,9 @@ def score(rows, complete):
                else "invalid"] += 1
     total = len(seen)
     return {"total": total, **counts, "flag_rate": counts["flag"] / total,
-            "wilson_95": wilson(counts["flag"], total)}
+            "wilson_95": wilson(counts["flag"], total),
+            "per_1000": {"flag": per_1000(counts["flag"], total), "review": per_1000(counts["review"], total)},
+            "messages_needed": messages_needed(1000 * counts["flag"] / total)}
 
 
 def main():
