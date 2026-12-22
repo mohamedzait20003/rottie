@@ -191,7 +191,8 @@ def test_keyed_schedule_reserves_one_wording():
             train_dev = Counter(row[column] for row in rows if row["split"] != "test")
             test = {row[column] for row in rows if row["split"] == "test"}
             assert len(test) == 1 and test.isdisjoint(train_dev)
-            assert test | train_dev.keys() == set(range(len(wordings)))
+            # A situation with few stories may not reach every wording, but it never repeats one before that.
+            assert test | train_dev.keys() == set(range(len(wordings))) or max(train_dev.values()) == 1
             assert max(train_dev.values()) - min(train_dev.values()) <= 1
     assert all(row["language"] == "english" and "target_language" not in row for row in slots)
 

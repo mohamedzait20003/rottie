@@ -64,9 +64,10 @@ stop_session() {
         echo "Kept session $session" >&2
         return 0
     fi
+    # Return with a status: a bare return inside a trap can report the status from before the trap.
     if (( interrupted )); then
         timeout --signal=KILL 30 colab stop --session "$session"
-        return
+        return "$?"
     fi
     for attempt in 1 2 3; do
         if run_interruptibly timeout --kill-after=1 30 colab stop --session "$session"; then
@@ -74,7 +75,7 @@ stop_session() {
         fi
         if (( interrupted )); then
             timeout --signal=KILL 30 colab stop --session "$session"
-            return
+            return "$?"
         fi
     done
     echo "Could not stop session $session after three tries" >&2

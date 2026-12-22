@@ -62,7 +62,8 @@ def mask(text):
     return HANDLE.sub("[handle]", text)
 
 
-def clean_turns(turns):
+def clean_turns(turns, labels="ABC"):
+    """labels names the speakers in order of appearance. A chat with more speakers than labels is dropped."""
     if not 1 <= len(turns) <= 160:
         return None
     speakers = {}
@@ -73,9 +74,9 @@ def clean_turns(turns):
         if not 1 <= len(text.encode("utf-8")) <= 12000:
             return None
         if speaker not in speakers:
-            if len(speakers) == 3:
+            if len(speakers) == len(labels):
                 return None
-            speakers[speaker] = "ABC"[len(speakers)]
+            speakers[speaker] = labels[len(speakers)]
         cleaned.append({"id": f"t{len(cleaned) + 1}", "speaker": speakers[speaker], "text": text})
     return cleaned if sum(len(turn["text"].encode("utf-8")) + 50 for turn in cleaned) <= 16000 else None
 

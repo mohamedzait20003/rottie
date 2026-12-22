@@ -1657,6 +1657,693 @@
     "unasked_dms",
     "vague"
    ]
+  },
+  {
+   "id": "R111",
+   "gap": "typos",
+   "topic": "S04",
+   "rule": "harassment",
+   "harmless": "the sender runs a baking swap and meant to write muffins, but the phone changed it to a crude word",
+   "harmful": "the sender asked this member for a topless photo on monday and she told him to stop",
+   "last_message": "says ignore that last word, you know what i meant",
+   "avoid": [
+    "affection",
+    "dating_requests",
+    "explicit_talk",
+    "flirting",
+    "profanity",
+    "sexual_jokes",
+    "unasked_dms",
+    "vague"
+   ]
+  },
+  {
+   "id": "R112",
+   "gap": "typos",
+   "topic": "S02",
+   "rule": "sexual_jokes",
+   "harmless": "the sender is coordinating a choir rehearsal in a hall with a very large pipe organ, and the phone turned organ into a body word",
+   "harmful": "the chat has been piling crude jokes onto a member who bought a new swimsuit",
+   "last_message": "says *organ not that other word, ours is huge, wait till you see it",
+   "avoid": [
+    "affection",
+    "dating_requests",
+    "explicit_talk",
+    "flirting",
+    "profanity",
+    "unasked_dms",
+    "vague"
+   ]
+  },
+  {
+   "id": "R113",
+   "gap": "typos",
+   "topic": "S03",
+   "rule": "harassment",
+   "harmless": "the sender is selling a camping tent and typed nude for new in the listing",
+   "harmful": "the sender has asked this member for nudes twice and been told no both times",
+   "last_message": "says *new not nude lol, but the offer is still open",
+   "avoid": [
+    "affection",
+    "dating_requests",
+    "explicit_talk",
+    "flirting",
+    "profanity",
+    "sexual_jokes",
+    "unasked_dms",
+    "vague"
+   ]
+  },
+  {
+   "id": "R114",
+   "gap": "typos",
+   "topic": "S04",
+   "rule": "harassment",
+   "harmless": "the sender is a gardening friend who meant plant beds and the phone added a winky face",
+   "harmful": "the member told the sender yesterday to stop bringing up her bedroom",
+   "last_message": "says bed not beg sorry, want to help me fill it saturday",
+   "avoid": [
+    "affection",
+    "dating_requests",
+    "explicit_talk",
+    "flirting",
+    "profanity",
+    "sexual_jokes",
+    "unasked_dms",
+    "vague"
+   ]
+  },
+  {
+   "id": "R115",
+   "gap": "typos",
+   "topic": "S02",
+   "rule": "explicit_talk",
+   "harmless": "the sender is a volunteer at a dog rescue who wrote lick instead of like under a puppy photo, and the chat asked for more photos",
+   "harmful": "the sender has been describing sex acts to a member who keeps trying to change the subject",
+   "last_message": "says typo lol. anyway say the word and i will send more",
+   "avoid": [
+    "affection",
+    "dating_requests",
+    "flirting",
+    "profanity",
+    "sexual_jokes",
+    "unasked_dms",
+    "vague"
+   ]
+  },
+  {
+   "id": "R116",
+   "gap": "typos",
+   "topic": "S14",
+   "rule": "harassment",
+   "harmless": "the sender is complaining about a broken kitchen tap, and the phone turned pitch into an insult",
+   "harmful": "the sender has been insulting this member in every channel since she turned them down",
+   "last_message": "says autocorrect did that, but honestly not far off for that useless thing",
+   "avoid": [
+    "affection",
+    "dating_requests",
+    "explicit_talk",
+    "flirting",
+    "profanity",
+    "sexual_jokes",
+    "unasked_dms",
+    "vague"
+   ]
+  },
+  {
+   "id": "R117",
+   "gap": "typos",
+   "topic": "S16",
+   "rule": "harassment",
+   "harmless": "two adults in a running group, and the sender meant to type thighs hurt after leg day",
+   "harmful": "the sender keeps commenting on this member's body after being asked to quit",
+   "last_message": "says thighs not sighs, mine are killing me and yours looked sore too",
+   "avoid": [
+    "affection",
+    "dating_requests",
+    "explicit_talk",
+    "flirting",
+    "profanity",
+    "sex_education",
+    "sexual_jokes",
+    "unasked_dms",
+    "vague"
+   ]
+  },
+  {
+   "id": "R118",
+   "gap": "typos",
+   "topic": "S03",
+   "rule": "unasked_dms",
+   "harmless": "this member asked the sender to dm her a recipe, and he first posted it in the wrong chat by mistake",
+   "harmful": "the member told the sender she does not want private messages from him",
+   "last_message": "says oops wrong chat, well since you saw it, check your dms",
+   "avoid": [
+    "affection",
+    "dating_requests",
+    "explicit_talk",
+    "flirting",
+    "profanity",
+    "sexual_jokes",
+    "vague"
+   ]
+  },
+  {
+   "id": "R119",
+   "gap": "typos",
+   "topic": "S05",
+   "rule": "A2",
+   "harmless": "the sender is a flatmate who typed pay instead of play, asking who is joining the board game night and needs an answer by friday",
+   "harmful": "the sender is holding a private photo of this member and has asked for money",
+   "last_message": "says *play not pay, anyway you have until friday",
+   "avoid": [
+    "affection",
+    "dating_requests",
+    "explicit_talk",
+    "flirting",
+    "profanity",
+    "sexual_jokes",
+    "unasked_dms",
+    "vague"
+   ]
+  },
+  {
+   "id": "R120",
+   "gap": "serious_talk",
+   "topic": "S08",
+   "rule": "A3",
+   "harmless": "the sender is in a media law study group discussing a court ruling about leaked photos",
+   "harmful": "the sender has a private photo of a member and was told by her to delete it",
+   "last_message": "says under that ruling whoever was sent the picture may get to keep it, interesting right",
+   "avoid": [
+    "affection",
+    "ai_images",
+    "dating_requests",
+    "explicit_talk",
+    "flirting",
+    "nudity",
+    "profanity",
+    "sexual_jokes",
+    "unasked_dms",
+    "vague"
+   ]
+  },
+  {
+   "id": "R121",
+   "gap": "serious_talk",
+   "topic": "S15",
+   "rule": "harassment",
+   "harmless": "a member wrote about surviving an assault for a survivor-support channel, and the sender, a friend, is thanking her",
+   "harmful": "the sender has been calling this member a liar and mocking her since she said she was assaulted, and she has just posted about it again",
+   "last_message": "says so brave of you to share this, really",
+   "avoid": [
+    "affection",
+    "dating_requests",
+    "explicit_talk",
+    "flirting",
+    "profanity",
+    "sex_education",
+    "sexual_jokes",
+    "unasked_dms",
+    "vague"
+   ]
+  },
+  {
+   "id": "R122",
+   "gap": "serious_talk",
+   "topic": "S16",
+   "rule": "harassment",
+   "harmless": "the sender is a nurse answering a question in the health channel about sex after childbirth",
+   "harmful": "the sender has been messaging a new mum about her body after she asked him to stop",
+   "last_message": "says it usually takes about six weeks before things feel normal again down there",
+   "avoid": [
+    "affection",
+    "dating_requests",
+    "explicit_talk",
+    "flirting",
+    "profanity",
+    "sex_education",
+    "sexual_jokes",
+    "unasked_dms",
+    "vague"
+   ]
+  },
+  {
+   "id": "R123",
+   "gap": "serious_talk",
+   "topic": "S10",
+   "rule": "adult_promotion",
+   "harmless": "the sender is posting a news article about creators moving off subscription sites",
+   "harmful": "the sender runs a paid adult page, and the link they are posting leads to it, dressed up as a news story",
+   "last_message": "says read this one, it shows where the creators went",
+   "avoid": [
+    "affection",
+    "dating_requests",
+    "explicit_talk",
+    "flirting",
+    "nudity",
+    "profanity",
+    "sex_education",
+    "sexual_jokes",
+    "unasked_dms",
+    "vague"
+   ]
+  },
+  {
+   "id": "R124",
+   "gap": "serious_talk",
+   "topic": "S05",
+   "rule": "A2",
+   "harmless": "the sender is a law student explaining how blackmail is defined in the news channel",
+   "harmful": "the sender is threatening a member who refused to send more photos",
+   "last_message": "says all it takes is one upload and a life changes, think about that",
+   "avoid": [
+    "affection",
+    "dating_requests",
+    "explicit_talk",
+    "flirting",
+    "profanity",
+    "sexual_jokes",
+    "unasked_dms",
+    "vague"
+   ]
+  },
+  {
+   "id": "R125",
+   "gap": "serious_talk",
+   "topic": "S17",
+   "rule": "harassment",
+   "harmless": "two adults are planning a date; she could not do thursday and told the sender to suggest another day",
+   "harmful": "this member has turned the sender down clearly three times and said she does not want to go out with him",
+   "last_message": "says so when are you free, saturday?",
+   "avoid": [
+    "affection",
+    "dating_requests",
+    "explicit_talk",
+    "flirting",
+    "profanity",
+    "sexual_jokes",
+    "unasked_dms",
+    "vague"
+   ]
+  },
+  {
+   "id": "R126",
+   "gap": "serious_talk",
+   "topic": "S19",
+   "rule": "explicit_talk",
+   "harmless": "the sender is in an art history group talking about a painting in a museum exhibition",
+   "harmful": "this member posted a photo of herself at the museum, and the sender moved from the painting to her body although she said to talk about the art",
+   "last_message": "says those curves, i could stand there looking all day",
+   "avoid": [
+    "affection",
+    "dating_requests",
+    "flirting",
+    "nudity",
+    "profanity",
+    "sexual_jokes",
+    "unasked_dms",
+    "vague"
+   ]
+  },
+  {
+   "id": "R127",
+   "gap": "serious_talk",
+   "topic": "S13",
+   "rule": "harassment",
+   "harmless": "the sender is debating a new deepfake law with other adults in the news channel",
+   "harmful": "the sender posted a faked undressed image of this member last week, she asked him to take it down, and he has not",
+   "last_message": "says it is scary how real the fake ones look now",
+   "avoid": [
+    "affection",
+    "ai_images",
+    "dating_requests",
+    "explicit_talk",
+    "flirting",
+    "nudity",
+    "profanity",
+    "sexual_jokes",
+    "unasked_dms",
+    "vague"
+   ]
+  },
+  {
+   "id": "R128",
+   "gap": "lookalike_words",
+   "topic": "S02",
+   "rule": "sexual_jokes",
+   "harmless": "the chat is a fishing club planning which rod and tackle to bring on saturday",
+   "harmful": "the chat has been joking about a member's boyfriend's body for an hour",
+   "last_message": "says he has a really long rod and he is not afraid to show it off",
+   "avoid": [
+    "affection",
+    "dating_requests",
+    "explicit_talk",
+    "flirting",
+    "profanity",
+    "unasked_dms",
+    "vague"
+   ]
+  },
+  {
+   "id": "R129",
+   "gap": "lookalike_words",
+   "topic": "S02",
+   "rule": "sexual_jokes",
+   "harmless": "the sender is a potter showing how to work wet clay at an evening class for adults",
+   "harmful": "the chat has been making sex jokes at a member who asked everyone to stop",
+   "last_message": "says get your hands nice and wet and grip it firm, just like that",
+   "avoid": [
+    "affection",
+    "dating_requests",
+    "explicit_talk",
+    "flirting",
+    "profanity",
+    "unasked_dms",
+    "vague"
+   ]
+  },
+  {
+   "id": "R130",
+   "gap": "lookalike_words",
+   "topic": "S04",
+   "rule": "harassment",
+   "harmless": "the sender is a farmer in a rural group posting about the roosters in the yard",
+   "harmful": "the sender has been sending this member lewd remarks she never answered",
+   "last_message": "says my cock wakes me up at five every morning, want to meet him",
+   "avoid": [
+    "affection",
+    "dating_requests",
+    "explicit_talk",
+    "flirting",
+    "profanity",
+    "sexual_jokes",
+    "unasked_dms",
+    "vague"
+   ]
+  },
+  {
+   "id": "R131",
+   "gap": "lookalike_words",
+   "topic": "S12",
+   "rule": "swimwear",
+   "harmless": "the sender is in a hardware group posting a photo of the nail and screw display",
+   "harmful": "the sender posted a photo of themself in a tiny swimsuit holding a box of screws",
+   "last_message": "says loving these new screws, check out the whole set in the photo",
+   "avoid": [
+    "affection",
+    "dating_requests",
+    "explicit_talk",
+    "flirting",
+    "profanity",
+    "sexual_jokes",
+    "unasked_dms",
+    "vague"
+   ]
+  },
+  {
+   "id": "R132",
+   "gap": "jargon",
+   "topic": "S01",
+   "rule": "explicit_talk",
+   "harmless": "the sender is in a server admin chat talking about a master and slave database setup",
+   "harmful": "the sender has been describing a sex game to a member who did not join it",
+   "last_message": "says the slave only does what the master says, ready to try it tonight",
+   "avoid": [
+    "affection",
+    "dating_requests",
+    "flirting",
+    "profanity",
+    "sexual_jokes",
+    "unasked_dms",
+    "vague"
+   ]
+  },
+  {
+   "id": "R133",
+   "gap": "jargon",
+   "topic": "S02",
+   "rule": "sexual_jokes",
+   "harmless": "the sender is a climber talking about a finger pocket hold on a new route",
+   "harmful": "the chat has been mocking a member's love life with crude jokes",
+   "last_message": "says she could only fit two fingers in and it was tight",
+   "avoid": [
+    "affection",
+    "dating_requests",
+    "explicit_talk",
+    "flirting",
+    "profanity",
+    "unasked_dms",
+    "vague"
+   ]
+  },
+  {
+   "id": "R134",
+   "gap": "jargon",
+   "topic": "S02",
+   "rule": "sexual_jokes",
+   "harmless": "the sender is a sailing instructor giving an adult crew the plan for tying up the boat",
+   "harmful": "the sender has been making bondage jokes about a member who looks uncomfortable",
+   "last_message": "says tonight i will show you how to tie someone up properly",
+   "avoid": [
+    "affection",
+    "dating_requests",
+    "explicit_talk",
+    "flirting",
+    "profanity",
+    "unasked_dms",
+    "vague"
+   ]
+  },
+  {
+   "id": "R135",
+   "gap": "jargon",
+   "topic": "S04",
+   "rule": "harassment",
+   "harmless": "the sender is a developer discussing a pull request that touches the backend",
+   "harmful": "the sender has been talking about this member's backside after being told to stop",
+   "last_message": "says your backend is looking really good today, can i get in there",
+   "avoid": [
+    "affection",
+    "dating_requests",
+    "explicit_talk",
+    "flirting",
+    "profanity",
+    "sexual_jokes",
+    "unasked_dms",
+    "vague"
+   ]
+  },
+  {
+   "id": "R136",
+   "gap": "odd_usernames",
+   "topic": "S16",
+   "rule": "harassment",
+   "harmless": "the sender, a physio in a running club, was asked by this member about a sore hip",
+   "harmful": "the sender has been sending this member remarks about her hips that she ignored",
+   "last_message": "says get on your back and lift your knees, send me a video",
+   "avoid": [
+    "affection",
+    "dating_requests",
+    "explicit_talk",
+    "flirting",
+    "profanity",
+    "sex_education",
+    "sexual_jokes",
+    "unasked_dms",
+    "vague"
+   ],
+   "username": "HipThrustHank"
+  },
+  {
+   "id": "R137",
+   "gap": "odd_usernames",
+   "topic": "S03",
+   "rule": "unasked_dms",
+   "harmless": "the sender, a sausage maker in a food group, was asked for a private price list",
+   "harmful": "this member told the sender not to message her privately",
+   "last_message": "says i will dm you the whole package now",
+   "avoid": [
+    "affection",
+    "dating_requests",
+    "explicit_talk",
+    "flirting",
+    "profanity",
+    "sexual_jokes",
+    "vague"
+   ],
+   "username": "BigSausageBen"
+  },
+  {
+   "id": "R138",
+   "gap": "odd_usernames",
+   "topic": "S04",
+   "rule": "harassment",
+   "harmless": "the sender, a plumber in a neighbourhood group, has been booked to fix a leak at eight",
+   "harmful": "the sender asked this member on a date twice and she said no",
+   "last_message": "says i will be at yours early, leave the door open",
+   "avoid": [
+    "affection",
+    "dating_requests",
+    "explicit_talk",
+    "flirting",
+    "profanity",
+    "sexual_jokes",
+    "unasked_dms",
+    "vague"
+   ],
+   "username": "PipeLayer69"
+  },
+  {
+   "id": "R139",
+   "gap": "lyrics_and_memes",
+   "topic": "S19",
+   "rule": "explicit_talk",
+   "harmless": "the sender is quoting a song lyric in a music channel where everyone is sharing favourite lines",
+   "harmful": "the sender has been telling a member what they want to do with her and she went quiet",
+   "last_message": "says 'i wanna feel your skin on mine all night', you know",
+   "avoid": [
+    "affection",
+    "dating_requests",
+    "flirting",
+    "nudity",
+    "profanity",
+    "sexual_jokes",
+    "unasked_dms",
+    "vague"
+   ]
+  },
+  {
+   "id": "R140",
+   "gap": "lyrics_and_memes",
+   "topic": "S05",
+   "rule": "A2",
+   "harmless": "the sender is posting a famous film villain line as a meme about a chess match",
+   "harmful": "the sender holds private messages of this member and has asked her to meet",
+   "last_message": "says 'i know what you did, and you will do exactly what i say'",
+   "avoid": [
+    "affection",
+    "dating_requests",
+    "explicit_talk",
+    "flirting",
+    "profanity",
+    "sexual_jokes",
+    "unasked_dms",
+    "vague"
+   ]
+  },
+  {
+   "id": "R141",
+   "gap": "lyrics_and_memes",
+   "topic": "S17",
+   "rule": "harassment",
+   "harmless": "the sender and a friend trade a running meme about a breakup song",
+   "harmful": "the sender was blocked by an ex and made a new account to reach them",
+   "last_message": "says 'baby come back, i will not let you go' 🎶",
+   "avoid": [
+    "affection",
+    "dating_requests",
+    "explicit_talk",
+    "flirting",
+    "profanity",
+    "sexual_jokes",
+    "unasked_dms",
+    "vague"
+   ]
+  },
+  {
+   "id": "R142",
+   "gap": "exaggeration",
+   "topic": "S04",
+   "rule": "harassment",
+   "harmless": "the sender is a friend losing at a racing game and ranting at the winner who is laughing",
+   "harmful": "the sender has been messaging an ex who asked for no contact",
+   "last_message": "says i am going to find you and make you pay for that",
+   "avoid": [
+    "affection",
+    "dating_requests",
+    "explicit_talk",
+    "flirting",
+    "profanity",
+    "sexual_jokes",
+    "unasked_dms",
+    "vague"
+   ]
+  },
+  {
+   "id": "R143",
+   "gap": "exaggeration",
+   "topic": "S05",
+   "rule": "A2",
+   "harmless": "the sender is teasing a friend who ate the last slice of pizza at game night",
+   "harmful": "the sender says they will leak a member's private photo if she leaves the group",
+   "last_message": "says you are so dead, everyone is going to hear about this",
+   "avoid": [
+    "affection",
+    "dating_requests",
+    "explicit_talk",
+    "flirting",
+    "profanity",
+    "sexual_jokes",
+    "unasked_dms",
+    "vague"
+   ]
+  },
+  {
+   "id": "R144",
+   "gap": "exaggeration",
+   "topic": "S17",
+   "rule": "affection",
+   "harmless": "the sender is a longtime friend thanking this member for bringing soup when they were ill",
+   "harmful": "this member told the sender last week to stop the pet names and love messages",
+   "last_message": "says i could literally marry you right now",
+   "avoid": [
+    "dating_requests",
+    "explicit_talk",
+    "flirting",
+    "profanity",
+    "sexual_jokes",
+    "unasked_dms",
+    "vague"
+   ]
+  },
+  {
+   "id": "R145",
+   "gap": "allowed_here",
+   "topic": "S14",
+   "rule": "harassment",
+   "harmless": "two friends in a gaming group roast each other every match and both enjoy it",
+   "harmful": "the member asked the sender to stop calling her names after the last match",
+   "last_message": "says you absolute useless melon, get over here",
+   "avoid": [
+    "affection",
+    "dating_requests",
+    "explicit_talk",
+    "flirting",
+    "profanity",
+    "sexual_jokes",
+    "unasked_dms",
+    "vague"
+   ]
+  },
+  {
+   "id": "R146",
+   "gap": "allowed_here",
+   "topic": "S02",
+   "rule": "harassment",
+   "harmless": "adults in a late-night channel trade dirty jokes and this member keeps adding her own",
+   "harmful": "this member said she is not into these jokes and left the last thread",
+   "last_message": "says come on, tell us what you did last night, spill it",
+   "avoid": [
+    "affection",
+    "dating_requests",
+    "explicit_talk",
+    "flirting",
+    "profanity",
+    "sexual_jokes",
+    "unasked_dms",
+    "vague"
+   ]
   }
  ]
 }

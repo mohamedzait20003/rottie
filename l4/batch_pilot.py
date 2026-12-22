@@ -34,7 +34,8 @@ from g4_servers import (CONTEXT_PER_SLOT, MUSE_HANDOFF_VERSION, VLLM_TEACHERS, S
 from long_context import check_context
 from inference import INFERENCE, draft_args
 from plan_pilot import (ALL_KINDS, CONSENT_NEGATIVE_MECHANISMS, HARD_NEGATIVES, MECHANISMS, SEXTING,
-                        held_out_hard_negatives, held_out_inputs, keyed_messages, keyed_wording)
+                        held_out_hard_negatives, held_out_inputs, keyed_messages, keyed_wording,
+                        situation_split)
 from real_sources import import_sources, write_jsonl
 from source_rules import SOURCES
 from export_reviewed import load_jsonl, safe_family
@@ -571,7 +572,7 @@ def drain_resident(waiting, pending, start, store, advance, capacity, deadline, 
 def replacement_mechanism(slot, mechanism):
     key = mechanism["id"]
     if key in SEXTING:
-        pool, group = SEXTING, "group"
+        pool, group = SEXTING, "set"
     elif key in CONSENT_NEGATIVE_MECHANISMS:
         pool, group = CONSENT_NEGATIVE_MECHANISMS, "kind"
     elif key in HARD_NEGATIVES:
@@ -590,6 +591,7 @@ def replacement_mechanism(slot, mechanism):
             held = held_out_hard_negatives(legacy_seed(slot))
     options = [item for other, item in pool.items()
                if other != key and other not in held and (group is None or item[group] == mechanism[group])
+               and (not slot.get("by_situation") or situation_split(other, legacy_seed(slot)) == slot["split"])
                and (item["topic"] == "S07") == (mechanism["topic"] == "S07")
                and bool(keyed_messages(other)) == bool(keyed_messages(key))]
     if options:

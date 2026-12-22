@@ -210,7 +210,9 @@ pull() {
 upload() {
     run_interruptibly timeout --kill-after=1 120 colab upload --session "$session" "$1" "$2" || exit 75
 }
-tar -czf "$scratch/bench.tar.gz" -C "$project" l4/speed_bench.py g4_servers.py inference.py configs/{teachers,vllm_teachers,inference}.json
+# g4_servers.py imports offline.py, which pulls in most of the project, so ship the whole project like the other launchers do.
+source "$project/bundle_project.sh"
+bundle_project "$project" "$scratch/bench.tar.gz"
 upload "$scratch/bench.tar.gz" "$remote.tar.gz"
 upload "$out/requests.json" "$remote-requests.json"
 if [[ -s $out/results.json ]]; then upload "$out/results.json" "$remote-results.json"; fi

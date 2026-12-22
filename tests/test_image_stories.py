@@ -107,8 +107,8 @@ def rows_of(record):
 
 
 def test_real_config_loads_and_follows_the_format():
-    items, share = image_story.load_image_stories()
-    assert share == 0.1 and len(items) >= 40
+    items, share = image_story.load_all_image_stories()
+    assert share == 0.1 and len(items) >= 150
     assert items == REAL_IMAGE_STORIES
     assert {item["mode"] for item in items.values()} == set(MODES)
     assert all(item["topic"] != "S07" for item in items.values())

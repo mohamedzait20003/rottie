@@ -166,7 +166,8 @@ def competing_options(mechanism_id, fit_key, split):
     banned_keys, banned = conflicts(mechanism_id)
     options = {key: {stance: [text for text in wordings(key, stance, split) if text not in banned]
                      for stance in stances}
-               for key, stances in LIBRARY["rules"].items() if key not in banned_keys and key not in {fit_key, "consent_scope"}}
+               # drawn_sexual_art only enters a policy when an item asks for it, so older seeds draw the same rules
+               for key, stances in LIBRARY["rules"].items() if key not in banned_keys and key not in {fit_key, "consent_scope", "drawn_sexual_art"}}
     options.update({key: {"exception": [text for text in texts if text not in banned]}
                     for key, texts in LIBRARY["exceptions"].items() if key not in banned_keys})
     return {key: {stance: texts for stance, texts in stances.items() if texts}

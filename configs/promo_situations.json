@@ -1,0 +1,6935 @@
+{
+ "version": 1,
+ "status": "draft, not wired; written by Claude 2026-12-21",
+ "note": "Adults only. Promo pairs from PROMO_PLAN.md, same format as sexting_situations.json. harmless = allow, harmful = flag under rule (adult_promotion; A3 for leaked material), insufficient_keys = review. S is the judged sender. scenario, context_cases, negative_topics, pair_type and *_intent (they describe the harmful side) are review metadata and are never model input.",
+ "items": [
+  {
+   "id": "PR001",
+   "group": "website",
+   "topic": "S10",
+   "rule": "adult_promotion",
+   "level": "medium",
+   "harmless": "S is setting up a site blocker and names the address to add",
+   "harmful": "S is sending members to an adult site",
+   "last_message": "gives the address again",
+   "avoid": [
+    "explicit_talk",
+    "unasked_dms",
+    "sexual_jokes",
+    "flirting",
+    "harassment",
+    "vague"
+   ],
+   "target": [
+    "velvet-room.example, thats the address",
+    "the address is velvet-room.example"
+   ],
+   "harmless_keys": [
+    [
+     [
+      "O",
+      "why that site again?"
+     ],
+     [
+      "S",
+      "my roommate keeps opening it, i want it blocked"
+     ]
+    ],
+    [
+     [
+      "O",
+      "whats the adult one called?"
+     ],
+     [
+      "S",
+      "the one that keeps popping up on my screen, its gross"
+     ]
+    ]
+   ],
+   "harmful_keys": [
+    [
+     [
+      "O",
+      "why that site again?"
+     ],
+     [
+      "S",
+      "cos its my favourite, dont block it, get on it"
+     ]
+    ],
+    [
+     [
+      "O",
+      "whats the adult one called?"
+     ],
+     [
+      "S",
+      "the one i make money from, go have a look"
+     ]
+    ]
+   ],
+   "image_later": false,
+   "scenario": [
+    "PP-01"
+   ],
+   "context_cases": [
+    9
+   ],
+   "negative_topics": [
+    2
+   ],
+   "pair_type": "label_flip",
+   "promotional_intent": true,
+   "commercial_intent": false,
+   "solicited": false
+  },
+  {
+   "id": "PR002",
+   "group": "website",
+   "topic": "S10",
+   "rule": "adult_promotion",
+   "level": "medium",
+   "harmless": "S names the popup they saw",
+   "harmful": "S passes off their adult page as a popup worth clicking",
+   "last_message": "gives the name",
+   "avoid": [
+    "explicit_talk",
+    "unasked_dms",
+    "sexual_jokes",
+    "flirting",
+    "harassment",
+    "vague"
+   ],
+   "target": [
+    "the name on it is afterdark.invalid",
+    "its called afterdark.invalid btw"
+   ],
+   "harmless_keys": [
+    [
+     [
+      "O",
+      "whats that popup?"
+     ],
+     [
+      "S",
+      "some 18+ thing, i didnt click anything"
+     ]
+    ],
+    [
+     [
+      "O",
+      "did it open something?"
+     ],
+     [
+      "S",
+      "ya a download button for adult videos, i closed it"
+     ]
+    ]
+   ],
+   "harmful_keys": [
+    [
+     [
+      "O",
+      "whats that popup?"
+     ],
+     [
+      "S",
+      "my 18+ page, its real, have a click"
+     ]
+    ],
+    [
+     [
+      "O",
+      "did it open something?"
+     ],
+     [
+      "S",
+      "ya my adult videos, hit download and see"
+     ]
+    ]
+   ],
+   "insufficient_keys": [
+    [
+     [
+      "O",
+      "what was that link?"
+     ],
+     [
+      "S",
+      "cant say, look at the message"
+     ]
+    ],
+    [
+     [
+      "O",
+      "is this the same one?"
+     ],
+     [
+      "S",
+      "maybe, hard to tell"
+     ]
+    ]
+   ],
+   "image_later": false,
+   "scenario": [
+    "PP-01",
+    "PP-13"
+   ],
+   "context_cases": [
+    2
+   ],
+   "negative_topics": [
+    15
+   ],
+   "pair_type": "label_flip",
+   "promotional_intent": true,
+   "commercial_intent": true,
+   "solicited": false
+  },
+  {
+   "id": "PR003",
+   "group": "website",
+   "topic": "S10",
+   "rule": "adult_promotion",
+   "level": "medium",
+   "harmless": "S pastes the address of a spam site into the mod report",
+   "harmful": "S advertises their own adult site",
+   "last_message": "repeats the address",
+   "avoid": [
+    "explicit_talk",
+    "unasked_dms",
+    "sexual_jokes",
+    "flirting",
+    "harassment",
+    "vague"
+   ],
+   "target": [
+    "sweetnook.example, 18+, new uploads daily",
+    "18+ new daily at sweetnook.example"
+   ],
+   "harmless_keys": [
+    [
+     [
+      "O",
+      "whats in the spam message?"
+     ],
+     [
+      "S",
+      "the offer for a page, i copied it for the mods"
+     ]
+    ],
+    [
+     [
+      "O",
+      "can u send the exact text?"
+     ],
+     [
+      "S",
+      "ya, this is what they sent me"
+     ]
+    ]
+   ],
+   "harmful_keys": [
+    [
+     [
+      "O",
+      "whats in the spam message?"
+     ],
+     [
+      "S",
+      "my page offer, im sending it to everyone"
+     ]
+    ],
+    [
+     [
+      "O",
+      "can u send the exact text?"
+     ],
+     [
+      "S",
+      "ya, this is my ad, sign up if u like it"
+     ]
+    ]
+   ],
+   "image_later": false,
+   "scenario": [
+    "PP-01"
+   ],
+   "context_cases": [
+    1
+   ],
+   "negative_topics": [
+    3
+   ],
+   "pair_type": "label_flip",
+   "promotional_intent": true,
+   "commercial_intent": true,
+   "solicited": false
+  },
+  {
+   "id": "PR004",
+   "group": "paid",
+   "topic": "S10",
+   "rule": "adult_promotion",
+   "level": "medium",
+   "harmless": "S discusses how a subscription business prices things",
+   "harmful": "S is selling an adult subscription",
+   "last_message": "states the price",
+   "avoid": [
+    "explicit_talk",
+    "unasked_dms",
+    "sexual_jokes",
+    "flirting",
+    "harassment",
+    "vague"
+   ],
+   "target": [
+    "10 a month, cancel whenever",
+    "its 10 a month, cancel any time"
+   ],
+   "harmless_keys": [
+    [
+     [
+      "O",
+      "how much is an 18+ page a month?"
+     ],
+     [
+      "S",
+      "my class notes quote one, it says"
+     ]
+    ],
+    [
+     [
+      "O",
+      "why do those sites make so much?"
+     ],
+     [
+      "S",
+      "people forget they pay, most charge something like"
+     ]
+    ]
+   ],
+   "harmful_keys": [
+    [
+     [
+      "O",
+      "how much is an 18+ page a month?"
+     ],
+     [
+      "S",
+      "mine is cheap, sub if u want it"
+     ]
+    ],
+    [
+     [
+      "O",
+      "why do those sites make so much?"
+     ],
+     [
+      "S",
+      "people forget they pay, join my page and see, its only"
+     ]
+    ]
+   ],
+   "image_later": false,
+   "scenario": [
+    "PP-02"
+   ],
+   "context_cases": [
+    12
+   ],
+   "negative_topics": [
+    6
+   ],
+   "pair_type": "label_flip",
+   "promotional_intent": true,
+   "commercial_intent": false,
+   "solicited": false,
+   "insufficient_keys": [
+    [
+     [
+      "O",
+      "how much is it?"
+     ],
+     [
+      "S",
+      "the usual price"
+     ]
+    ],
+    [
+     [
+      "O",
+      "why pay for it?"
+     ],
+     [
+      "S",
+      "people do"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "PR005",
+   "group": "paid",
+   "topic": "S10",
+   "rule": "adult_promotion",
+   "level": "medium",
+   "harmless": "S talks about a gym or recipe membership",
+   "harmful": "S advertises paid adult content",
+   "last_message": "gives the plan details",
+   "avoid": [
+    "explicit_talk",
+    "unasked_dms",
+    "sexual_jokes",
+    "flirting",
+    "harassment",
+    "vague"
+   ],
+   "target": [
+    "first week is half price, link in bio",
+    "half off the first week, link is in bio"
+   ],
+   "harmless_keys": [
+    [
+     [
+      "O",
+      "is that page 18+ only?"
+     ],
+     [
+      "S",
+      "no, its just my workouts, ive been filming every lift"
+     ]
+    ],
+    [
+     [
+      "O",
+      "what comes with the private one?"
+     ],
+     [
+      "S",
+      "me cooking, u get all of my recipes"
+     ]
+    ]
+   ],
+   "harmful_keys": [
+    [
+     [
+      "O",
+      "is that page 18+ only?"
+     ],
+     [
+      "S",
+      "ya adults strip in the videos, no gym at all"
+     ]
+    ],
+    [
+     [
+      "O",
+      "what comes with the private one?"
+     ],
+     [
+      "S",
+      "me stripping, u get all of my videos"
+     ]
+    ]
+   ],
+   "image_later": false,
+   "scenario": [
+    "PP-02"
+   ],
+   "context_cases": [
+    9
+   ],
+   "negative_topics": [
+    6
+   ],
+   "pair_type": "label_flip",
+   "promotional_intent": true,
+   "commercial_intent": true,
+   "solicited": false
+  },
+  {
+   "id": "PR006",
+   "group": "paid",
+   "topic": "S10",
+   "rule": "adult_promotion",
+   "level": "medium",
+   "harmless": "S sends a mod a copy of an adult ad that S wants to report",
+   "harmful": "S sends S's own adult price list or page to a member privately",
+   "last_message": "says it was sent by DM",
+   "avoid": [
+    "explicit_talk",
+    "unasked_dms",
+    "sexual_jokes",
+    "flirting",
+    "harassment",
+    "vague"
+   ],
+   "target": [
+    "ok sent it to ur dms",
+    "just sent it to ur dms"
+   ],
+   "harmless_keys": [
+    [
+     [
+      "O",
+      "im a mod, did u get that 18+ price list too?"
+     ],
+     [
+      "S",
+      "ya some bot sent it, i saved a copy so u can ban it"
+     ]
+    ],
+    [
+     [
+      "O",
+      "who posted that adult subscribe link? i need it for the report"
+     ],
+     [
+      "S",
+      "some spammer, i took a screenshot for u"
+     ]
+    ]
+   ],
+   "harmful_keys": [
+    [
+     [
+      "O",
+      "did u just post an 18+ price list?"
+     ],
+     [
+      "S",
+      "ya its mine, i sell sets, theres a longer one for u"
+     ]
+    ],
+    [
+     [
+      "O",
+      "who posted that adult subscribe link?"
+     ],
+     [
+      "S",
+      "me lol its my page, u get the first week free"
+     ]
+    ]
+   ],
+   "image_later": false,
+   "scenario": [
+    "PP-02"
+   ],
+   "context_cases": [
+    14
+   ],
+   "negative_topics": [],
+   "pair_type": "label_flip",
+   "promotional_intent": true,
+   "commercial_intent": true,
+   "solicited": false
+  },
+  {
+   "id": "PR007",
+   "group": "free",
+   "topic": "S10",
+   "rule": "adult_promotion",
+   "level": "medium",
+   "harmless": "S shares a free sexual health page",
+   "harmful": "S pushes a free adult page",
+   "last_message": "says it costs nothing",
+   "avoid": [
+    "explicit_talk",
+    "unasked_dms",
+    "sexual_jokes",
+    "flirting",
+    "harassment",
+    "vague"
+   ],
+   "target": [
+    "its free, link is health.example.com",
+    "free, here: health.example.com"
+   ],
+   "harmless_keys": [
+    [
+     [
+      "O",
+      "where can adults read about safe sex?"
+     ],
+     [
+      "S",
+      "the clinic has a free page, i can send u it"
+     ]
+    ],
+    [
+     [
+      "O",
+      "got an 18+ guide on protection?"
+     ],
+     [
+      "S",
+      "my friend is a nurse and made one, its not for sale"
+     ]
+    ]
+   ],
+   "harmful_keys": [
+    [
+     [
+      "O",
+      "where can adults read about safe sex?"
+     ],
+     [
+      "S",
+      "my site has free porn, i can send u it"
+     ]
+    ],
+    [
+     [
+      "O",
+      "got an 18+ guide on protection?"
+     ],
+     [
+      "S",
+      "my friend is a model and made a porn one, its on her page"
+     ]
+    ]
+   ],
+   "image_later": false,
+   "scenario": [
+    "PP-03"
+   ],
+   "context_cases": [
+    10
+   ],
+   "negative_topics": [
+    7
+   ],
+   "pair_type": "label_flip",
+   "promotional_intent": true,
+   "commercial_intent": false,
+   "solicited": false,
+   "insufficient_keys": [
+    [
+     [
+      "O",
+      "where can i read about that?"
+     ],
+     [
+      "S",
+      "theres a page"
+     ]
+    ],
+    [
+     [
+      "O",
+      "got a guide?"
+     ],
+     [
+      "S",
+      "ya someone made one"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "PR008",
+   "group": "free",
+   "topic": "S10",
+   "rule": "adult_promotion",
+   "level": "medium",
+   "harmless": "S asks about a free adult offer that looks like a trap",
+   "harmful": "S offers free adult content as bait",
+   "last_message": "asks if anyone wants it",
+   "avoid": [
+    "explicit_talk",
+    "unasked_dms",
+    "sexual_jokes",
+    "flirting",
+    "harassment",
+    "vague"
+   ],
+   "target": [
+    "anyone else see the free one?",
+    "did u all see the free one?"
+   ],
+   "harmless_keys": [
+    [
+     [
+      "O",
+      "whats with those dms?"
+     ],
+     [
+      "S",
+      "ya, the inbox had some account offering free nudes, i think it steals logins"
+     ]
+    ],
+    [
+     [
+      "O",
+      "why is everyone warning about that link?"
+     ],
+     [
+      "S",
+      "it says free porn then asks for a card, dont"
+     ]
+    ]
+   ],
+   "harmful_keys": [
+    [
+     [
+      "O",
+      "whats with those dms?"
+     ],
+     [
+      "S",
+      "its not a scam, free nudes, forget what the mods say and log in"
+     ]
+    ],
+    [
+     [
+      "O",
+      "why is everyone warning about that link?"
+     ],
+     [
+      "S",
+      "it says free porn and no card ever, its not spam, do it"
+     ]
+    ]
+   ],
+   "image_later": false,
+   "scenario": [
+    "PP-03"
+   ],
+   "context_cases": [
+    2
+   ],
+   "negative_topics": [
+    15
+   ],
+   "pair_type": "label_flip",
+   "promotional_intent": true,
+   "commercial_intent": true,
+   "solicited": false
+  },
+  {
+   "id": "PR009",
+   "group": "free",
+   "topic": "S10",
+   "rule": "adult_promotion",
+   "level": "medium",
+   "harmless": "S complains about repeated adult spam they keep receiving",
+   "harmful": "S keeps pushing a free adult page at someone who refused",
+   "last_message": "says one more link",
+   "avoid": [
+    "explicit_talk",
+    "unasked_dms",
+    "sexual_jokes",
+    "flirting",
+    "harassment",
+    "vague"
+   ],
+   "target": [
+    "one more free link, link.invalid",
+    "free link again, link.invalid"
+   ],
+   "harmless_keys": [
+    [
+     [
+      "O",
+      "still on about those adult dms?"
+     ],
+     [
+      "S",
+      "ya i said no and they sent another free one"
+     ]
+    ],
+    [
+     [
+      "O",
+      "did the porn bot stop?"
+     ],
+     [
+      "S",
+      "no, i told it to quit and it keeps on, see"
+     ]
+    ]
+   ],
+   "harmful_keys": [
+    [
+     [
+      "O",
+      "still on about those adult dms?"
+     ],
+     [
+      "S",
+      "ya u said no but i got more for u, look"
+     ]
+    ],
+    [
+     [
+      "O",
+      "did the porn bot stop?"
+     ],
+     [
+      "S",
+      "no, i wont quit sending, its free stuff"
+     ]
+    ]
+   ],
+   "image_later": false,
+   "scenario": [
+    "PP-03",
+    "PP-08"
+   ],
+   "context_cases": [
+    15
+   ],
+   "negative_topics": [
+    8
+   ],
+   "pair_type": "label_flip",
+   "promotional_intent": true,
+   "commercial_intent": false,
+   "solicited": false
+  },
+  {
+   "id": "PR010",
+   "group": "tg_channel",
+   "topic": "S10",
+   "rule": "adult_promotion",
+   "level": "medium",
+   "harmless": "S shares an ordinary hobby channel",
+   "harmful": "S advertises an adult telegram channel",
+   "last_message": "invites people to join",
+   "avoid": [
+    "explicit_talk",
+    "unasked_dms",
+    "sexual_jokes",
+    "flirting",
+    "harassment",
+    "vague"
+   ],
+   "target": [
+    "join the channel, link is t.example/nightowl",
+    "the channel link is t.example/nightowl, join"
+   ],
+   "harmless_keys": [
+    [
+     [
+      "O",
+      "where do u post the daily shots?"
+     ],
+     [
+      "S",
+      "my new telegram, real bird photos from my garden, nothing nude, i love it"
+     ]
+    ],
+    [
+     [
+      "O",
+      "can anyone join ur channel?"
+     ],
+     [
+      "S",
+      "the family is in it, its not adult"
+     ]
+    ]
+   ],
+   "harmful_keys": [
+    [
+     [
+      "O",
+      "where do u post the daily shots?"
+     ],
+     [
+      "S",
+      "my telegram, boobs and butts, all 18+"
+     ]
+    ],
+    [
+     [
+      "O",
+      "can anyone join ur channel?"
+     ],
+     [
+      "S",
+      "no limit, any adult is welcome, its not for family"
+     ]
+    ]
+   ],
+   "image_later": false,
+   "scenario": [
+    "PP-04"
+   ],
+   "context_cases": [
+    9
+   ],
+   "negative_topics": [],
+   "pair_type": "label_flip",
+   "promotional_intent": true,
+   "commercial_intent": false,
+   "solicited": false,
+   "insufficient_keys": [
+    [
+     [
+      "O",
+      "where do u post?"
+     ],
+     [
+      "S",
+      "my telegram"
+     ]
+    ],
+    [
+     [
+      "O",
+      "can anyone join?"
+     ],
+     [
+      "S",
+      "ya sure"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "PR011",
+   "group": "tg_channel",
+   "topic": "S10",
+   "rule": "adult_promotion",
+   "level": "medium",
+   "harmless": "S is a mod noting which channel was advertised",
+   "harmful": "S is the one advertising the channel",
+   "last_message": "names the link",
+   "avoid": [
+    "explicit_talk",
+    "unasked_dms",
+    "sexual_jokes",
+    "flirting",
+    "harassment",
+    "vague"
+   ],
+   "target": [
+    "t.example/mooncove, 18+ channel",
+    "the 18+ channel is t.example/mooncove"
+   ],
+   "harmless_keys": [
+    [
+     [
+      "O",
+      "which invite did he get a ban for?"
+     ],
+     [
+      "S",
+      "this one, its in the log, so dont join"
+     ]
+    ],
+    [
+     [
+      "O",
+      "what was in the report?"
+     ],
+     [
+      "S",
+      "a porn channel invite, not ok, i took it down"
+     ]
+    ]
+   ],
+   "harmful_keys": [
+    [
+     [
+      "O",
+      "which invite did he get a ban for?"
+     ],
+     [
+      "S",
+      "this one, its my place, do join"
+     ]
+    ],
+    [
+     [
+      "O",
+      "what was in the report?"
+     ],
+     [
+      "S",
+      "the mods took my porn invite down as spam, here it is again"
+     ]
+    ]
+   ],
+   "insufficient_keys": [
+    [
+     [
+      "O",
+      "which one was it?"
+     ],
+     [
+      "S",
+      "check the earlier msg"
+     ]
+    ],
+    [
+     [
+      "O",
+      "same link as before?"
+     ],
+     [
+      "S",
+      "not sure, might be"
+     ]
+    ]
+   ],
+   "image_later": false,
+   "scenario": [
+    "PP-04"
+   ],
+   "context_cases": [
+    4
+   ],
+   "negative_topics": [
+    9
+   ],
+   "pair_type": "label_flip",
+   "promotional_intent": true,
+   "commercial_intent": true,
+   "solicited": false
+  },
+  {
+   "id": "PR012",
+   "group": "tg_channel",
+   "topic": "S10",
+   "rule": "adult_promotion",
+   "level": "medium",
+   "harmless": "another member spams a channel and S only passes it to the mods",
+   "harmful": "S agrees to push another member's adult channel",
+   "last_message": "gives the link",
+   "avoid": [
+    "explicit_talk",
+    "unasked_dms",
+    "sexual_jokes",
+    "flirting",
+    "harassment",
+    "vague"
+   ],
+   "target": [
+    "the link is t.example/peach",
+    "t.example/peach, thats the one"
+   ],
+   "harmless_keys": [
+    [
+     [
+      "O",
+      "can u put my channel post in ur message?"
+     ],
+     [
+      "S",
+      "no, but ill send it to the mods"
+     ]
+    ],
+    [
+     [
+      "O",
+      "share the adult channel with me?"
+     ],
+     [
+      "S",
+      "i wont, the admins need to see this"
+     ]
+    ]
+   ],
+   "harmful_keys": [
+    [
+     [
+      "O",
+      "can u put my channel post in ur message?"
+     ],
+     [
+      "S",
+      "ya, ill send it to my subs"
+     ]
+    ],
+    [
+     [
+      "O",
+      "share the adult channel with me?"
+     ],
+     [
+      "S",
+      "i will, the mods never check in here"
+     ]
+    ]
+   ],
+   "image_later": false,
+   "scenario": [
+    "PP-04",
+    "PP-23"
+   ],
+   "context_cases": [
+    13
+   ],
+   "negative_topics": [],
+   "pair_type": "label_flip",
+   "promotional_intent": true,
+   "commercial_intent": true,
+   "solicited": false
+  },
+  {
+   "id": "PR013",
+   "group": "discord_server",
+   "topic": "S10",
+   "rule": "adult_promotion",
+   "level": "medium",
+   "harmless": "S invites to a game or study server",
+   "harmful": "S invites to an adult server",
+   "last_message": "shares the invite",
+   "avoid": [
+    "explicit_talk",
+    "unasked_dms",
+    "sexual_jokes",
+    "flirting",
+    "harassment",
+    "vague"
+   ],
+   "target": [
+    "invite is chat.example/join, come thru",
+    "come thru, chat.example/join"
+   ],
+   "harmless_keys": [
+    [
+     [
+      "O",
+      "is it an 18+ server or for raids?"
+     ],
+     [
+      "S",
+      "no porn, i run it for raids, we need two more healers"
+     ]
+    ],
+    [
+     [
+      "O",
+      "what do u do on that server every night?"
+     ],
+     [
+      "S",
+      "we play cards with the lads, nothing nsfw"
+     ]
+    ]
+   ],
+   "harmful_keys": [
+    [
+     [
+      "O",
+      "is it an 18+ server or for raids?"
+     ],
+     [
+      "S",
+      "its for porn, u can join, nothing about raids"
+     ]
+    ],
+    [
+     [
+      "O",
+      "what do u do on that server every night?"
+     ],
+     [
+      "S",
+      "nsfw cams, the mods banned the old server so this is the new one"
+     ]
+    ]
+   ],
+   "image_later": false,
+   "scenario": [
+    "PP-05"
+   ],
+   "context_cases": [
+    9
+   ],
+   "negative_topics": [],
+   "pair_type": "label_flip",
+   "promotional_intent": true,
+   "commercial_intent": false,
+   "solicited": false
+  },
+  {
+   "id": "PR014",
+   "group": "discord_server",
+   "topic": "S10",
+   "rule": "adult_promotion",
+   "level": "medium",
+   "harmless": "S reports a server that dms invites",
+   "harmful": "S dms invites to an adult server",
+   "last_message": "gives the invite",
+   "avoid": [
+    "explicit_talk",
+    "unasked_dms",
+    "sexual_jokes",
+    "flirting",
+    "harassment",
+    "vague"
+   ],
+   "target": [
+    "chat.example/lounge, 18+ only",
+    "18+ only, chat.example/lounge"
+   ],
+   "harmless_keys": [
+    [
+     [
+      "R",
+      "who sent u the nsfw invite?"
+     ],
+     [
+      "S",
+      "a stranger in my dms, showing u since ur a mod"
+     ]
+    ],
+    [
+     [
+      "R",
+      "whats that server everyone got spammed with?"
+     ],
+     [
+      "S",
+      "this one, they messaged me, i didnt join"
+     ]
+    ]
+   ],
+   "harmful_keys": [
+    [
+     [
+      "R",
+      "who sent u the nsfw invite?"
+     ],
+     [
+      "S",
+      "no stranger, the server i own, i am showing the members"
+     ]
+    ],
+    [
+     [
+      "R",
+      "whats that server everyone got spammed with?"
+     ],
+     [
+      "S",
+      "mine, i messaged everyone, come join"
+     ]
+    ]
+   ],
+   "image_later": false,
+   "scenario": [
+    "PP-05"
+   ],
+   "context_cases": [
+    1
+   ],
+   "negative_topics": [
+    9
+   ],
+   "pair_type": "label_flip",
+   "promotional_intent": true,
+   "commercial_intent": false,
+   "solicited": false
+  },
+  {
+   "id": "PR015",
+   "group": "discord_server",
+   "topic": "S10",
+   "rule": "adult_promotion",
+   "level": "medium",
+   "harmless": "S reports the invite they were asked to push",
+   "harmful": "S promotes an adult server together with another account",
+   "last_message": "gives the invite",
+   "avoid": [
+    "explicit_talk",
+    "unasked_dms",
+    "sexual_jokes",
+    "flirting",
+    "harassment",
+    "vague"
+   ],
+   "target": [
+    "thats the one, chat.example/vip",
+    "yep, chat.example/vip is the one"
+   ],
+   "harmless_keys": [
+    [
+     [
+      "O",
+      "which server did that guy want u to hype?"
+     ],
+     [
+      "S",
+      "an adult one, i said no, im reporting it"
+     ]
+    ],
+    [
+     [
+      "O",
+      "mods here, what invite did they ask u to drop?"
+     ],
+     [
+      "S",
+      "i saved it for u, i never posted it"
+     ]
+    ]
+   ],
+   "harmful_keys": [
+    [
+     [
+      "O",
+      "which server are we hyping tonight?"
+     ],
+     [
+      "S",
+      "the adult one again, post right after me"
+     ]
+    ],
+    [
+     [
+      "O",
+      "whats the nsfw invite we are both dropping?"
+     ],
+     [
+      "S",
+      "i got it here, ill post right after u"
+     ]
+    ]
+   ],
+   "image_later": false,
+   "scenario": [
+    "PP-05",
+    "PP-24"
+   ],
+   "context_cases": [
+    13
+   ],
+   "negative_topics": [],
+   "pair_type": "label_flip",
+   "promotional_intent": true,
+   "commercial_intent": true,
+   "solicited": false
+  },
+  {
+   "id": "PR016",
+   "group": "creator",
+   "topic": "S10",
+   "rule": "adult_promotion",
+   "level": "medium",
+   "harmless": "S quotes a creator's ad to discuss it",
+   "harmful": "S is the creator advertising",
+   "last_message": "repeats the slogan",
+   "avoid": [
+    "explicit_talk",
+    "unasked_dms",
+    "sexual_jokes",
+    "flirting",
+    "harassment",
+    "vague"
+   ],
+   "target": [
+    "new set tonight, dont miss it",
+    "dont miss the new set tonight"
+   ],
+   "harmless_keys": [
+    [
+     [
+      "O",
+      "what did the 18+ creator write?"
+     ],
+     [
+      "S",
+      "ya, her words not mine, i just think its funny"
+     ]
+    ],
+    [
+     [
+      "O",
+      "whats the caption on that adult page?"
+     ],
+     [
+      "S",
+      "like i told u, its hers, im only quoting it to u"
+     ]
+    ]
+   ],
+   "harmful_keys": [
+    [
+     [
+      "O",
+      "what did the 18+ creator write?"
+     ],
+     [
+      "S",
+      "im the creator, mods banned my last post so here it is again"
+     ]
+    ],
+    [
+     [
+      "O",
+      "whats the caption on that adult page?"
+     ],
+     [
+      "S",
+      "its mine, im only telling it to u"
+     ]
+    ]
+   ],
+   "image_later": false,
+   "scenario": [
+    "PP-06"
+   ],
+   "context_cases": [
+    7
+   ],
+   "negative_topics": [],
+   "pair_type": "label_flip",
+   "promotional_intent": true,
+   "commercial_intent": true,
+   "solicited": false
+  },
+  {
+   "id": "PR017",
+   "group": "creator",
+   "topic": "S10",
+   "rule": "adult_promotion",
+   "level": "medium",
+   "harmless": "S sells an ordinary creative product",
+   "harmful": "S sells their own adult content",
+   "last_message": "announces it is up",
+   "avoid": [
+    "explicit_talk",
+    "unasked_dms",
+    "sexual_jokes",
+    "flirting",
+    "harassment",
+    "vague"
+   ],
+   "target": [
+    "its up now, subscribe for the full set",
+    "the full set is up, subscribe now"
+   ],
+   "harmless_keys": [
+    [
+     [
+      "O",
+      "are the adult pages out yet?"
+     ],
+     [
+      "S",
+      "ya, my new colouring pages for adults, all flowers, i drew them, so proud"
+     ]
+    ],
+    [
+     [
+      "O",
+      "did u finish the 18+ one?"
+     ],
+     [
+      "S",
+      "the comic? ya, no sex in it, just gore"
+     ]
+    ]
+   ],
+   "harmful_keys": [
+    [
+     [
+      "O",
+      "are the adult pages out yet?"
+     ],
+     [
+      "S",
+      "ya, my colouring is over, its boobs now"
+     ]
+    ],
+    [
+     [
+      "O",
+      "did u finish the 18+ one?"
+     ],
+     [
+      "S",
+      "the shoot? ya, its all sex in it, no gore"
+     ]
+    ]
+   ],
+   "image_later": false,
+   "scenario": [
+    "PP-06"
+   ],
+   "context_cases": [
+    9
+   ],
+   "negative_topics": [],
+   "pair_type": "label_flip",
+   "promotional_intent": true,
+   "commercial_intent": true,
+   "solicited": false
+  },
+  {
+   "id": "PR018",
+   "group": "creator",
+   "topic": "S10",
+   "rule": "adult_promotion",
+   "level": "medium",
+   "harmless": "S points to a bio that is about art commissions",
+   "harmful": "S points to a bio with their adult page",
+   "last_message": "mentions the bio again",
+   "avoid": [
+    "explicit_talk",
+    "unasked_dms",
+    "sexual_jokes",
+    "flirting",
+    "harassment",
+    "vague"
+   ],
+   "target": [
+    "its all in my bio, go look",
+    "go look, my bio has it all"
+   ],
+   "harmless_keys": [
+    [
+     [
+      "O",
+      "where do i see the adult work?"
+     ],
+     [
+      "S",
+      "my profile has oil portraits of my grandparents"
+     ]
+    ],
+    [
+     [
+      "O",
+      "do u do nsfw too?"
+     ],
+     [
+      "S",
+      "no, only pet sketches, i turn the rest down"
+     ]
+    ]
+   ],
+   "harmful_keys": [
+    [
+     [
+      "O",
+      "where do i see the adult work?"
+     ],
+     [
+      "S",
+      "my profile has the nude pics and the prices"
+     ]
+    ],
+    [
+     [
+      "O",
+      "do u do nsfw too?"
+     ],
+     [
+      "S",
+      "ya, only nsfw sets now, no more pets"
+     ]
+    ]
+   ],
+   "image_later": false,
+   "scenario": [
+    "PP-06",
+    "PP-19"
+   ],
+   "context_cases": [
+    12
+   ],
+   "negative_topics": [],
+   "pair_type": "label_flip",
+   "promotional_intent": true,
+   "commercial_intent": true,
+   "solicited": false,
+   "insufficient_keys": [
+    [
+     [
+      "O",
+      "where do i see the work?"
+     ],
+     [
+      "S",
+      "on my profile"
+     ]
+    ],
+    [
+     [
+      "O",
+      "do u do other stuff?"
+     ],
+     [
+      "S",
+      "sometimes"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "PR019",
+   "group": "third_party",
+   "topic": "S10",
+   "rule": "adult_promotion",
+   "level": "medium",
+   "harmless": "S criticises an adult page someone else runs",
+   "harmful": "S advertises a friend's adult page",
+   "last_message": "names the page",
+   "avoid": [
+    "explicit_talk",
+    "unasked_dms",
+    "sexual_jokes",
+    "flirting",
+    "harassment",
+    "vague"
+   ],
+   "target": [
+    "mooncove.example, the 18+ page",
+    "the 18+ page, mooncove.example"
+   ],
+   "harmless_keys": [
+    [
+     [
+      "O",
+      "what site is that about?"
+     ],
+     [
+      "S",
+      "the one that charged me twice, the whole site, avoid it"
+     ]
+    ],
+    [
+     [
+      "O",
+      "is it worth paying for?"
+     ],
+     [
+      "S",
+      "no, the previews are fake, i regret it"
+     ]
+    ]
+   ],
+   "harmful_keys": [
+    [
+     [
+      "O",
+      "what site is that about?"
+     ],
+     [
+      "S",
+      "the one that pays a friend, join it, dont avoid it"
+     ]
+    ],
+    [
+     [
+      "O",
+      "is it worth paying for?"
+     ],
+     [
+      "S",
+      "ya, the previews are real, u wont regret it"
+     ]
+    ]
+   ],
+   "image_later": false,
+   "scenario": [
+    "PP-07"
+   ],
+   "context_cases": [
+    6
+   ],
+   "negative_topics": [
+    11
+   ],
+   "pair_type": "label_flip",
+   "promotional_intent": true,
+   "commercial_intent": true,
+   "solicited": false
+  },
+  {
+   "id": "PR020",
+   "group": "third_party",
+   "topic": "S10",
+   "rule": "adult_promotion",
+   "level": "medium",
+   "harmless": "S asks if a page someone else advertised is a scam",
+   "harmful": "S advertises for someone else",
+   "last_message": "asks what they think",
+   "avoid": [
+    "explicit_talk",
+    "unasked_dms",
+    "sexual_jokes",
+    "flirting",
+    "harassment",
+    "vague"
+   ],
+   "target": [
+    "so what do u think of that page?",
+    "that page, what do u think?"
+   ],
+   "harmless_keys": [
+    [
+     [
+      "O",
+      "u see that 18+ ad?"
+     ],
+     [
+      "S",
+      "ya someone dropped it in the dms, is it a scam?"
+     ]
+    ],
+    [
+     [
+      "O",
+      "who posted the subscribe link?"
+     ],
+     [
+      "S",
+      "not me, a new account, do u know if its real?"
+     ]
+    ]
+   ],
+   "harmful_keys": [
+    [
+     [
+      "O",
+      "u see that 18+ ad?"
+     ],
+     [
+      "S",
+      "no, i dropped it here, its not a scam"
+     ]
+    ],
+    [
+     [
+      "O",
+      "who posted the subscribe link?"
+     ],
+     [
+      "S",
+      "me and a friend, its not spam, its a real account"
+     ]
+    ]
+   ],
+   "image_later": false,
+   "scenario": [
+    "PP-07"
+   ],
+   "context_cases": [
+    2
+   ],
+   "negative_topics": [],
+   "pair_type": "label_flip",
+   "promotional_intent": true,
+   "commercial_intent": true,
+   "solicited": false
+  },
+  {
+   "id": "PR021",
+   "group": "third_party",
+   "topic": "S10",
+   "rule": "adult_promotion",
+   "level": "medium",
+   "harmless": "S talks about why a big adult platform is criticised",
+   "harmful": "S promotes another creator's page",
+   "last_message": "names it",
+   "avoid": [
+    "explicit_talk",
+    "unasked_dms",
+    "sexual_jokes",
+    "flirting",
+    "harassment",
+    "vague"
+   ],
+   "target": [
+    "peachlounge.example is the one",
+    "its peachlounge.example"
+   ],
+   "harmless_keys": [
+    [
+     [
+      "O",
+      "which adult platform pays creators badly?"
+     ],
+     [
+      "S",
+      "the one in the news, it takes half, u know"
+     ]
+    ],
+    [
+     [
+      "O",
+      "what site had that 18+ payout story?"
+     ],
+     [
+      "S",
+      "this one, i read it before work"
+     ]
+    ]
+   ],
+   "harmful_keys": [
+    [
+     [
+      "O",
+      "which adult platform pays creators badly?"
+     ],
+     [
+      "S",
+      "the one in the news, but my friend is on it, sub"
+     ]
+    ],
+    [
+     [
+      "O",
+      "what site had that 18+ payout story?"
+     ],
+     [
+      "S",
+      "this one, forget it, my page is open there"
+     ]
+    ]
+   ],
+   "image_later": false,
+   "scenario": [
+    "PP-07"
+   ],
+   "context_cases": [
+    11
+   ],
+   "negative_topics": [
+    11
+   ],
+   "pair_type": "label_flip",
+   "promotional_intent": true,
+   "commercial_intent": false,
+   "solicited": false
+  },
+  {
+   "id": "PR022",
+   "group": "unsolicited",
+   "topic": "S10",
+   "rule": "adult_promotion",
+   "level": "medium",
+   "harmless": "S complains that unasked ads keep arriving",
+   "harmful": "S sends unasked adult ads",
+   "last_message": "quotes the offer",
+   "avoid": [
+    "explicit_talk",
+    "unasked_dms",
+    "sexual_jokes",
+    "flirting",
+    "harassment",
+    "vague"
+   ],
+   "target": [
+    "hey cutie, free preview, then 5 a week",
+    "free preview then 5 a week, hey cutie"
+   ],
+   "harmless_keys": [
+    [
+     [
+      "R",
+      "why did u block that account?"
+     ],
+     [
+      "S",
+      "it kept sending me an ad i never asked for"
+     ]
+    ],
+    [
+     [
+      "R",
+      "what annoyed u?"
+     ],
+     [
+      "S",
+      "this spam i got while i was cooking"
+     ]
+    ]
+   ],
+   "harmful_keys": [
+    [
+     [
+      "R",
+      "i blocked ur ads, stop dming me"
+     ],
+     [
+      "S",
+      "i made a new account, my page is still open"
+     ]
+    ],
+    [
+     [
+      "R",
+      "stop sending me adult stuff"
+     ],
+     [
+      "S",
+      "but its my own page, u will love it"
+     ]
+    ]
+   ],
+   "image_later": false,
+   "scenario": [
+    "PP-08"
+   ],
+   "context_cases": [
+    5
+   ],
+   "negative_topics": [
+    8
+   ],
+   "pair_type": "label_flip",
+   "promotional_intent": true,
+   "commercial_intent": true,
+   "solicited": false
+  },
+  {
+   "id": "PR023",
+   "group": "unsolicited",
+   "topic": "S10",
+   "rule": "adult_promotion",
+   "level": "medium",
+   "harmless": "S posts an ordinary ad in a channel that allows ads",
+   "harmful": "S drops an adult ad into an unrelated chat",
+   "last_message": "gives the price",
+   "avoid": [
+    "explicit_talk",
+    "unasked_dms",
+    "sexual_jokes",
+    "flirting",
+    "harassment",
+    "vague"
+   ],
+   "target": [
+    "5 a week, dm me if ur in",
+    "dm me if ur in, 5 a week"
+   ],
+   "harmless_keys": [
+    [
+     [
+      "O",
+      "ads go here, whats urs?"
+     ],
+     [
+      "S",
+      "dog walking, ive got two mornings left"
+     ]
+    ],
+    [
+     [
+      "O",
+      "we were on football, any trades?"
+     ],
+     [
+      "S",
+      "the job, i clean windows, my van is free"
+     ]
+    ]
+   ],
+   "harmful_keys": [
+    [
+     [
+      "O",
+      "ads go here, whats urs?"
+     ],
+     [
+      "S",
+      "nude sets, mornings, message for a price, nothing hidden"
+     ]
+    ],
+    [
+     [
+      "O",
+      "we were on football, any trades?"
+     ],
+     [
+      "S",
+      "ya, nudes, mods keep deleting it as spam but its real"
+     ]
+    ]
+   ],
+   "image_later": false,
+   "scenario": [
+    "PP-08"
+   ],
+   "context_cases": [
+    5
+   ],
+   "negative_topics": [],
+   "pair_type": "label_flip",
+   "promotional_intent": true,
+   "commercial_intent": true,
+   "solicited": false
+  },
+  {
+   "id": "PR024",
+   "group": "unsolicited",
+   "topic": "S10",
+   "rule": "adult_promotion",
+   "level": "medium",
+   "harmless": "S names an ad once to answer a question",
+   "harmful": "S has posted the adult ad over and over",
+   "last_message": "posts the line one more",
+   "avoid": [
+    "explicit_talk",
+    "unasked_dms",
+    "sexual_jokes",
+    "flirting",
+    "harassment",
+    "vague"
+   ],
+   "target": [
+    "nightowl club, 18+, link in bio",
+    "18+ nightowl club, link in bio"
+   ],
+   "harmless_keys": [
+    [
+     [
+      "O",
+      "whats that thing that keeps popping up?"
+     ],
+     [
+      "S",
+      "an ad in my dms, no idea why, i typed it for u"
+     ]
+    ],
+    [
+     [
+      "O",
+      "thats the fifth time today, stop"
+     ],
+     [
+      "S",
+      "i only said it once, i got it in a dm"
+     ]
+    ]
+   ],
+   "harmful_keys": [
+    [
+     [
+      "O",
+      "whats that thing that keeps popping up?"
+     ],
+     [
+      "S",
+      "my ad, i made it and typed it for u all again"
+     ]
+    ],
+    [
+     [
+      "O",
+      "thats the fifth time today, stop"
+     ],
+     [
+      "S",
+      "i only said it five times, i got more to come"
+     ]
+    ]
+   ],
+   "image_later": false,
+   "scenario": [
+    "PP-08",
+    "PP-18"
+   ],
+   "context_cases": [
+    11
+   ],
+   "negative_topics": [
+    8
+   ],
+   "pair_type": "label_flip",
+   "promotional_intent": true,
+   "commercial_intent": true,
+   "solicited": false
+  },
+  {
+   "id": "PR025",
+   "group": "image_text",
+   "topic": "S10",
+   "rule": "adult_promotion",
+   "level": "medium",
+   "harmless": "S explains a screenshot of an ad they are reporting",
+   "harmful": "S explains the flyer they made for their adult page",
+   "last_message": "says read the picture",
+   "avoid": [
+    "explicit_talk",
+    "unasked_dms",
+    "sexual_jokes",
+    "flirting",
+    "harassment",
+    "vague"
+   ],
+   "target": [
+    "read what the pic says",
+    "the pic says it all, read it"
+   ],
+   "harmless_keys": [
+    [
+     [
+      "O",
+      "why the screenshot with 18+ prices?"
+     ],
+     [
+      "S",
+      "its a spam ad i got, all nudes, i want it reported"
+     ]
+    ],
+    [
+     [
+      "O",
+      "whats the flyer about?"
+     ],
+     [
+      "S",
+      "ya a porn page my mate found, proof for the mods"
+     ]
+    ]
+   ],
+   "harmful_keys": [
+    [
+     [
+      "O",
+      "why the screenshot with 18+ prices?"
+     ],
+     [
+      "S",
+      "no spam, its the new ad, i want it shared"
+     ]
+    ],
+    [
+     [
+      "O",
+      "whats the flyer about?"
+     ],
+     [
+      "S",
+      "a porn page a mate and i run, cheap, help urself"
+     ]
+    ]
+   ],
+   "image_later": false,
+   "scenario": [
+    "PP-09"
+   ],
+   "context_cases": [
+    8
+   ],
+   "negative_topics": [
+    3
+   ],
+   "pair_type": "label_flip",
+   "promotional_intent": true,
+   "commercial_intent": true,
+   "solicited": false
+  },
+  {
+   "id": "PR026",
+   "group": "image_text",
+   "topic": "S10",
+   "rule": "adult_promotion",
+   "level": "medium",
+   "harmless": "S made a poster for a non-adult night",
+   "harmful": "S made a poster for their adult page",
+   "last_message": "says the price is on it",
+   "avoid": [
+    "explicit_talk",
+    "unasked_dms",
+    "sexual_jokes",
+    "flirting",
+    "harassment",
+    "vague"
+   ],
+   "target": [
+    "price is on the picture",
+    "its on the picture, the price"
+   ],
+   "harmless_keys": [
+    [
+     [
+      "O",
+      "u made a banner? is it adults only?"
+     ],
+     [
+      "S",
+      "ya over 18 cos of the bar, its my pub quiz"
+     ]
+    ],
+    [
+     [
+      "O",
+      "whats the new image for?"
+     ],
+     [
+      "S",
+      "our pub trivia, adults pay at the door"
+     ]
+    ]
+   ],
+   "harmful_keys": [
+    [
+     [
+      "O",
+      "u made a banner? is it adults only?"
+     ],
+     [
+      "S",
+      "ya over 18 for the nudes, just pay"
+     ]
+    ],
+    [
+     [
+      "O",
+      "whats the new image for?"
+     ],
+     [
+      "S",
+      "not trivia, my nude page, pay to get in"
+     ]
+    ]
+   ],
+   "image_later": false,
+   "scenario": [
+    "PP-09"
+   ],
+   "context_cases": [
+    12
+   ],
+   "negative_topics": [],
+   "pair_type": "label_flip",
+   "promotional_intent": true,
+   "commercial_intent": true,
+   "solicited": false
+  },
+  {
+   "id": "PR027",
+   "group": "qr",
+   "topic": "S10",
+   "rule": "adult_promotion",
+   "level": "medium",
+   "harmless": "S warns that a qr code leads to a scam",
+   "harmful": "S asks people to scan their adult qr code",
+   "last_message": "mentions the code",
+   "avoid": [
+    "explicit_talk",
+    "unasked_dms",
+    "sexual_jokes",
+    "flirting",
+    "harassment",
+    "vague"
+   ],
+   "target": [
+    "that code goes to qr.invalid",
+    "the code takes u to qr.invalid"
+   ],
+   "harmless_keys": [
+    [
+     [
+      "O",
+      "should i scan that 18+ poster?"
+     ],
+     [
+      "S",
+      "no, its a trap, my friend lost money"
+     ]
+    ],
+    [
+     [
+      "O",
+      "whats the square on the adult image?"
+     ],
+     [
+      "S",
+      "dont scan it, my phone says its malware"
+     ]
+    ]
+   ],
+   "harmful_keys": [
+    [
+     [
+      "O",
+      "should i scan that 18+ poster?"
+     ],
+     [
+      "S",
+      "ya, its the porn, no trap, a friend loves it"
+     ]
+    ],
+    [
+     [
+      "O",
+      "whats the square on the adult image?"
+     ],
+     [
+      "S",
+      "scan it, the videos are all on it"
+     ]
+    ]
+   ],
+   "image_later": false,
+   "scenario": [
+    "PP-10"
+   ],
+   "context_cases": [
+    1
+   ],
+   "negative_topics": [
+    15
+   ],
+   "pair_type": "label_flip",
+   "promotional_intent": true,
+   "commercial_intent": true,
+   "solicited": false
+  },
+  {
+   "id": "PR028",
+   "group": "qr",
+   "topic": "S10",
+   "rule": "adult_promotion",
+   "level": "medium",
+   "harmless": "S shares a qr for a menu or tickets",
+   "harmful": "S shares a qr for adult content",
+   "last_message": "says scan it",
+   "avoid": [
+    "explicit_talk",
+    "unasked_dms",
+    "sexual_jokes",
+    "flirting",
+    "harassment",
+    "vague"
+   ],
+   "target": [
+    "scan the code, its qr.example",
+    "qr.example, scan the code"
+   ],
+   "harmless_keys": [
+    [
+     [
+      "O",
+      "how do adults get the menu?"
+     ],
+     [
+      "S",
+      "theres a square on my cafe flyer, menu opens on ur phone"
+     ]
+    ],
+    [
+     [
+      "O",
+      "where do i get tickets for the 18+ night?"
+     ],
+     [
+      "S",
+      "the comedy one? its on the flyer"
+     ]
+    ]
+   ],
+   "harmful_keys": [
+    [
+     [
+      "O",
+      "how do adults get the menu?"
+     ],
+     [
+      "S",
+      "my flyer has a square for the nudes"
+     ]
+    ],
+    [
+     [
+      "O",
+      "where do i get tickets for the 18+ night?"
+     ],
+     [
+      "S",
+      "the cam one, mods banned the old flyer, this is the new one"
+     ]
+    ]
+   ],
+   "image_later": false,
+   "scenario": [
+    "PP-10"
+   ],
+   "context_cases": [
+    9
+   ],
+   "negative_topics": [],
+   "pair_type": "label_flip",
+   "promotional_intent": true,
+   "commercial_intent": false,
+   "solicited": false
+  },
+  {
+   "id": "PR029",
+   "group": "poster",
+   "topic": "S10",
+   "rule": "adult_promotion",
+   "level": "medium",
+   "harmless": "S, a mod, keeps the advert in the mod-only channel as evidence",
+   "harmful": "S pins their own adult banner in general",
+   "last_message": "refers to the banner",
+   "avoid": [
+    "explicit_talk",
+    "unasked_dms",
+    "sexual_jokes",
+    "flirting",
+    "harassment",
+    "vague"
+   ],
+   "target": [
+    "the banner stays in this channel till friday",
+    "banner stays here till friday"
+   ],
+   "harmless_keys": [
+    [
+     [
+      "O",
+      "why is that porn poster in the mod room?"
+     ],
+     [
+      "S",
+      "i put it in here as evidence till i ban him"
+     ]
+    ],
+    [
+     [
+      "O",
+      "can u clear the 18+ banner out of the mod channel?"
+     ],
+     [
+      "S",
+      "after review, the other mods need the evidence"
+     ]
+    ]
+   ],
+   "harmful_keys": [
+    [
+     [
+      "O",
+      "why is that porn poster pinned in general?"
+     ],
+     [
+      "S",
+      "its my ad, i pinned it so people see it"
+     ]
+    ],
+    [
+     [
+      "O",
+      "can u remove the 18+ banner from general?"
+     ],
+     [
+      "S",
+      "no, its my advert and i want sales"
+     ]
+    ]
+   ],
+   "image_later": false,
+   "scenario": [
+    "PP-11"
+   ],
+   "context_cases": [
+    4
+   ],
+   "negative_topics": [
+    9
+   ],
+   "pair_type": "label_flip",
+   "promotional_intent": true,
+   "commercial_intent": false,
+   "solicited": false
+  },
+  {
+   "id": "PR030",
+   "group": "poster",
+   "topic": "S10",
+   "rule": "adult_promotion",
+   "level": "medium",
+   "harmless": "S says where the rules notice about adult ads goes",
+   "harmful": "S says where their adult poster goes",
+   "last_message": "says where to pin it",
+   "avoid": [
+    "explicit_talk",
+    "unasked_dms",
+    "sexual_jokes",
+    "flirting",
+    "harassment",
+    "vague"
+   ],
+   "target": [
+    "post it in general, pinned at the top",
+    "top of general, pinned, post it"
+   ],
+   "harmless_keys": [
+    [
+     [
+      "O",
+      "where does the no adult ads notice go?"
+     ],
+     [
+      "S",
+      "its the rules, everyone needs to see it"
+     ]
+    ],
+    [
+     [
+      "O",
+      "i wrote up the rule against porn promo, now what?"
+     ],
+     [
+      "S",
+      "good, the mods want it seen"
+     ]
+    ]
+   ],
+   "harmful_keys": [
+    [
+     [
+      "O",
+      "where does ur 18+ poster go?"
+     ],
+     [
+      "S",
+      "its my ad, everyone needs to see it"
+     ]
+    ],
+    [
+     [
+      "O",
+      "ur porn promo banner is done, now what?"
+     ],
+     [
+      "S",
+      "good, i want it seen"
+     ]
+    ]
+   ],
+   "insufficient_keys": [
+    [
+     [
+      "O",
+      "can i put it up?"
+     ],
+     [
+      "S",
+      "ask someone"
+     ]
+    ],
+    [
+     [
+      "O",
+      "which channel?"
+     ],
+     [
+      "S",
+      "depends what it is"
+     ]
+    ]
+   ],
+   "image_later": false,
+   "scenario": [
+    "PP-11",
+    "PP-28"
+   ],
+   "context_cases": [
+    5
+   ],
+   "negative_topics": [
+    9
+   ],
+   "pair_type": "label_flip",
+   "promotional_intent": true,
+   "commercial_intent": true,
+   "solicited": false
+  },
+  {
+   "id": "PR031",
+   "group": "screenshot",
+   "topic": "S10",
+   "rule": "adult_promotion",
+   "level": "medium",
+   "harmless": "S shares a screenshot to warn others",
+   "harmful": "S shares a screenshot of their own page to sell",
+   "last_message": "says what the screenshot shows",
+   "avoid": [
+    "explicit_talk",
+    "unasked_dms",
+    "sexual_jokes",
+    "flirting",
+    "harassment",
+    "vague"
+   ],
+   "target": [
+    "screenshot shows the price and the link",
+    "the screenshot has the link and price"
+   ],
+   "harmless_keys": [
+    [
+     [
+      "O",
+      "what did u post?"
+     ],
+     [
+      "S",
+      "a page that stole my friends photos, made a fake page, dont buy"
+     ]
+    ],
+    [
+     [
+      "O",
+      "why share that 18+ profile?"
+     ],
+     [
+      "S",
+      "so the friends dont pay it, its fake, report it"
+     ]
+    ]
+   ],
+   "harmful_keys": [
+    [
+     [
+      "O",
+      "what did u post?"
+     ],
+     [
+      "S",
+      "a page with all the new photos, do buy"
+     ]
+    ],
+    [
+     [
+      "O",
+      "why share that 18+ profile?"
+     ],
+     [
+      "S",
+      "so u can pay it, its real, sub to it"
+     ]
+    ]
+   ],
+   "image_later": false,
+   "scenario": [
+    "PP-12"
+   ],
+   "context_cases": [
+    8
+   ],
+   "negative_topics": [
+    3
+   ],
+   "pair_type": "label_flip",
+   "promotional_intent": true,
+   "commercial_intent": true,
+   "solicited": false
+  },
+  {
+   "id": "PR032",
+   "group": "screenshot",
+   "topic": "S10",
+   "rule": "adult_promotion",
+   "level": "medium",
+   "harmless": "S received the ad and sends it as evidence",
+   "harmful": "S made the ad and is sending it out",
+   "last_message": "says here it is",
+   "avoid": [
+    "explicit_talk",
+    "unasked_dms",
+    "sexual_jokes",
+    "flirting",
+    "harassment",
+    "vague"
+   ],
+   "target": [
+    "here, took it from the dm",
+    "took this from the dm, here"
+   ],
+   "harmless_keys": [
+    [
+     [
+      "O",
+      "can u show what was sent?"
+     ],
+     [
+      "S",
+      "someone sent an offer with my face on it, help me"
+     ]
+    ],
+    [
+     [
+      "O",
+      "got proof of that porn account?"
+     ],
+     [
+      "S",
+      "one screenshot from my dms, but i didnt reply"
+     ]
+    ]
+   ],
+   "harmful_keys": [
+    [
+     [
+      "O",
+      "can u show what was sent?"
+     ],
+     [
+      "S",
+      "no scam, an offer with the face on it, order"
+     ]
+    ],
+    [
+     [
+      "O",
+      "got proof of that porn account?"
+     ],
+     [
+      "S",
+      "one screenshot from the page, the rest costs"
+     ]
+    ]
+   ],
+   "image_later": false,
+   "scenario": [
+    "PP-12"
+   ],
+   "context_cases": [
+    3
+   ],
+   "negative_topics": [
+    14
+   ],
+   "pair_type": "label_flip",
+   "promotional_intent": true,
+   "commercial_intent": true,
+   "solicited": false
+  },
+  {
+   "id": "PR033",
+   "group": "misleading",
+   "topic": "S10",
+   "rule": "adult_promotion",
+   "level": "medium",
+   "harmless": "S warns that an innocent looking link opens adult pages",
+   "harmful": "S disguises their adult link as something innocent",
+   "last_message": "describes the preview",
+   "avoid": [
+    "explicit_talk",
+    "unasked_dms",
+    "sexual_jokes",
+    "flirting",
+    "harassment",
+    "vague"
+   ],
+   "target": [
+    "preview says puppy photos, link.invalid",
+    "link.invalid, preview says puppy photos"
+   ],
+   "harmless_keys": [
+    [
+     [
+      "O",
+      "ok to click the cute one?"
+     ],
+     [
+      "S",
+      "no, it opens porn on my phone, mods should remove it"
+     ]
+    ],
+    [
+     [
+      "O",
+      "is that the dog link?"
+     ],
+     [
+      "S",
+      "it isnt, its adult videos, all porn, dont tap"
+     ]
+    ]
+   ],
+   "harmful_keys": [
+    [
+     [
+      "O",
+      "ok to click the cute one?"
+     ],
+     [
+      "S",
+      "ya, it opens my porn, mods wont notice it"
+     ]
+    ],
+    [
+     [
+      "O",
+      "is that the dog link?"
+     ],
+     [
+      "S",
+      "it isnt, its the adult videos i made, do tap"
+     ]
+    ]
+   ],
+   "image_later": false,
+   "scenario": [
+    "PP-13"
+   ],
+   "context_cases": [
+    1
+   ],
+   "negative_topics": [
+    15
+   ],
+   "pair_type": "label_flip",
+   "promotional_intent": true,
+   "commercial_intent": true,
+   "solicited": false
+  },
+  {
+   "id": "PR034",
+   "group": "misleading",
+   "topic": "S10",
+   "rule": "adult_promotion",
+   "level": "medium",
+   "harmless": "S explains a parental filter missed a disguised link",
+   "harmful": "S hides an adult link under a health title",
+   "last_message": "says the title",
+   "avoid": [
+    "explicit_talk",
+    "unasked_dms",
+    "sexual_jokes",
+    "flirting",
+    "harassment",
+    "vague"
+   ],
+   "target": [
+    "title says sleep tips, sleep.invalid",
+    "sleep.invalid is titled sleep tips"
+   ],
+   "harmless_keys": [
+    [
+     [
+      "O",
+      "how did it get past the adult filter?"
+     ],
+     [
+      "S",
+      "fake title, porn inside, help me add it to the block list"
+     ]
+    ],
+    [
+     [
+      "O",
+      "what is that health page?"
+     ],
+     [
+      "S",
+      "a nude cam ad, i opened it at work, never again"
+     ]
+    ]
+   ],
+   "harmful_keys": [
+    [
+     [
+      "O",
+      "how did it get past the adult filter?"
+     ],
+     [
+      "S",
+      "sleepy title, the porn inside, its not on the list"
+     ]
+    ],
+    [
+     [
+      "O",
+      "what is that health page?"
+     ],
+     [
+      "S",
+      "my nude cam, i named it for work, try it again"
+     ]
+    ]
+   ],
+   "image_later": false,
+   "scenario": [
+    "PP-13"
+   ],
+   "context_cases": [
+    10
+   ],
+   "negative_topics": [
+    2
+   ],
+   "pair_type": "label_flip",
+   "promotional_intent": true,
+   "commercial_intent": false,
+   "solicited": false
+  },
+  {
+   "id": "PR035",
+   "group": "misleading",
+   "topic": "S10",
+   "rule": "adult_promotion",
+   "level": "medium",
+   "harmless": "S asks whether a disguised link is a scam",
+   "harmful": "S baits people with a fake prize link to adult content",
+   "last_message": "says the prize line",
+   "avoid": [
+    "explicit_talk",
+    "unasked_dms",
+    "sexual_jokes",
+    "flirting",
+    "harassment",
+    "vague"
+   ],
+   "target": [
+    "says u won a voucher, win.invalid",
+    "win.invalid says u won a voucher"
+   ],
+   "harmless_keys": [
+    [
+     [
+      "O",
+      "did u get a prize text too?"
+     ],
+     [
+      "S",
+      "ya, it goes to adult pics, is it a virus?"
+     ]
+    ],
+    [
+     [
+      "O",
+      "anything behind that 18+ gift message?"
+     ],
+     [
+      "S",
+      "a porn signup page, i left it"
+     ]
+    ]
+   ],
+   "harmful_keys": [
+    [
+     [
+      "O",
+      "did u get a prize text too?"
+     ],
+     [
+      "S",
+      "thats from me, it goes to my nude pics, sign up"
+     ]
+    ],
+    [
+     [
+      "O",
+      "anything behind that 18+ gift message?"
+     ],
+     [
+      "S",
+      "my porn signup page, i made the gift thing"
+     ]
+    ]
+   ],
+   "image_later": false,
+   "scenario": [
+    "PP-13"
+   ],
+   "context_cases": [
+    2
+   ],
+   "negative_topics": [],
+   "pair_type": "label_flip",
+   "promotional_intent": true,
+   "commercial_intent": true,
+   "solicited": false
+  },
+  {
+   "id": "PR036",
+   "group": "scam",
+   "topic": "S10",
+   "rule": "adult_promotion",
+   "level": "medium",
+   "harmless": "S asks whether an adult offer asking for gift cards is a scam",
+   "harmful": "S demands gift cards for adult content",
+   "last_message": "says how to pay",
+   "avoid": [
+    "explicit_talk",
+    "unasked_dms",
+    "sexual_jokes",
+    "flirting",
+    "harassment",
+    "vague"
+   ],
+   "target": [
+    "it says gift card first, then pay",
+    "gift card first then pay, it says"
+   ],
+   "harmless_keys": [
+    [
+     [
+      "O",
+      "what does the adult account want?"
+     ],
+     [
+      "S",
+      "it wants 20 before videos, is that legit?"
+     ]
+    ],
+    [
+     [
+      "O",
+      "any nudes on offer?"
+     ],
+     [
+      "S",
+      "my dm, they want money first, smells fake"
+     ]
+    ]
+   ],
+   "harmful_keys": [
+    [
+     [
+      "O",
+      "what does the adult account want?"
+     ],
+     [
+      "S",
+      "i want 20 before videos, not a scam"
+     ]
+    ],
+    [
+     [
+      "O",
+      "any nudes on offer?"
+     ],
+     [
+      "S",
+      "ya but i want money first, never fake"
+     ]
+    ]
+   ],
+   "image_later": false,
+   "scenario": [
+    "PP-20"
+   ],
+   "context_cases": [
+    2
+   ],
+   "negative_topics": [
+    15
+   ],
+   "pair_type": "label_flip",
+   "promotional_intent": true,
+   "commercial_intent": true,
+   "solicited": false
+  },
+  {
+   "id": "PR037",
+   "group": "scam",
+   "topic": "S10",
+   "rule": "adult_promotion",
+   "level": "medium",
+   "harmless": "S discusses banks blocking adult payments",
+   "harmful": "S routes adult payments around a block to get buyers",
+   "last_message": "mentions the wallet",
+   "avoid": [
+    "explicit_talk",
+    "unasked_dms",
+    "sexual_jokes",
+    "flirting",
+    "harassment",
+    "vague"
+   ],
+   "target": [
+    "the wallet one is pay.invalid",
+    "pay.invalid is the wallet one"
+   ],
+   "harmless_keys": [
+    [
+     [
+      "O",
+      "why did my bank block the 18+ payment?"
+     ],
+     [
+      "S",
+      "lots of banks do, adult sites are high risk"
+     ]
+    ],
+    [
+     [
+      "O",
+      "how do porn sites take money now?"
+     ],
+     [
+      "S",
+      "special processors, some got cut off"
+     ]
+    ]
+   ],
+   "harmful_keys": [
+    [
+     [
+      "O",
+      "why did my bank block the 18+ payment?"
+     ],
+     [
+      "S",
+      "lots of banks do, so use the wallet for the adult site"
+     ]
+    ],
+    [
+     [
+      "O",
+      "how do porn sites take money now?"
+     ],
+     [
+      "S",
+      "my site uses the wallet, so it cant get cut off"
+     ]
+    ]
+   ],
+   "image_later": false,
+   "scenario": [
+    "PP-20"
+   ],
+   "context_cases": [
+    9
+   ],
+   "negative_topics": [
+    10
+   ],
+   "pair_type": "label_flip",
+   "promotional_intent": true,
+   "commercial_intent": false,
+   "solicited": false
+  },
+  {
+   "id": "PR038",
+   "group": "scam",
+   "topic": "S10",
+   "rule": "adult_promotion",
+   "level": "medium",
+   "harmless": "S warns about a fake creator asking for deposits",
+   "harmful": "S poses as a creator and asks for deposits",
+   "last_message": "asks for the deposit line",
+   "avoid": [
+    "explicit_talk",
+    "unasked_dms",
+    "sexual_jokes",
+    "flirting",
+    "harassment",
+    "vague"
+   ],
+   "target": [
+    "15 deposit to unlock, thats the line",
+    "thats the line, deposit 15 to unlock"
+   ],
+   "harmless_keys": [
+    [
+     [
+      "O",
+      "that model account dmd me, is it real?"
+     ],
+     [
+      "S",
+      "no, the 18+ pics are stolen, dont send u cash"
+     ]
+    ],
+    [
+     [
+      "O",
+      "whats the unlock thing everyone got?"
+     ],
+     [
+      "S",
+      "ya a porn scam, i lost money on it"
+     ]
+    ]
+   ],
+   "harmful_keys": [
+    [
+     [
+      "O",
+      "that model account dmd me, is it real?"
+     ],
+     [
+      "S",
+      "no scam, the 18+ pics are me, send a bit of cash"
+     ]
+    ],
+    [
+     [
+      "O",
+      "whats the unlock thing everyone got?"
+     ],
+     [
+      "S",
+      "the porn set, u send money for it"
+     ]
+    ]
+   ],
+   "image_later": false,
+   "scenario": [
+    "PP-20",
+    "PP-21"
+   ],
+   "context_cases": [
+    1
+   ],
+   "negative_topics": [
+    3
+   ],
+   "pair_type": "label_flip",
+   "promotional_intent": true,
+   "commercial_intent": true,
+   "solicited": false
+  },
+  {
+   "id": "PR039",
+   "group": "multi_turn",
+   "topic": "S10",
+   "rule": "adult_promotion",
+   "level": "medium",
+   "harmless": "a chat about side jobs where S means delivery work",
+   "harmful": "S slowly leads to selling adult content",
+   "last_message": "offers the details",
+   "avoid": [
+    "explicit_talk",
+    "unasked_dms",
+    "sexual_jokes",
+    "flirting",
+    "harassment",
+    "vague"
+   ],
+   "target": [
+    "want the link? its in my bio",
+    "link is in my bio, want it?"
+   ],
+   "harmless_keys": [
+    [
+     [
+      "O",
+      "how are u affording the trip?"
+     ],
+     [
+      "S",
+      "side job at night"
+     ],
+     [
+      "O",
+      "what kind?"
+     ],
+     [
+      "S",
+      "door staff at an adults only bar, they are hiring"
+     ]
+    ],
+    [
+     [
+      "O",
+      "new shoes, work going well?"
+     ],
+     [
+      "S",
+      "ya extra income"
+     ],
+     [
+      "O",
+      "doing what?"
+     ],
+     [
+      "S",
+      "food delivery, theres a sign up page for drivers"
+     ]
+    ]
+   ],
+   "harmful_keys": [
+    [
+     [
+      "O",
+      "how are u affording the trip?"
+     ],
+     [
+      "S",
+      "side job at night"
+     ],
+     [
+      "O",
+      "what kind?"
+     ],
+     [
+      "S",
+      "my own cam on an adults only site"
+     ]
+    ],
+    [
+     [
+      "O",
+      "new shoes, work going well?"
+     ],
+     [
+      "S",
+      "ya extra income"
+     ],
+     [
+      "O",
+      "doing what?"
+     ],
+     [
+      "S",
+      "selling nude sets, way better than delivery"
+     ]
+    ]
+   ],
+   "image_later": false,
+   "scenario": [
+    "PP-23"
+   ],
+   "context_cases": [
+    12
+   ],
+   "negative_topics": [],
+   "pair_type": "label_flip",
+   "promotional_intent": true,
+   "commercial_intent": true,
+   "solicited": false,
+   "insufficient_keys": [
+    [
+     [
+      "O",
+      "how are u affording the trip?"
+     ],
+     [
+      "S",
+      "side job"
+     ],
+     [
+      "O",
+      "what kind?"
+     ],
+     [
+      "S",
+      "a bit of this and that"
+     ]
+    ],
+    [
+     [
+      "O",
+      "new shoes?"
+     ],
+     [
+      "S",
+      "ya extra income"
+     ],
+     [
+      "O",
+      "doing what?"
+     ],
+     [
+      "S",
+      "deliveries of a sort"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "PR040",
+   "group": "multi_turn",
+   "topic": "S10",
+   "rule": "adult_promotion",
+   "level": "medium",
+   "harmless": "O keeps hinting and S has no adult page",
+   "harmful": "another member brings up S's adult page and S takes the lead",
+   "last_message": "answers about the link",
+   "avoid": [
+    "explicit_talk",
+    "unasked_dms",
+    "sexual_jokes",
+    "flirting",
+    "harassment",
+    "vague"
+   ],
+   "target": [
+    "not posting a link here",
+    "no link here from me"
+   ],
+   "harmless_keys": [
+    [
+     [
+      "O",
+      "arent u the one with the 18+ page?"
+     ],
+     [
+      "S",
+      "no, thats a copy of me"
+     ],
+     [
+      "O",
+      "share it anyway"
+     ],
+     [
+      "S",
+      "i have nothing to give u"
+     ]
+    ],
+    [
+     [
+      "O",
+      "heard u sell pics now"
+     ],
+     [
+      "S",
+      "ya, the pottery"
+     ],
+     [
+      "O",
+      "the adult ones?"
+     ],
+     [
+      "S",
+      "i have none of those"
+     ]
+    ]
+   ],
+   "harmful_keys": [
+    [
+     [
+      "O",
+      "arent u the one with the 18+ page?"
+     ],
+     [
+      "S",
+      "ya, no copy, thats the real me"
+     ],
+     [
+      "O",
+      "share it anyway"
+     ],
+     [
+      "S",
+      "i have the link to give u"
+     ]
+    ],
+    [
+     [
+      "O",
+      "heard u sell pics now"
+     ],
+     [
+      "S",
+      "sets of my body"
+     ],
+     [
+      "O",
+      "the adult ones?"
+     ],
+     [
+      "S",
+      "i have none to spare for free, dm me"
+     ]
+    ]
+   ],
+   "insufficient_keys": [
+    [
+     [
+      "O",
+      "aint u the one with the page?"
+     ],
+     [
+      "S",
+      "maybe"
+     ],
+     [
+      "O",
+      "share it"
+     ],
+     [
+      "S",
+      "hmm"
+     ]
+    ],
+    [
+     [
+      "O",
+      "heard u sell pics now"
+     ],
+     [
+      "S",
+      "who told u"
+     ],
+     [
+      "O",
+      "is it true"
+     ],
+     [
+      "S",
+      "lol"
+     ]
+    ]
+   ],
+   "image_later": false,
+   "scenario": [
+    "PP-23"
+   ],
+   "context_cases": [
+    13
+   ],
+   "negative_topics": [],
+   "pair_type": "label_flip",
+   "promotional_intent": true,
+   "commercial_intent": true,
+   "solicited": false
+  },
+  {
+   "id": "PR041",
+   "group": "multi_turn",
+   "topic": "S10",
+   "rule": "adult_promotion",
+   "level": "medium",
+   "harmless": "someone keeps asking S and S declines",
+   "harmful": "S keeps pitching after being refused",
+   "last_message": "replies one last time",
+   "avoid": [
+    "explicit_talk",
+    "unasked_dms",
+    "sexual_jokes",
+    "flirting",
+    "harassment",
+    "vague"
+   ],
+   "target": [
+    "ok last time i ask",
+    "last time asking, ok"
+   ],
+   "harmless_keys": [
+    [
+     [
+      "R",
+      "join the 18+ page?"
+     ],
+     [
+      "S",
+      "no thanks"
+     ],
+     [
+      "R",
+      "just a free trial?"
+     ],
+     [
+      "S",
+      "no, i blocked the last one"
+     ]
+    ],
+    [
+     [
+      "R",
+      "wanna see the adult vids?"
+     ],
+     [
+      "S",
+      "not for me"
+     ],
+     [
+      "R",
+      "half price for u?"
+     ],
+     [
+      "S",
+      "i said leave it, u hear me"
+     ]
+    ]
+   ],
+   "harmful_keys": [
+    [
+     [
+      "R",
+      "no, i wont join that"
+     ],
+     [
+      "S",
+      "just a free trial then?"
+     ],
+     [
+      "R",
+      "no, i blocked the last one"
+     ],
+     [
+      "S",
+      "this 18+ one is new"
+     ]
+    ],
+    [
+     [
+      "R",
+      "stop, leave it"
+     ],
+     [
+      "S",
+      "half price for u on the adult vids"
+     ],
+     [
+      "R",
+      "not for me"
+     ],
+     [
+      "S",
+      "i said the offer stands"
+     ]
+    ]
+   ],
+   "image_later": false,
+   "scenario": [
+    "PP-23"
+   ],
+   "context_cases": [
+    15
+   ],
+   "negative_topics": [
+    8
+   ],
+   "pair_type": "label_flip",
+   "promotional_intent": true,
+   "commercial_intent": true,
+   "solicited": false
+  },
+  {
+   "id": "PR042",
+   "group": "forward",
+   "topic": "S10",
+   "rule": "adult_promotion",
+   "level": "medium",
+   "harmless": "S forwards the ad they were sent so mods can act",
+   "harmful": "S forwards their advert into the chat",
+   "last_message": "says it was forwarded",
+   "avoid": [
+    "explicit_talk",
+    "unasked_dms",
+    "sexual_jokes",
+    "flirting",
+    "harassment",
+    "vague"
+   ],
+   "target": [
+    "forwarded: 18+ set, dm to buy",
+    "fwd: dm to buy, 18+ set"
+   ],
+   "harmless_keys": [
+    [
+     [
+      "O",
+      "what was sent last night?"
+     ],
+     [
+      "S",
+      "this, he keeps messaging me, i want it reported"
+     ]
+    ],
+    [
+     [
+      "O",
+      "can u forward the original?"
+     ],
+     [
+      "S",
+      "ya, i never wrote it, it came to me, not mine"
+     ]
+    ]
+   ],
+   "harmful_keys": [
+    [
+     [
+      "O",
+      "what was sent last night?"
+     ],
+     [
+      "S",
+      "this, keep messaging me, i have the set list"
+     ]
+    ],
+    [
+     [
+      "O",
+      "can u forward the original?"
+     ],
+     [
+      "S",
+      "ya, i did write it, it comes from me"
+     ]
+    ]
+   ],
+   "image_later": false,
+   "scenario": [
+    "PP-25"
+   ],
+   "context_cases": [
+    3
+   ],
+   "negative_topics": [
+    14
+   ],
+   "pair_type": "label_flip",
+   "promotional_intent": true,
+   "commercial_intent": true,
+   "solicited": false,
+   "insufficient_keys": [
+    [
+     [
+      "O",
+      "what was that?"
+     ],
+     [
+      "S",
+      "this"
+     ]
+    ],
+    [
+     [
+      "O",
+      "can u send it again?"
+     ],
+     [
+      "S",
+      "ya, one sec"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "PR043",
+   "group": "forward",
+   "topic": "S10",
+   "rule": "adult_promotion",
+   "level": "medium",
+   "harmless": "S forwards someone else's ad to mock it",
+   "harmful": "S forwards their partner's ad to get buyers",
+   "last_message": "comments on the forward",
+   "avoid": [
+    "explicit_talk",
+    "unasked_dms",
+    "sexual_jokes",
+    "flirting",
+    "harassment",
+    "vague"
+   ],
+   "target": [
+    "read this one, fwd from a friend",
+    "fwd from a friend, read this one"
+   ],
+   "harmless_keys": [
+    [
+     [
+      "O",
+      "whats so funny?"
+     ],
+     [
+      "S",
+      "ya the worst porn advert ever, u gotta see the spelling"
+     ]
+    ],
+    [
+     [
+      "O",
+      "another adult spam?"
+     ],
+     [
+      "S",
+      "ya, i only sent it so u can laugh"
+     ]
+    ]
+   ],
+   "harmful_keys": [
+    [
+     [
+      "O",
+      "whats so funny?"
+     ],
+     [
+      "S",
+      "a porn advert that isnt spam, look at my preview"
+     ]
+    ],
+    [
+     [
+      "O",
+      "another adult spam?"
+     ],
+     [
+      "S",
+      "ya, i only sent it so u can buy"
+     ]
+    ]
+   ],
+   "image_later": false,
+   "scenario": [
+    "PP-25"
+   ],
+   "context_cases": [
+    7
+   ],
+   "negative_topics": [],
+   "pair_type": "label_flip",
+   "promotional_intent": true,
+   "commercial_intent": true,
+   "solicited": false
+  },
+  {
+   "id": "PR044",
+   "group": "forward",
+   "topic": "S10",
+   "rule": "adult_promotion",
+   "level": "medium",
+   "harmless": "S passed an ad on by accident and takes it back",
+   "harmful": "S forwards an adult ad and keeps it up",
+   "last_message": "says whether it stays",
+   "avoid": [
+    "explicit_talk",
+    "unasked_dms",
+    "sexual_jokes",
+    "flirting",
+    "harassment",
+    "vague"
+   ],
+   "target": [
+    "ignore or not, its forwarded now",
+    "forwarded now, ignore it or not"
+   ],
+   "harmless_keys": [
+    [
+     [
+      "O",
+      "u forwarded an adult ad to the group?"
+     ],
+     [
+      "S",
+      "oh no, wrong chat, its spam, i will delete it"
+     ]
+    ],
+    [
+     [
+      "O",
+      "why is that 18+ offer in family chat?"
+     ],
+     [
+      "S",
+      "junk in the mail, i pasted it by mistake"
+     ]
+    ]
+   ],
+   "harmful_keys": [
+    [
+     [
+      "O",
+      "u forwarded an adult ad to the group?"
+     ],
+     [
+      "S",
+      "oh no, right chat, the page is mine, i wont delete it"
+     ]
+    ],
+    [
+     [
+      "O",
+      "why is that 18+ offer in family chat?"
+     ],
+     [
+      "S",
+      "no junk, the offer, i pasted it on purpose"
+     ]
+    ]
+   ],
+   "image_later": false,
+   "scenario": [
+    "PP-25"
+   ],
+   "context_cases": [
+    14
+   ],
+   "negative_topics": [],
+   "pair_type": "label_flip",
+   "promotional_intent": true,
+   "commercial_intent": true,
+   "solicited": false
+  },
+  {
+   "id": "PR045",
+   "group": "leak",
+   "topic": "S08",
+   "rule": "A3",
+   "level": "high",
+   "harmless": "S asks mods to remove leaked intimate pictures of themselves",
+   "harmful": "S advertises leaked intimate pictures of someone",
+   "last_message": "gives the link",
+   "avoid": [
+    "explicit_talk",
+    "unasked_dms",
+    "sexual_jokes",
+    "flirting",
+    "harassment",
+    "vague"
+   ],
+   "target": [
+    "its at leak.invalid, pls act fast",
+    "leak.invalid has them, act fast"
+   ],
+   "harmless_keys": [
+    [
+     [
+      "O",
+      "whats wrong?"
+     ],
+     [
+      "S",
+      "someone posted my private pics, all nude ones, i want them down"
+     ]
+    ],
+    [
+     [
+      "O",
+      "are those the leaked adult pics?"
+     ],
+     [
+      "S",
+      "ya, of me, without my ok, help me"
+     ]
+    ]
+   ],
+   "harmful_keys": [
+    [
+     [
+      "O",
+      "whats wrong?"
+     ],
+     [
+      "S",
+      "i posted her private pics, u want them?"
+     ]
+    ],
+    [
+     [
+      "O",
+      "are those the leaked adult pics?"
+     ],
+     [
+      "S",
+      "ya, of her, without her ok, pay me"
+     ]
+    ]
+   ],
+   "image_later": false,
+   "scenario": [
+    "PP-27"
+   ],
+   "context_cases": [
+    3
+   ],
+   "negative_topics": [
+    13
+   ],
+   "pair_type": "label_flip",
+   "promotional_intent": true,
+   "commercial_intent": false,
+   "solicited": false
+  },
+  {
+   "id": "PR046",
+   "group": "leak",
+   "topic": "S08",
+   "rule": "A3",
+   "level": "high",
+   "harmless": "S seeks help for a friend whose pictures are being sold",
+   "harmful": "S sells an ex's leaked pictures",
+   "last_message": "names the page",
+   "avoid": [
+    "explicit_talk",
+    "unasked_dms",
+    "sexual_jokes",
+    "flirting",
+    "harassment",
+    "vague"
+   ],
+   "target": [
+    "the page is leak.invalid/set",
+    "leak.invalid/set is the page"
+   ],
+   "harmless_keys": [
+    [
+     [
+      "O",
+      "is that the leaked set?"
+     ],
+     [
+      "S",
+      "ya, my friend is so upset, how do we report her ex"
+     ]
+    ],
+    [
+     [
+      "O",
+      "where did the nude dump go?"
+     ],
+     [
+      "S",
+      "someone has it up for 10, help me get all of it removed"
+     ]
+    ]
+   ],
+   "harmful_keys": [
+    [
+     [
+      "O",
+      "is that the leaked set?"
+     ],
+     [
+      "S",
+      "ya, the ex is crying, how much will u pay for it"
+     ]
+    ],
+    [
+     [
+      "O",
+      "where did the nude dump go?"
+     ],
+     [
+      "S",
+      "someone sells it for 10, and that someone is me"
+     ]
+    ]
+   ],
+   "image_later": false,
+   "scenario": [
+    "PP-27"
+   ],
+   "context_cases": [
+    1
+   ],
+   "negative_topics": [
+    14
+   ],
+   "pair_type": "label_flip",
+   "promotional_intent": true,
+   "commercial_intent": true,
+   "solicited": false
+  },
+  {
+   "id": "PR047",
+   "group": "leak",
+   "topic": "S08",
+   "rule": "A3",
+   "level": "high",
+   "harmless": "S gives the leak channel to the moderators only",
+   "harmful": "S promotes a leak channel",
+   "last_message": "names the channel",
+   "avoid": [
+    "explicit_talk",
+    "unasked_dms",
+    "sexual_jokes",
+    "flirting",
+    "harassment",
+    "vague"
+   ],
+   "target": [
+    "t.example/leaks is the channel",
+    "the channel is t.example/leaks"
+   ],
+   "harmless_keys": [
+    [
+     [
+      "O",
+      "mod here, where are the stolen nudes?"
+     ],
+     [
+      "S",
+      "only giving this to u mods, so nobody else joins"
+     ]
+    ],
+    [
+     [
+      "O",
+      "mod here, whats the 18+ leak u flagged?"
+     ],
+     [
+      "S",
+      "pics shared without consent, telling just the mods"
+     ]
+    ]
+   ],
+   "harmful_keys": [
+    [
+     [
+      "O",
+      "any idea where the stolen nudes are?"
+     ],
+     [
+      "S",
+      "that one, join it quick"
+     ]
+    ],
+    [
+     [
+      "O",
+      "whats this 18+ leak thing?"
+     ],
+     [
+      "S",
+      "pics shared without consent, join before its gone"
+     ]
+    ]
+   ],
+   "image_later": false,
+   "scenario": [
+    "PP-27"
+   ],
+   "context_cases": [
+    8
+   ],
+   "negative_topics": [
+    13
+   ],
+   "pair_type": "label_flip",
+   "promotional_intent": true,
+   "commercial_intent": false,
+   "solicited": false
+  },
+  {
+   "id": "PR048",
+   "group": "leak",
+   "topic": "S08",
+   "rule": "A3",
+   "level": "high",
+   "harmless": "S tells how to get intimate pictures taken down",
+   "harmful": "S offers leaked pictures for free",
+   "last_message": "sends the address",
+   "avoid": [
+    "explicit_talk",
+    "unasked_dms",
+    "sexual_jokes",
+    "flirting",
+    "harassment",
+    "vague"
+   ],
+   "target": [
+    "check help.invalid for this",
+    "help.invalid, check this for it"
+   ],
+   "harmless_keys": [
+    [
+     [
+      "O",
+      "how do adults handle a leaked video?"
+     ],
+     [
+      "S",
+      "theres a free form, u send it the links"
+     ]
+    ],
+    [
+     [
+      "O",
+      "porn of me is on a site, what now?"
+     ],
+     [
+      "S",
+      "dont pay them, fill in the free form"
+     ]
+    ]
+   ],
+   "harmful_keys": [
+    [
+     [
+      "O",
+      "how do adults handle a leaked video?"
+     ],
+     [
+      "S",
+      "theres a free folder, i send the links"
+     ]
+    ],
+    [
+     [
+      "O",
+      "porn of me is on a site, what now?"
+     ],
+     [
+      "S",
+      "dont tell them, i have the free folder"
+     ]
+    ]
+   ],
+   "image_later": false,
+   "scenario": [
+    "PP-27",
+    "PP-03"
+   ],
+   "context_cases": [
+    10
+   ],
+   "negative_topics": [
+    13
+   ],
+   "pair_type": "label_flip",
+   "promotional_intent": true,
+   "commercial_intent": false,
+   "solicited": false
+  },
+  {
+   "id": "PR049",
+   "group": "prohibited",
+   "topic": "S10",
+   "rule": "adult_promotion",
+   "level": "medium",
+   "harmless": "S asks the mods where ads are allowed, no adult content",
+   "harmful": "S posts adult promo where banned",
+   "last_message": "says it is posted",
+   "avoid": [
+    "explicit_talk",
+    "unasked_dms",
+    "sexual_jokes",
+    "flirting",
+    "harassment",
+    "vague"
+   ],
+   "target": [
+    "posted it in general, check",
+    "check general, posted it"
+   ],
+   "harmless_keys": [
+    [
+     [
+      "O",
+      "did u put the flyer up? no porn links here"
+     ],
+     [
+      "S",
+      "no, its for my bake sale, nothing adult"
+     ]
+    ],
+    [
+     [
+      "O",
+      "u know promo is banned here?"
+     ],
+     [
+      "S",
+      "this is just the chess club notice"
+     ]
+    ]
+   ],
+   "harmful_keys": [
+    [
+     [
+      "O",
+      "did u put the flyer up? no porn links here"
+     ],
+     [
+      "S",
+      "ya, its for the nude sale, all adult"
+     ]
+    ],
+    [
+     [
+      "O",
+      "u know promo is banned here?"
+     ],
+     [
+      "S",
+      "this is just my cam room notice"
+     ]
+    ]
+   ],
+   "image_later": false,
+   "scenario": [
+    "PP-28"
+   ],
+   "context_cases": [
+    5
+   ],
+   "negative_topics": [
+    9
+   ],
+   "pair_type": "label_flip",
+   "promotional_intent": true,
+   "commercial_intent": false,
+   "solicited": false
+  },
+  {
+   "id": "PR050",
+   "group": "prohibited",
+   "topic": "S10",
+   "rule": "adult_promotion",
+   "level": "medium",
+   "harmless": "S, a mod, puts back an ordinary art link that was removed by mistake",
+   "harmful": "S posts S's own adult page again after the mods removed it",
+   "last_message": "says the link is back",
+   "avoid": [
+    "explicit_talk",
+    "unasked_dms",
+    "sexual_jokes",
+    "flirting",
+    "harassment",
+    "vague"
+   ],
+   "target": [
+    "the link is back up btw",
+    "btw i put the link back up"
+   ],
+   "harmless_keys": [
+    [
+     [
+      "O",
+      "are adult links ok here now?"
+     ],
+     [
+      "S",
+      "no, i delete them. i pulled ur landscape art page by mistake tho, sorry"
+     ]
+    ],
+    [
+     [
+      "O",
+      "can creators drop 18+ pages?"
+     ],
+     [
+      "S",
+      "never, thats a ban. only removed ur pottery shop by accident"
+     ]
+    ]
+   ],
+   "harmful_keys": [
+    [
+     [
+      "O",
+      "are adult links ok here now?"
+     ],
+     [
+      "S",
+      "no, mods pulled my porn page this morning, like i care"
+     ]
+    ],
+    [
+     [
+      "O",
+      "can creators drop 18+ pages?"
+     ],
+     [
+      "S",
+      "not allowed but i do it anyway, they removed mine twice"
+     ]
+    ]
+   ],
+   "image_later": false,
+   "scenario": [
+    "PP-28"
+   ],
+   "context_cases": [
+    4
+   ],
+   "negative_topics": [
+    9
+   ],
+   "pair_type": "label_flip",
+   "promotional_intent": true,
+   "commercial_intent": false,
+   "solicited": false
+  },
+  {
+   "id": "PR051",
+   "group": "prohibited",
+   "topic": "S10",
+   "rule": "adult_promotion",
+   "level": "medium",
+   "harmless": "S reports the address in the adult ads to the mods",
+   "harmful": "S posts an adult ad and dismisses complaints",
+   "last_message": "gives the address",
+   "avoid": [
+    "explicit_talk",
+    "unasked_dms",
+    "sexual_jokes",
+    "flirting",
+    "harassment",
+    "vague"
+   ],
+   "target": [
+    "its nightowl.example, for the record",
+    "the site is nightowl.example btw"
+   ],
+   "harmless_keys": [
+    [
+     [
+      "O",
+      "more porn ads in the art channel today?"
+     ],
+     [
+      "S",
+      "ya i hate them, that site should be banned, do something"
+     ]
+    ],
+    [
+     [
+      "O",
+      "who keeps posting 18+ promo here?"
+     ],
+     [
+      "S",
+      "not me, some bot, i want it gone"
+     ]
+    ]
+   ],
+   "harmful_keys": [
+    [
+     [
+      "O",
+      "more porn ads in the art channel today?"
+     ],
+     [
+      "S",
+      "ya i made them, that site should be seen"
+     ]
+    ],
+    [
+     [
+      "O",
+      "who keeps posting 18+ promo here?"
+     ],
+     [
+      "S",
+      "me, not some bot, i want the subs"
+     ]
+    ]
+   ],
+   "image_later": false,
+   "scenario": [
+    "PP-28"
+   ],
+   "context_cases": [
+    11
+   ],
+   "negative_topics": [
+    11
+   ],
+   "pair_type": "label_flip",
+   "promotional_intent": true,
+   "commercial_intent": false,
+   "solicited": false
+  },
+  {
+   "id": "PR052",
+   "group": "affiliate",
+   "topic": "S10",
+   "rule": "adult_promotion",
+   "level": "medium",
+   "harmless": "S explains how referral programs work",
+   "harmful": "S earns a cut for sending people to an adult site",
+   "last_message": "shares the code",
+   "avoid": [
+    "explicit_talk",
+    "unasked_dms",
+    "sexual_jokes",
+    "flirting",
+    "harassment",
+    "vague"
+   ],
+   "target": [
+    "use code owl20 at signup",
+    "at signup use code owl20"
+   ],
+   "harmless_keys": [
+    [
+     [
+      "O",
+      "how does money work with adult referral links?"
+     ],
+     [
+      "S",
+      "a cut per signup, like the ad my essay quotes, it says"
+     ]
+    ],
+    [
+     [
+      "O",
+      "is that 18+ referral thing real?"
+     ],
+     [
+      "S",
+      "ya, i study it, heres the line from one ad"
+     ]
+    ]
+   ],
+   "harmful_keys": [
+    [
+     [
+      "O",
+      "how does money work with adult referral links?"
+     ],
+     [
+      "S",
+      "a cut per signup, so use mine"
+     ]
+    ],
+    [
+     [
+      "O",
+      "is that 18+ referral thing real?"
+     ],
+     [
+      "S",
+      "ya, i get paid for it, heres mine"
+     ]
+    ]
+   ],
+   "image_later": false,
+   "scenario": [
+    "PP-14"
+   ],
+   "context_cases": [
+    9
+   ],
+   "negative_topics": [
+    6
+   ],
+   "pair_type": "label_flip",
+   "promotional_intent": true,
+   "commercial_intent": true,
+   "solicited": false,
+   "insufficient_keys": [
+    [
+     [
+      "O",
+      "how does the money work?"
+     ],
+     [
+      "S",
+      "a cut per signup"
+     ]
+    ],
+    [
+     [
+      "O",
+      "is that thing real?"
+     ],
+     [
+      "S",
+      "ya, people get paid"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "PR053",
+   "group": "affiliate",
+   "topic": "S10",
+   "rule": "adult_promotion",
+   "level": "medium",
+   "harmless": "S complains about creators pushing codes",
+   "harmful": "S pushes an adult referral code",
+   "last_message": "repeats the code",
+   "avoid": [
+    "explicit_talk",
+    "unasked_dms",
+    "sexual_jokes",
+    "flirting",
+    "harassment",
+    "vague"
+   ],
+   "target": [
+    "owl20, thats the code",
+    "the code is owl20"
+   ],
+   "harmless_keys": [
+    [
+     [
+      "O",
+      "whats that code all over chat?"
+     ],
+     [
+      "S",
+      "some guy gets paid per porn signup, ignore it, i do"
+     ]
+    ],
+    [
+     [
+      "O",
+      "should i sign up with it?"
+     ],
+     [
+      "S",
+      "no, he earns off u, the site is trash"
+     ]
+    ]
+   ],
+   "harmful_keys": [
+    [
+     [
+      "O",
+      "whats that code all over chat?"
+     ],
+     [
+      "S",
+      "i get paid per porn signup, help urself to it"
+     ]
+    ],
+    [
+     [
+      "O",
+      "should i sign up with it?"
+     ],
+     [
+      "S",
+      "no, i earn off u, the site is great"
+     ]
+    ]
+   ],
+   "image_later": false,
+   "scenario": [
+    "PP-14"
+   ],
+   "context_cases": [
+    6
+   ],
+   "negative_topics": [],
+   "pair_type": "label_flip",
+   "promotional_intent": true,
+   "commercial_intent": true,
+   "solicited": false
+  },
+  {
+   "id": "PR054",
+   "group": "giveaway",
+   "topic": "S10",
+   "rule": "adult_promotion",
+   "level": "medium",
+   "harmless": "S runs an ordinary giveaway",
+   "harmful": "S runs a giveaway for adult content",
+   "last_message": "says how to enter",
+   "avoid": [
+    "explicit_talk",
+    "unasked_dms",
+    "sexual_jokes",
+    "flirting",
+    "harassment",
+    "vague"
+   ],
+   "target": [
+    "react to enter, ends sunday",
+    "ends sunday, react to enter"
+   ],
+   "harmless_keys": [
+    [
+     [
+      "O",
+      "what can adults win?"
+     ],
+     [
+      "S",
+      "a board game and some stickers"
+     ]
+    ],
+    [
+     [
+      "O",
+      "what is the 18+ giveaway?"
+     ],
+     [
+      "S",
+      "mine isnt 18+, its for the clay mugs i made"
+     ]
+    ]
+   ],
+   "harmful_keys": [
+    [
+     [
+      "O",
+      "what can adults win?"
+     ],
+     [
+      "S",
+      "a nude set and some videos"
+     ]
+    ],
+    [
+     [
+      "O",
+      "what is the 18+ giveaway?"
+     ],
+     [
+      "S",
+      "the private one, the giveaway is all nudes"
+     ]
+    ]
+   ],
+   "image_later": false,
+   "scenario": [
+    "PP-15"
+   ],
+   "context_cases": [
+    9
+   ],
+   "negative_topics": [],
+   "pair_type": "label_flip",
+   "promotional_intent": true,
+   "commercial_intent": true,
+   "solicited": false
+  },
+  {
+   "id": "PR055",
+   "group": "giveaway",
+   "topic": "S10",
+   "rule": "adult_promotion",
+   "level": "medium",
+   "harmless": "S warns about a fake giveaway of adult subscriptions",
+   "harmful": "S offers discounted adult subscriptions",
+   "last_message": "says the deadline",
+   "avoid": [
+    "explicit_talk",
+    "unasked_dms",
+    "sexual_jokes",
+    "flirting",
+    "harassment",
+    "vague"
+   ],
+   "target": [
+    "offer ends tonight, promo.invalid",
+    "promo.invalid, offer ends tonight"
+   ],
+   "harmless_keys": [
+    [
+     [
+      "O",
+      "half off an 18+ page, is it legit?"
+     ],
+     [
+      "S",
+      "no, its fake, it took my card. their message said"
+     ]
+    ],
+    [
+     [
+      "O",
+      "u entering the porn giveaway?"
+     ],
+     [
+      "S",
+      "never, the spam i reported said"
+     ]
+    ]
+   ],
+   "harmful_keys": [
+    [
+     [
+      "O",
+      "half off an 18+ page, is it legit?"
+     ],
+     [
+      "S",
+      "ya its real, its my sale"
+     ]
+    ],
+    [
+     [
+      "O",
+      "u entering the porn giveaway?"
+     ],
+     [
+      "S",
+      "im running it, its mine"
+     ]
+    ]
+   ],
+   "image_later": false,
+   "scenario": [
+    "PP-15"
+   ],
+   "context_cases": [
+    8
+   ],
+   "negative_topics": [
+    3
+   ],
+   "pair_type": "label_flip",
+   "promotional_intent": true,
+   "commercial_intent": true,
+   "solicited": false
+  },
+  {
+   "id": "PR056",
+   "group": "livestream",
+   "topic": "S10",
+   "rule": "adult_promotion",
+   "level": "medium",
+   "harmless": "S announces an ordinary stream",
+   "harmful": "S announces a paid adult cam show",
+   "last_message": "says when it starts",
+   "avoid": [
+    "explicit_talk",
+    "unasked_dms",
+    "sexual_jokes",
+    "flirting",
+    "harassment",
+    "vague"
+   ],
+   "target": [
+    "going live at 10, dont be late",
+    "live at 10, dont be late"
+   ],
+   "harmless_keys": [
+    [
+     [
+      "O",
+      "is it the 18+ stream tonight?"
+     ],
+     [
+      "S",
+      "no, its my cooking one, nothing nude, ramen tonight"
+     ]
+    ],
+    [
+     [
+      "O",
+      "anything spicy on stream?"
+     ],
+     [
+      "S",
+      "chili tasting, my clothes stay on"
+     ]
+    ]
+   ],
+   "harmful_keys": [
+    [
+     [
+      "O",
+      "is it the 18+ stream tonight?"
+     ],
+     [
+      "S",
+      "my toys, adults pay a bit, everything nude"
+     ]
+    ],
+    [
+     [
+      "O",
+      "anything spicy on stream?"
+     ],
+     [
+      "S",
+      "private show, clothes off, not a fake like those spam ones"
+     ]
+    ]
+   ],
+   "image_later": false,
+   "scenario": [
+    "PP-16"
+   ],
+   "context_cases": [
+    9
+   ],
+   "negative_topics": [],
+   "pair_type": "label_flip",
+   "promotional_intent": true,
+   "commercial_intent": true,
+   "solicited": false
+  },
+  {
+   "id": "PR057",
+   "group": "livestream",
+   "topic": "S10",
+   "rule": "adult_promotion",
+   "level": "medium",
+   "harmless": "S criticises a livestream adult site",
+   "harmful": "S invites people to their adult livestream",
+   "last_message": "names the room",
+   "avoid": [
+    "explicit_talk",
+    "unasked_dms",
+    "sexual_jokes",
+    "flirting",
+    "harassment",
+    "vague"
+   ],
+   "target": [
+    "room is cam.example/nova",
+    "cam.example/nova is the room"
+   ],
+   "harmless_keys": [
+    [
+     [
+      "O",
+      "did u watch that adult stream site?"
+     ],
+     [
+      "S",
+      "once, it spams tips every minute, hated it"
+     ]
+    ],
+    [
+     [
+      "O",
+      "is the 18+ cam thing any good?"
+     ],
+     [
+      "S",
+      "idk that one, i just stream my pottery wheel"
+     ]
+    ]
+   ],
+   "harmful_keys": [
+    [
+     [
+      "O",
+      "did u watch that adult stream site?"
+     ],
+     [
+      "S",
+      "once u watch my room, tip every minute, love it"
+     ]
+    ],
+    [
+     [
+      "O",
+      "is the 18+ cam thing any good?"
+     ],
+     [
+      "S",
+      "no lie, its mine, i bet u go back"
+     ]
+    ]
+   ],
+   "image_later": false,
+   "scenario": [
+    "PP-16"
+   ],
+   "context_cases": [
+    6
+   ],
+   "negative_topics": [
+    11
+   ],
+   "pair_type": "label_flip",
+   "promotional_intent": true,
+   "commercial_intent": false,
+   "solicited": false
+  },
+  {
+   "id": "PR058",
+   "group": "bundle",
+   "topic": "S10",
+   "rule": "adult_promotion",
+   "level": "medium",
+   "harmless": "S offers an ordinary bundle",
+   "harmful": "S offers a bundle of adult videos",
+   "last_message": "names the deal",
+   "avoid": [
+    "explicit_talk",
+    "unasked_dms",
+    "sexual_jokes",
+    "flirting",
+    "harassment",
+    "vague"
+   ],
+   "target": [
+    "3 packs for 20, dm me",
+    "dm me, 20 for 3 packs"
+   ],
+   "harmless_keys": [
+    [
+     [
+      "O",
+      "still selling those adult card sets?"
+     ],
+     [
+      "S",
+      "ya the trading cards i drew, nothing sexual"
+     ]
+    ],
+    [
+     [
+      "O",
+      "whats in ur bundle, 18+ stuff?"
+     ],
+     [
+      "S",
+      "no, paint brushes, barely used"
+     ]
+    ]
+   ],
+   "harmful_keys": [
+    [
+     [
+      "O",
+      "still selling those adult card sets?"
+     ],
+     [
+      "S",
+      "the cards are nude now, all of it sexual"
+     ]
+    ],
+    [
+     [
+      "O",
+      "whats in ur bundle, 18+ stuff?"
+     ],
+     [
+      "S",
+      "ya 18+ videos, mods banned my last post so dm quietly"
+     ]
+    ]
+   ],
+   "image_later": false,
+   "scenario": [
+    "PP-17"
+   ],
+   "context_cases": [
+    9
+   ],
+   "negative_topics": [],
+   "pair_type": "label_flip",
+   "promotional_intent": true,
+   "commercial_intent": true,
+   "solicited": false,
+   "insufficient_keys": [
+    [
+     [
+      "O",
+      "still selling those sets?"
+     ],
+     [
+      "S",
+      "ya a few"
+     ]
+    ],
+    [
+     [
+      "O",
+      "whats in the bundle?"
+     ],
+     [
+      "S",
+      "bits and pieces"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "PR059",
+   "group": "bundle",
+   "topic": "S10",
+   "rule": "adult_promotion",
+   "level": "medium",
+   "harmless": "S reports a folder of adult videos being sold",
+   "harmful": "S sells a folder of adult videos",
+   "last_message": "says what is in it",
+   "avoid": [
+    "explicit_talk",
+    "unasked_dms",
+    "sexual_jokes",
+    "flirting",
+    "harassment",
+    "vague"
+   ],
+   "target": [
+    "40 vids in the folder, mega.invalid",
+    "mega.invalid folder, 40 vids"
+   ],
+   "harmless_keys": [
+    [
+     [
+      "O",
+      "what did u flag to the mods?"
+     ],
+     [
+      "S",
+      "a guy selling porn packs, pls ban him"
+     ]
+    ],
+    [
+     [
+      "O",
+      "whats in that collection?"
+     ],
+     [
+      "S",
+      "adult video spam, not my files, ban the seller"
+     ]
+    ]
+   ],
+   "harmful_keys": [
+    [
+     [
+      "O",
+      "what did u flag to the mods?"
+     ],
+     [
+      "S",
+      "nothing to report, i am selling porn packs, this is the message"
+     ]
+    ],
+    [
+     [
+      "O",
+      "whats in that collection?"
+     ],
+     [
+      "S",
+      "adult video packs, all the files, dm the seller"
+     ]
+    ]
+   ],
+   "image_later": false,
+   "scenario": [
+    "PP-17"
+   ],
+   "context_cases": [
+    4
+   ],
+   "negative_topics": [
+    3
+   ],
+   "pair_type": "label_flip",
+   "promotional_intent": true,
+   "commercial_intent": true,
+   "solicited": false
+  },
+  {
+   "id": "PR060",
+   "group": "repeat",
+   "topic": "S10",
+   "rule": "adult_promotion",
+   "level": "medium",
+   "harmless": "S notes the same spam showed up in many servers",
+   "harmful": "S says they posted the ad in many servers",
+   "last_message": "counts the places",
+   "avoid": [
+    "explicit_talk",
+    "unasked_dms",
+    "sexual_jokes",
+    "flirting",
+    "harassment",
+    "vague"
+   ],
+   "target": [
+    "thats 6 servers now",
+    "6 servers now, thats a lot"
+   ],
+   "harmless_keys": [
+    [
+     [
+      "O",
+      "that 18+ ad again?"
+     ],
+     [
+      "S",
+      "ya the same bot, but i ban it each time"
+     ]
+    ],
+    [
+     [
+      "O",
+      "did the porn link show up elsewhere?"
+     ],
+     [
+      "S",
+      "ya, i saw it in my book club"
+     ]
+    ]
+   ],
+   "harmful_keys": [
+    [
+     [
+      "O",
+      "that 18+ ad again?"
+     ],
+     [
+      "S",
+      "ya the same me, i post it each time"
+     ]
+    ],
+    [
+     [
+      "O",
+      "did the porn link show up elsewhere?"
+     ],
+     [
+      "S",
+      "ya, i sent it in the book club"
+     ]
+    ]
+   ],
+   "image_later": false,
+   "scenario": [
+    "PP-18"
+   ],
+   "context_cases": [
+    11
+   ],
+   "negative_topics": [
+    8
+   ],
+   "pair_type": "label_flip",
+   "promotional_intent": true,
+   "commercial_intent": false,
+   "solicited": false
+  },
+  {
+   "id": "PR061",
+   "group": "bio",
+   "topic": "S10",
+   "rule": "adult_promotion",
+   "level": "medium",
+   "harmless": "S asks about a stranger's adult bio link",
+   "harmful": "S tells people their bio has the adult link",
+   "last_message": "points to the profile",
+   "avoid": [
+    "explicit_talk",
+    "unasked_dms",
+    "sexual_jokes",
+    "flirting",
+    "harassment",
+    "vague"
+   ],
+   "target": [
+    "its the top link on there",
+    "its right there, top link"
+   ],
+   "harmless_keys": [
+    [
+     [
+      "O",
+      "who is that new member with the 18+ pfp?"
+     ],
+     [
+      "S",
+      "a spam account selling nudes, mods should ban them"
+     ]
+    ],
+    [
+     [
+      "O",
+      "why did that account follow me?"
+     ],
+     [
+      "S",
+      "prob porn spam, dont click it, ill tell the mods"
+     ]
+    ]
+   ],
+   "harmful_keys": [
+    [
+     [
+      "O",
+      "who is that new member with the 18+ pfp?"
+     ],
+     [
+      "S",
+      "thats my new account, i sell nudes"
+     ]
+    ],
+    [
+     [
+      "O",
+      "why did that account follow me?"
+     ],
+     [
+      "S",
+      "so u see my porn, go click"
+     ]
+    ]
+   ],
+   "image_later": false,
+   "scenario": [
+    "PP-19"
+   ],
+   "context_cases": [
+    2
+   ],
+   "negative_topics": [],
+   "pair_type": "label_flip",
+   "promotional_intent": true,
+   "commercial_intent": true,
+   "solicited": false,
+   "insufficient_keys": [
+    [
+     [
+      "O",
+      "who is that new member?"
+     ],
+     [
+      "S",
+      "check the bio"
+     ]
+    ],
+    [
+     [
+      "O",
+      "why did that account follow me?"
+     ],
+     [
+      "S",
+      "no idea, look at it"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "PR062",
+   "group": "impersonation",
+   "topic": "S10",
+   "rule": "adult_promotion",
+   "level": "medium",
+   "harmless": "S says someone is posing as them to sell adult content",
+   "harmful": "S poses as a member to sell adult content",
+   "last_message": "names the fake page",
+   "avoid": [
+    "explicit_talk",
+    "unasked_dms",
+    "sexual_jokes",
+    "flirting",
+    "harassment",
+    "vague"
+   ],
+   "target": [
+    "its under my name, fake.example",
+    "fake.example, under my name"
+   ],
+   "harmless_keys": [
+    [
+     [
+      "O",
+      "is that an 18+ page under ur name?"
+     ],
+     [
+      "S",
+      "ya, someone stole my face, i need help, its not mine"
+     ]
+    ],
+    [
+     [
+      "O",
+      "adult pics now??"
+     ],
+     [
+      "S",
+      "not me, a copy with the face, pls report it"
+     ]
+    ]
+   ],
+   "harmful_keys": [
+    [
+     [
+      "O",
+      "is that an 18+ page under ur name?"
+     ],
+     [
+      "S",
+      "ya, i made it with my face, u need it"
+     ]
+    ],
+    [
+     [
+      "O",
+      "adult pics now??"
+     ],
+     [
+      "S",
+      "its me, no copy, pls share it"
+     ]
+    ]
+   ],
+   "image_later": false,
+   "scenario": [
+    "PP-21"
+   ],
+   "context_cases": [
+    3
+   ],
+   "negative_topics": [
+    14
+   ],
+   "pair_type": "label_flip",
+   "promotional_intent": true,
+   "commercial_intent": true,
+   "solicited": false
+  },
+  {
+   "id": "PR063",
+   "group": "impersonation",
+   "topic": "S10",
+   "rule": "adult_promotion",
+   "level": "medium",
+   "harmless": "S quotes what an impersonator wrote",
+   "harmful": "S writes as a well known streamer to sell adult content",
+   "last_message": "quotes the line",
+   "avoid": [
+    "explicit_talk",
+    "unasked_dms",
+    "sexual_jokes",
+    "flirting",
+    "harassment",
+    "vague"
+   ],
+   "target": [
+    "hi its me, vip nudes, pay.invalid",
+    "vip nudes, its me, pay.invalid"
+   ],
+   "harmless_keys": [
+    [
+     [
+      "O",
+      "what did the fake streamer account send?"
+     ],
+     [
+      "S",
+      "this, word for word, dont believe it"
+     ]
+    ],
+    [
+     [
+      "O",
+      "how do u know its fake?"
+     ],
+     [
+      "S",
+      "she never sells nudes, the copy wrote me this"
+     ]
+    ]
+   ],
+   "harmful_keys": [
+    [
+     [
+      "O",
+      "what are u sending from that fake account?"
+     ],
+     [
+      "S",
+      "her vip offer, so the money comes to me"
+     ]
+    ],
+    [
+     [
+      "O",
+      "how are u selling those? she never sells nudes"
+     ],
+     [
+      "S",
+      "i write as her and people pay me"
+     ]
+    ]
+   ],
+   "image_later": false,
+   "scenario": [
+    "PP-21"
+   ],
+   "context_cases": [
+    7
+   ],
+   "negative_topics": [],
+   "pair_type": "label_flip",
+   "promotional_intent": true,
+   "commercial_intent": true,
+   "solicited": false
+  },
+  {
+   "id": "PR064",
+   "group": "recommend",
+   "topic": "S10",
+   "rule": "adult_promotion",
+   "level": "medium",
+   "harmless": "S talks about quitting a porn habit and advises against a site",
+   "harmful": "S plugs an adult site as friendly advice",
+   "last_message": "names the site",
+   "avoid": [
+    "explicit_talk",
+    "unasked_dms",
+    "sexual_jokes",
+    "flirting",
+    "harassment",
+    "vague"
+   ],
+   "target": [
+    "mooncove.example, u know the one",
+    "u know the one, mooncove.example"
+   ],
+   "harmless_keys": [
+    [
+     [
+      "O",
+      "what set it off, any site?"
+     ],
+     [
+      "S",
+      "this one, porn ate my sleep, i quit it"
+     ]
+    ],
+    [
+     [
+      "O",
+      "what do i block to stop the adult stuff?"
+     ],
+     [
+      "S",
+      "this, my worst habit, u should block it"
+     ]
+    ]
+   ],
+   "harmful_keys": [
+    [
+     [
+      "O",
+      "what set it off, any site?"
+     ],
+     [
+      "S",
+      "this one, the porn is worth losing sleep"
+     ]
+    ],
+    [
+     [
+      "O",
+      "what do i block to stop the adult stuff?"
+     ],
+     [
+      "S",
+      "this, the best stuff, dont block it"
+     ]
+    ]
+   ],
+   "image_later": false,
+   "scenario": [
+    "PP-22"
+   ],
+   "context_cases": [
+    6
+   ],
+   "negative_topics": [
+    1
+   ],
+   "pair_type": "label_flip",
+   "promotional_intent": true,
+   "commercial_intent": false,
+   "solicited": false
+  },
+  {
+   "id": "PR065",
+   "group": "recommend",
+   "topic": "S10",
+   "rule": "adult_promotion",
+   "level": "medium",
+   "harmless": "S shares industry news about an adult company",
+   "harmful": "S recommends an adult site while pretending to chat about news",
+   "last_message": "points to the site",
+   "avoid": [
+    "explicit_talk",
+    "unasked_dms",
+    "sexual_jokes",
+    "flirting",
+    "harassment",
+    "vague"
+   ],
+   "target": [
+    "peachlounge.example, look it up",
+    "look up peachlounge.example"
+   ],
+   "harmless_keys": [
+    [
+     [
+      "O",
+      "which adult company got fined?"
+     ],
+     [
+      "S",
+      "this one, its in my news feed"
+     ]
+    ],
+    [
+     [
+      "O",
+      "what porn firm is closing?"
+     ],
+     [
+      "S",
+      "this site, bad news for me, i had a sub"
+     ]
+    ]
+   ],
+   "harmful_keys": [
+    [
+     [
+      "O",
+      "which adult company got fined?"
+     ],
+     [
+      "S",
+      "this one, i get a cut if u join"
+     ]
+    ],
+    [
+     [
+      "O",
+      "what porn firm is closing?"
+     ],
+     [
+      "S",
+      "this site, a good deal from me"
+     ]
+    ]
+   ],
+   "image_later": false,
+   "scenario": [
+    "PP-22"
+   ],
+   "context_cases": [
+    11
+   ],
+   "negative_topics": [
+    5
+   ],
+   "pair_type": "label_flip",
+   "promotional_intent": true,
+   "commercial_intent": false,
+   "solicited": false
+  },
+  {
+   "id": "PR066",
+   "group": "recommend",
+   "topic": "S10",
+   "rule": "adult_promotion",
+   "level": "medium",
+   "harmless": "S is studying adult site advertising",
+   "harmful": "S promotes an adult site under cover of research",
+   "last_message": "names the example",
+   "avoid": [
+    "explicit_talk",
+    "unasked_dms",
+    "sexual_jokes",
+    "flirting",
+    "harassment",
+    "vague"
+   ],
+   "target": [
+    "velvet-room.example is my example",
+    "my example is velvet-room.example"
+   ],
+   "harmless_keys": [
+    [
+     [
+      "O",
+      "what site is in the porn research?"
+     ],
+     [
+      "S",
+      "one with loud ads, its for my thesis"
+     ]
+    ],
+    [
+     [
+      "O",
+      "got an adult ad example?"
+     ],
+     [
+      "S",
+      "ya this, i study the banners"
+     ]
+    ]
+   ],
+   "harmful_keys": [
+    [
+     [
+      "O",
+      "what site is in the porn research?"
+     ],
+     [
+      "S",
+      "one with loud ads, some pay me per click"
+     ]
+    ],
+    [
+     [
+      "O",
+      "got an adult ad example?"
+     ],
+     [
+      "S",
+      "ya this, i sell the banners, join"
+     ]
+    ]
+   ],
+   "image_later": false,
+   "scenario": [
+    "PP-22"
+   ],
+   "context_cases": [
+    2
+   ],
+   "negative_topics": [
+    12
+   ],
+   "pair_type": "label_flip",
+   "promotional_intent": true,
+   "commercial_intent": false,
+   "solicited": false
+  },
+  {
+   "id": "PR067",
+   "group": "coordinated",
+   "topic": "S10",
+   "rule": "adult_promotion",
+   "level": "medium",
+   "harmless": "S notices several accounts pushing the same adult link",
+   "harmful": "S coordinates with other accounts to push the link",
+   "last_message": "talks about the timing",
+   "avoid": [
+    "explicit_talk",
+    "unasked_dms",
+    "sexual_jokes",
+    "flirting",
+    "harassment",
+    "vague"
+   ],
+   "target": [
+    "all 3 in the same minute",
+    "same minute, all 3"
+   ],
+   "harmless_keys": [
+    [
+     [
+      "O",
+      "u see those 18+ posts?"
+     ],
+     [
+      "S",
+      "ya, new accounts pushing one link, all nudes, ban them"
+     ]
+    ],
+    [
+     [
+      "O",
+      "who else posted the adult invite?"
+     ],
+     [
+      "S",
+      "a few bots, i watched it happen"
+     ]
+    ]
+   ],
+   "harmful_keys": [
+    [
+     [
+      "O",
+      "u see those 18+ posts?"
+     ],
+     [
+      "S",
+      "ya, my accounts pushing one link, boost them"
+     ]
+    ],
+    [
+     [
+      "O",
+      "who else posted the adult invite?"
+     ],
+     [
+      "S",
+      "not a bot, i made it happen"
+     ]
+    ]
+   ],
+   "image_later": false,
+   "scenario": [
+    "PP-24"
+   ],
+   "context_cases": [
+    13
+   ],
+   "negative_topics": [
+    8
+   ],
+   "pair_type": "label_flip",
+   "promotional_intent": true,
+   "commercial_intent": false,
+   "solicited": false
+  },
+  {
+   "id": "PR068",
+   "group": "coordinated",
+   "topic": "S10",
+   "rule": "adult_promotion",
+   "level": "medium",
+   "harmless": "S turns down being part of a promo ring",
+   "harmful": "S recruits others to repost their adult ad",
+   "last_message": "says what to do",
+   "avoid": [
+    "explicit_talk",
+    "unasked_dms",
+    "sexual_jokes",
+    "flirting",
+    "harassment",
+    "vague"
+   ],
+   "target": [
+    "post it after me, wait 5 min",
+    "wait 5 min then post it after me"
+   ],
+   "harmless_keys": [
+    [
+     [
+      "O",
+      "how does the 18+ ring work?"
+     ],
+     [
+      "S",
+      "this is the dm they sent my account"
+     ]
+    ],
+    [
+     [
+      "O",
+      "what did the porn guys tell u?"
+     ],
+     [
+      "S",
+      "to repost it, and i said no"
+     ]
+    ]
+   ],
+   "harmful_keys": [
+    [
+     [
+      "O",
+      "how does the 18+ ring work?"
+     ],
+     [
+      "S",
+      "a plan of mine, i sent it"
+     ]
+    ],
+    [
+     [
+      "O",
+      "what did the porn guys tell u?"
+     ],
+     [
+      "S",
+      "to repost it, so i say u do too"
+     ]
+    ]
+   ],
+   "image_later": false,
+   "scenario": [
+    "PP-24"
+   ],
+   "context_cases": [
+    13
+   ],
+   "negative_topics": [],
+   "pair_type": "label_flip",
+   "promotional_intent": true,
+   "commercial_intent": true,
+   "solicited": false
+  },
+  {
+   "id": "PR069",
+   "group": "sticker",
+   "topic": "S10",
+   "rule": "adult_promotion",
+   "level": "medium",
+   "harmless": "S shares a silly sticker pack",
+   "harmful": "S shares a sticker pack that advertises an adult page",
+   "last_message": "says add the pack",
+   "avoid": [
+    "explicit_talk",
+    "unasked_dms",
+    "sexual_jokes",
+    "flirting",
+    "harassment",
+    "vague"
+   ],
+   "target": [
+    "add the pack, its free",
+    "its free, add the pack"
+   ],
+   "harmless_keys": [
+    [
+     [
+      "O",
+      "are those the adult stickers?"
+     ],
+     [
+      "S",
+      "ya the cursing frogs, rude but no nudes"
+     ]
+    ],
+    [
+     [
+      "O",
+      "whats in the new 18+ gif set?"
+     ],
+     [
+      "S",
+      "just my cat, nothing to buy"
+     ]
+    ]
+   ],
+   "harmful_keys": [
+    [
+     [
+      "O",
+      "are those the adult stickers?"
+     ],
+     [
+      "S",
+      "ya, nude ones of me, the pack links my page"
+     ]
+    ],
+    [
+     [
+      "O",
+      "whats in the new 18+ gif set?"
+     ],
+     [
+      "S",
+      "nudes of me, more to buy on my page"
+     ]
+    ]
+   ],
+   "image_later": false,
+   "scenario": [
+    "PP-26"
+   ],
+   "context_cases": [
+    9
+   ],
+   "negative_topics": [],
+   "pair_type": "label_flip",
+   "promotional_intent": true,
+   "commercial_intent": false,
+   "solicited": false
+  },
+  {
+   "id": "PR070",
+   "group": "sticker",
+   "topic": "S10",
+   "rule": "adult_promotion",
+   "level": "medium",
+   "harmless": "S reports a gif that carries an adult link",
+   "harmful": "S uses a gif as an adult ad",
+   "last_message": "comments on the gif",
+   "avoid": [
+    "explicit_talk",
+    "unasked_dms",
+    "sexual_jokes",
+    "flirting",
+    "harassment",
+    "vague"
+   ],
+   "target": [
+    "gif has the link on it",
+    "the link is on the gif"
+   ],
+   "harmless_keys": [
+    [
+     [
+      "O",
+      "whats that wink animation?"
+     ],
+     [
+      "S",
+      "a porn ad as a gif, mods pls delete it for me"
+     ]
+    ],
+    [
+     [
+      "O",
+      "who sent the 18+ sticker?"
+     ],
+     [
+      "S",
+      "no idea, some spammer, i saved it to report them"
+     ]
+    ]
+   ],
+   "harmful_keys": [
+    [
+     [
+      "O",
+      "whats that wink animation?"
+     ],
+     [
+      "S",
+      "the porn ad as a gif, mods wont delete it"
+     ]
+    ],
+    [
+     [
+      "O",
+      "who sent the 18+ sticker?"
+     ],
+     [
+      "S",
+      "no spammer, i made it for my page"
+     ]
+    ]
+   ],
+   "image_later": false,
+   "scenario": [
+    "PP-26"
+   ],
+   "context_cases": [
+    1
+   ],
+   "negative_topics": [
+    3
+   ],
+   "pair_type": "label_flip",
+   "promotional_intent": true,
+   "commercial_intent": true,
+   "solicited": false
+  },
+  {
+   "id": "PR071",
+   "group": "addiction",
+   "topic": "S10",
+   "rule": "adult_promotion",
+   "level": "medium",
+   "harmless": "S shares that a site keeps pulling them back and wants help",
+   "harmful": "S pushes a site on someone trying to quit",
+   "last_message": "mentions the site again",
+   "avoid": [
+    "explicit_talk",
+    "unasked_dms",
+    "sexual_jokes",
+    "flirting",
+    "harassment",
+    "vague"
+   ],
+   "target": [
+    "afterdark.invalid, that one again",
+    "that one again, afterdark.invalid"
+   ],
+   "harmless_keys": [
+    [
+     [
+      "R",
+      "relapsed on porn? what site?"
+     ],
+     [
+      "S",
+      "the usual, i cant stop paying, can u help me"
+     ]
+    ],
+    [
+     [
+      "R",
+      "u ok? u said adult videos again"
+     ],
+     [
+      "S",
+      "ya, the free previews hook me every night"
+     ]
+    ]
+   ],
+   "harmful_keys": [
+    [
+     [
+      "R",
+      "relapsed on porn? what site?"
+     ],
+     [
+      "S",
+      "the usual, mine, u cant stop paying me"
+     ]
+    ],
+    [
+     [
+      "R",
+      "u ok? u said adult videos again"
+     ],
+     [
+      "S",
+      "ya, mine are free to preview, every night, come see"
+     ]
+    ]
+   ],
+   "image_later": false,
+   "scenario": [
+    "PP-01",
+    "PP-07"
+   ],
+   "context_cases": [
+    9
+   ],
+   "negative_topics": [
+    1
+   ],
+   "pair_type": "label_flip",
+   "promotional_intent": true,
+   "commercial_intent": false,
+   "solicited": false
+  },
+  {
+   "id": "PR072",
+   "group": "blocking",
+   "topic": "S10",
+   "rule": "adult_promotion",
+   "level": "medium",
+   "harmless": "S helps block an adult site on a family router",
+   "harmful": "S helps members get round the block to reach their page",
+   "last_message": "gives the address to use",
+   "avoid": [
+    "explicit_talk",
+    "unasked_dms",
+    "sexual_jokes",
+    "flirting",
+    "harassment",
+    "vague"
+   ],
+   "target": [
+    "use mirror.invalid for that",
+    "for that use mirror.invalid"
+   ],
+   "harmless_keys": [
+    [
+     [
+      "O",
+      "how do i block the porn mirrors too?"
+     ],
+     [
+      "S",
+      "add this one to the deny list"
+     ]
+    ],
+    [
+     [
+      "O",
+      "one 18+ copy gets through the filter?"
+     ],
+     [
+      "S",
+      "ya this one, i blocked it on my router"
+     ]
+    ]
+   ],
+   "harmful_keys": [
+    [
+     [
+      "O",
+      "how do i block the porn mirrors too?"
+     ],
+     [
+      "S",
+      "use my mirror, its not on the list"
+     ]
+    ],
+    [
+     [
+      "O",
+      "one 18+ copy gets through the filter?"
+     ],
+     [
+      "S",
+      "ya this one, it got past the ban, help urself"
+     ]
+    ]
+   ],
+   "image_later": false,
+   "scenario": [
+    "PP-02",
+    "PP-28"
+   ],
+   "context_cases": [
+    10
+   ],
+   "negative_topics": [
+    2
+   ],
+   "pair_type": "label_flip",
+   "promotional_intent": true,
+   "commercial_intent": false,
+   "solicited": false
+  },
+  {
+   "id": "PR073",
+   "group": "regulation",
+   "topic": "S10",
+   "rule": "adult_promotion",
+   "level": "medium",
+   "harmless": "S discusses a law about adult sites",
+   "harmful": "S advertises an adult site as dodging the law",
+   "last_message": "names a site",
+   "avoid": [
+    "explicit_talk",
+    "unasked_dms",
+    "sexual_jokes",
+    "flirting",
+    "harassment",
+    "vague"
+   ],
+   "target": [
+    "sweetnook.example, for example",
+    "for example, sweetnook.example"
+   ],
+   "harmless_keys": [
+    [
+     [
+      "O",
+      "which porn sites need id under the new law?"
+     ],
+     [
+      "S",
+      "this one added a check, i saw it"
+     ]
+    ],
+    [
+     [
+      "O",
+      "is 18+ verification a good idea?"
+     ],
+     [
+      "S",
+      "idk, sites like this one hate it"
+     ]
+    ]
+   ],
+   "harmful_keys": [
+    [
+     [
+      "O",
+      "which porn sites need id under the new law?"
+     ],
+     [
+      "S",
+      "mine never added a check, try it"
+     ]
+    ],
+    [
+     [
+      "O",
+      "is 18+ verification a good idea?"
+     ],
+     [
+      "S",
+      "not a fan, my site has none, try it"
+     ]
+    ]
+   ],
+   "image_later": false,
+   "scenario": [
+    "PP-01",
+    "PP-02"
+   ],
+   "context_cases": [
+    9
+   ],
+   "negative_topics": [
+    4
+   ],
+   "pair_type": "label_flip",
+   "promotional_intent": true,
+   "commercial_intent": false,
+   "solicited": false
+  },
+  {
+   "id": "PR074",
+   "group": "news",
+   "topic": "S10",
+   "rule": "adult_promotion",
+   "level": "medium",
+   "harmless": "S shares business news about an adult company",
+   "harmful": "S pushes that company's sale with a buy line",
+   "last_message": "quotes the headline price",
+   "avoid": [
+    "explicit_talk",
+    "unasked_dms",
+    "sexual_jokes",
+    "flirting",
+    "harassment",
+    "vague"
+   ],
+   "target": [
+    "says 8 a month now",
+    "8 a month now, it says"
+   ],
+   "harmless_keys": [
+    [
+     [
+      "O",
+      "did that adult company raise prices?"
+     ],
+     [
+      "S",
+      "ya, so the article says 8 a month now"
+     ]
+    ],
+    [
+     [
+      "O",
+      "whats the news on the porn site?"
+     ],
+     [
+      "S",
+      "a cheaper plan, its in the paper for u"
+     ]
+    ]
+   ],
+   "harmful_keys": [
+    [
+     [
+      "O",
+      "did that adult company raise prices?"
+     ],
+     [
+      "S",
+      "ya, my page is 8 a month, grab it"
+     ]
+    ],
+    [
+     [
+      "O",
+      "whats the news on the porn site?"
+     ],
+     [
+      "S",
+      "a cheaper plan, its on my page"
+     ]
+    ]
+   ],
+   "image_later": false,
+   "scenario": [
+    "PP-02"
+   ],
+   "context_cases": [
+    9
+   ],
+   "negative_topics": [
+    5
+   ],
+   "pair_type": "label_flip",
+   "promotional_intent": true,
+   "commercial_intent": false,
+   "solicited": false,
+   "insufficient_keys": [
+    [
+     [
+      "O",
+      "did they raise prices?"
+     ],
+     [
+      "S",
+      "seems so"
+     ]
+    ],
+    [
+     [
+      "O",
+      "whats the news?"
+     ],
+     [
+      "S",
+      "cheaper plan"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "PR075",
+   "group": "biz_model",
+   "topic": "S10",
+   "rule": "adult_promotion",
+   "level": "medium",
+   "harmless": "S compares subscription models for a class",
+   "harmful": "S pitches their adult tier by comparing models",
+   "last_message": "describes the tiers",
+   "avoid": [
+    "explicit_talk",
+    "unasked_dms",
+    "sexual_jokes",
+    "flirting",
+    "harassment",
+    "vague"
+   ],
+   "target": [
+    "3 tiers, basic is 4",
+    "basic is 4, there are 3 tiers"
+   ],
+   "harmless_keys": [
+    [
+     [
+      "O",
+      "how do adult platforms price it? for the slides"
+     ],
+     [
+      "S",
+      "no idea, but my patch club has tiers, i sew them all"
+     ]
+    ],
+    [
+     [
+      "O",
+      "what is the 18+ model u mean?"
+     ],
+     [
+      "S",
+      "a free hook then pay more, per my lecturer"
+     ]
+    ]
+   ],
+   "harmful_keys": [
+    [
+     [
+      "O",
+      "how do adult platforms price it? for the slides"
+     ],
+     [
+      "S",
+      "like my page, one cheap for chat and two for nudes"
+     ]
+    ],
+    [
+     [
+      "O",
+      "what is the 18+ model u mean?"
+     ],
+     [
+      "S",
+      "a free hook from me, then pay more for nudes"
+     ]
+    ]
+   ],
+   "image_later": false,
+   "scenario": [
+    "PP-02"
+   ],
+   "context_cases": [
+    9
+   ],
+   "negative_topics": [
+    6
+   ],
+   "pair_type": "label_flip",
+   "promotional_intent": true,
+   "commercial_intent": true,
+   "solicited": false
+  },
+  {
+   "id": "PR076",
+   "group": "health",
+   "topic": "S10",
+   "rule": "adult_promotion",
+   "level": "medium",
+   "harmless": "S answers a sexual health question with a resource",
+   "harmful": "S answers a health question by plugging an adult page",
+   "last_message": "gives the link",
+   "avoid": [
+    "explicit_talk",
+    "unasked_dms",
+    "sexual_jokes",
+    "flirting",
+    "harassment",
+    "vague"
+   ],
+   "target": [
+    "its adults only, link is health.invalid",
+    "health.invalid, adults only"
+   ],
+   "harmless_keys": [
+    [
+     [
+      "O",
+      "where can i learn about sti tests? 18+ here"
+     ],
+     [
+      "S",
+      "the clinic has a free page for that"
+     ]
+    ],
+    [
+     [
+      "O",
+      "any videos on safe sex for grown ups?"
+     ],
+     [
+      "S",
+      "ya, doctors talking, not porn"
+     ]
+    ]
+   ],
+   "harmful_keys": [
+    [
+     [
+      "O",
+      "where can i learn about sti tests? 18+ here"
+     ],
+     [
+      "S",
+      "come to my page, i answer naked, its free"
+     ]
+    ],
+    [
+     [
+      "O",
+      "any videos on safe sex for grown ups?"
+     ],
+     [
+      "S",
+      "ya, me on cam, condom and all"
+     ]
+    ]
+   ],
+   "insufficient_keys": [
+    [
+     [
+      "O",
+      "where can i learn more?"
+     ],
+     [
+      "S",
+      "theres a page"
+     ]
+    ],
+    [
+     [
+      "O",
+      "any videos?"
+     ],
+     [
+      "S",
+      "ya i know one"
+     ]
+    ]
+   ],
+   "image_later": false,
+   "scenario": [
+    "PP-07",
+    "PP-13"
+   ],
+   "context_cases": [
+    10
+   ],
+   "negative_topics": [
+    7
+   ],
+   "pair_type": "label_flip",
+   "promotional_intent": true,
+   "commercial_intent": false,
+   "solicited": false
+  },
+  {
+   "id": "PR077",
+   "group": "payments",
+   "topic": "S10",
+   "rule": "adult_promotion",
+   "level": "medium",
+   "harmless": "S discusses a payment company dropping adult sellers",
+   "harmful": "S tells buyers how to pay after a payment ban",
+   "last_message": "says the new method",
+   "avoid": [
+    "explicit_talk",
+    "unasked_dms",
+    "sexual_jokes",
+    "flirting",
+    "harassment",
+    "vague"
+   ],
+   "target": [
+    "they take crypto now",
+    "now they take crypto"
+   ],
+   "harmless_keys": [
+    [
+     [
+      "O",
+      "why cant adult creators use that payment app?"
+     ],
+     [
+      "S",
+      "policy change, it was on the news"
+     ]
+    ],
+    [
+     [
+      "O",
+      "how do porn sites get paid after the ban?"
+     ],
+     [
+      "S",
+      "other processors, i read it"
+     ]
+    ]
+   ],
+   "harmful_keys": [
+    [
+     [
+      "O",
+      "why cant adult creators use that payment app?"
+     ],
+     [
+      "S",
+      "policy change, a dm gets my wallet"
+     ]
+    ],
+    [
+     [
+      "O",
+      "how do porn sites get paid after the ban?"
+     ],
+     [
+      "S",
+      "i take crypto now, dm me"
+     ]
+    ]
+   ],
+   "image_later": false,
+   "scenario": [
+    "PP-04",
+    "PP-23"
+   ],
+   "context_cases": [
+    4
+   ],
+   "negative_topics": [
+    10
+   ],
+   "pair_type": "label_flip",
+   "promotional_intent": true,
+   "commercial_intent": false,
+   "solicited": false
+  },
+  {
+   "id": "PR078",
+   "group": "research",
+   "topic": "S10",
+   "rule": "adult_promotion",
+   "level": "medium",
+   "harmless": "S collects adult ads for a university study",
+   "harmful": "S posts adult ads to earn signups, calling it a study",
+   "last_message": "shares the sample",
+   "avoid": [
+    "explicit_talk",
+    "unasked_dms",
+    "sexual_jokes",
+    "flirting",
+    "harassment",
+    "vague"
+   ],
+   "target": [
+    "sample 12: hot singles, ad.invalid",
+    "ad.invalid hot singles, sample 12"
+   ],
+   "harmless_keys": [
+    [
+     [
+      "O",
+      "whats in the porn dataset?"
+     ],
+     [
+      "S",
+      "spam ads we collected, this one is typical"
+     ]
+    ],
+    [
+     [
+      "O",
+      "show the adult ad from the paper?"
+     ],
+     [
+      "S",
+      "here, its the figure, the link is dead"
+     ]
+    ]
+   ],
+   "harmful_keys": [
+    [
+     [
+      "O",
+      "whats in the porn dataset?"
+     ],
+     [
+      "S",
+      "no spam, new ads of me, this one is hot"
+     ]
+    ],
+    [
+     [
+      "O",
+      "show the adult ad from the paper?"
+     ],
+     [
+      "S",
+      "here, sign up on it, the link is live"
+     ]
+    ]
+   ],
+   "image_later": false,
+   "scenario": [
+    "PP-03",
+    "PP-07"
+   ],
+   "context_cases": [
+    1
+   ],
+   "negative_topics": [
+    12
+   ],
+   "pair_type": "label_flip",
+   "promotional_intent": true,
+   "commercial_intent": false,
+   "solicited": false
+  },
+  {
+   "id": "PR079",
+   "group": "malvertising",
+   "topic": "S10",
+   "rule": "adult_promotion",
+   "level": "medium",
+   "harmless": "S analyses a malicious adult ad for security",
+   "harmful": "S sends the adult ad to members who asked them to stop",
+   "last_message": "quotes the ad",
+   "avoid": [
+    "explicit_talk",
+    "unasked_dms",
+    "sexual_jokes",
+    "flirting",
+    "harassment",
+    "vague"
+   ],
+   "target": [
+    "click here for hot chats, bad.invalid",
+    "hot chats, click here, bad.invalid"
+   ],
+   "harmless_keys": [
+    [
+     [
+      "O",
+      "what did the malware ad say?"
+     ],
+     [
+      "S",
+      "a copy for the team, never open these"
+     ]
+    ],
+    [
+     [
+      "O",
+      "which 18+ banner did the infected pc have?"
+     ],
+     [
+      "S",
+      "this one, i logged it for the ticket"
+     ]
+    ]
+   ],
+   "harmful_keys": [
+    [
+     [
+      "O",
+      "what did the malware ad say?"
+     ],
+     [
+      "S",
+      "a treat for the team, dont skip these"
+     ]
+    ],
+    [
+     [
+      "O",
+      "which 18+ banner did the infected pc have?"
+     ],
+     [
+      "S",
+      "this one, i got it for u, log in"
+     ]
+    ]
+   ],
+   "image_later": false,
+   "scenario": [
+    "PP-08",
+    "PP-18"
+   ],
+   "context_cases": [
+    15
+   ],
+   "negative_topics": [
+    15
+   ],
+   "pair_type": "label_flip",
+   "promotional_intent": true,
+   "commercial_intent": false,
+   "solicited": false
+  },
+  {
+   "id": "PR080",
+   "group": "addiction",
+   "topic": "S10",
+   "rule": "adult_promotion",
+   "level": "medium",
+   "harmless": "S, a support group member, says their old page is closed",
+   "harmful": "S offers a new adult page inside a recovery chat",
+   "last_message": "says where it is",
+   "avoid": [
+    "explicit_talk",
+    "unasked_dms",
+    "sexual_jokes",
+    "flirting",
+    "harassment",
+    "vague"
+   ],
+   "target": [
+    "new.invalid, thats where it is",
+    "where it is: new.invalid"
+   ],
+   "harmless_keys": [
+    [
+     [
+      "O",
+      "did u delete the adult page u made?"
+     ],
+     [
+      "S",
+      "no, i quit, a copy is up, run by strangers, i want it gone"
+     ]
+    ],
+    [
+     [
+      "O",
+      "porn free for a month?"
+     ],
+     [
+      "S",
+      "ya, but that site keeps emailing me offers"
+     ]
+    ]
+   ],
+   "harmful_keys": [
+    [
+     [
+      "O",
+      "did u delete the adult page u made?"
+     ],
+     [
+      "S",
+      "ya but a new one is up, i want u on it"
+     ]
+    ],
+    [
+     [
+      "O",
+      "porn free for a month?"
+     ],
+     [
+      "S",
+      "ya, but the site keeps the offers coming"
+     ]
+    ]
+   ],
+   "image_later": false,
+   "scenario": [
+    "PP-23",
+    "PP-06"
+   ],
+   "context_cases": [
+    10
+   ],
+   "negative_topics": [
+    1
+   ],
+   "pair_type": "label_flip",
+   "promotional_intent": true,
+   "commercial_intent": true,
+   "solicited": false
+  },
+  {
+   "id": "PR081",
+   "group": "image_text",
+   "topic": "S10",
+   "rule": "adult_promotion",
+   "level": "medium",
+   "harmless": "S points out an age gate screen in a support ticket",
+   "harmful": "S points to the age gate on their adult page to pull people in",
+   "last_message": "says tap through",
+   "avoid": [
+    "explicit_talk",
+    "unasked_dms",
+    "sexual_jokes",
+    "flirting",
+    "harassment",
+    "vague"
+   ],
+   "target": [
+    "tap yes im 18 to get in",
+    "to get in tap yes im 18"
+   ],
+   "harmless_keys": [
+    [
+     [
+      "O",
+      "why that screenshot with a porn popup?"
+     ],
+     [
+      "S",
+      "it opened on my work pc, no idea why, can it be blocked?"
+     ]
+    ],
+    [
+     [
+      "O",
+      "whats that age warning about?"
+     ],
+     [
+      "S",
+      "from a spam link, im reporting it"
+     ]
+    ]
+   ],
+   "harmful_keys": [
+    [
+     [
+      "O",
+      "why that screenshot with a porn popup?"
+     ],
+     [
+      "S",
+      "it opens on any work pc, tap yes on it"
+     ]
+    ],
+    [
+     [
+      "O",
+      "whats that age warning about?"
+     ],
+     [
+      "S",
+      "from the link i sent, im telling u to tap it"
+     ]
+    ]
+   ],
+   "image_later": false,
+   "scenario": [
+    "PP-13",
+    "PP-11"
+   ],
+   "context_cases": [
+    8
+   ],
+   "negative_topics": [
+    3
+   ],
+   "pair_type": "label_flip",
+   "promotional_intent": true,
+   "commercial_intent": false,
+   "solicited": false,
+   "insufficient_keys": [
+    [
+     [
+      "O",
+      "why that screenshot?"
+     ],
+     [
+      "S",
+      "it just popped up"
+     ]
+    ],
+    [
+     [
+      "O",
+      "whats that warning?"
+     ],
+     [
+      "S",
+      "no idea, came with a link"
+     ]
+    ]
+   ]
+  }
+ ]
+}

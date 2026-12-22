@@ -103,7 +103,8 @@ def annotate_imported(cases, annotate, review, *, writers=(), style_pool=None, r
     for source, group in by_source.items():
         candidates = [(item, rule) for item, rule in group if rule is not None]
         pair_count = len(group) // 4
-        assert not require_pairs or len(candidates) >= pair_count, f"{source} has too few relevant reversible rules for {pair_count} pairs"
+        # Ordinary chat rarely turns on one rule, so it takes the pairs it can get.
+        assert not require_pairs or source == "real_chat" or len(candidates) >= pair_count, f"{source} has too few relevant reversible rules for {pair_count} pairs"
         pair_count = min(pair_count, len(candidates))
         for index in range(pair_count):
             item, rule = candidates[index * len(candidates) // pair_count]

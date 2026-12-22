@@ -330,6 +330,30 @@
     "dm whoever, block if u dont like it",
     "Private messages between members are up to you."
    ]
+  },
+  "drawn_sexual_art": {
+   "forbid": [
+    "No sexual drawings.",
+    "Lewd art of any character is not allowed, adults included.",
+    "no horny art",
+    "Keep sexualised illustrations off this server.",
+    "Drawn or painted porn is removed.",
+    "no spicy fanart pls",
+    "Sexual artwork gets you muted.",
+    "dont post drawn smut, even of grown up characters",
+    "Members must not share erotic drawings."
+   ],
+   "allow": [
+    "Sexual drawings of adult characters are allowed.",
+    "Lewd fanart of adults is fine here.",
+    "spicy art is ok as long as the characters are adults",
+    "You may post erotic illustrations of adult characters.",
+    "horny drawings welcome, adult characters only",
+    "Adult art of grown characters is permitted.",
+    "drawn nsfw is fine, we're all 18+",
+    "Members can share their sexual artwork of adult characters.",
+    "lewd doodles ok, keep it adults"
+   ]
   }
  },
  "exceptions": {

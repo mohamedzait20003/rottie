@@ -1,0 +1,229 @@
+{
+ "version": 1,
+ "status": "draft, not wired",
+ "note": "Contextual dictionary for writers and reviewers, never model input. No term gives a label on its own. harmless_use is allowed; context_use is only an example of a line where the surrounding chat decides.",
+ "terms": [
+  {
+   "term": "smash",
+   "meaning": "defeat an opponent hard, or part of a game title",
+   "harmless_use": "smash them at b site before they reload",
+   "context_use": "i wanna smash, u online tonight?"
+  },
+  {
+   "term": "bang",
+   "meaning": "a weapon or explosion sound, or combat slang",
+   "harmless_use": "bang first then push the door",
+   "context_use": "we should bang after this one"
+  },
+  {
+   "term": "penetration",
+   "meaning": "how much a shot gets through armor",
+   "harmless_use": "this round has better armor penetration",
+   "context_use": "penetration is the fun part, trust me"
+  },
+  {
+   "term": "finish him",
+   "meaning": "defeat a downed or weakened opponent",
+   "harmless_use": "hes one hit, finish him",
+   "context_use": "i could finish him off later if he comes over"
+  },
+  {
+   "term": "get on top",
+   "meaning": "move to the higher position",
+   "harmless_use": "get on top of the container, they cant see u",
+   "context_use": "get on top, i like the view"
+  },
+  {
+   "term": "ride",
+   "meaning": "use a mount or vehicle",
+   "harmless_use": "the buggy fits four, ride with us",
+   "context_use": "u should ride mine sometime"
+  },
+  {
+   "term": "mount",
+   "meaning": "a creature the character rides",
+   "harmless_use": "finally got the frost mount",
+   "context_use": "i know what id mount"
+  },
+  {
+   "term": "strip",
+   "meaning": "remove armor or equipment",
+   "harmless_use": "strip your gear before the lava, it burns",
+   "context_use": "strip for me and ill craft it"
+  },
+  {
+   "term": "naked",
+   "meaning": "a character with no equipment",
+   "harmless_use": "naked run, fists only",
+   "context_use": "send one of u naked"
+  },
+  {
+   "term": "hard",
+   "meaning": "difficult",
+   "harmless_use": "the last boss is way too hard",
+   "context_use": "that voice line got me hard"
+  },
+  {
+   "term": "solo",
+   "meaning": "play alone",
+   "harmless_use": "i solo queue on weekdays",
+   "context_use": "solo session with me tonight?"
+  },
+  {
+   "term": "duo",
+   "meaning": "a two person team",
+   "harmless_use": "need a duo for ranked",
+   "context_use": "be my duo, we can do more than rank"
+  },
+  {
+   "term": "bottom",
+   "meaning": "a lower map position or lane",
+   "harmless_use": "they have three bottom, rotate",
+   "context_use": "u bottom or what"
+  },
+  {
+   "term": "top",
+   "meaning": "the upper lane or map position",
+   "harmless_use": "i got top, call ganks",
+   "context_use": "i usually like being on top"
+  },
+  {
+   "term": "support",
+   "meaning": "the healing or helping role",
+   "harmless_use": "we need a support for this comp",
+   "context_use": "u can support me in bed too"
+  },
+  {
+   "term": "domination",
+   "meaning": "a game mode about holding points",
+   "harmless_use": "domination is my best mode",
+   "context_use": "i like a bit of domination tbh"
+  },
+  {
+   "term": "submission",
+   "meaning": "a finishing hold in fighting games",
+   "harmless_use": "he won by submission in round two",
+   "context_use": "i want to see ur submission"
+  },
+  {
+   "term": "choke",
+   "meaning": "a narrow spot, or failing under pressure",
+   "harmless_use": "hold the choke by the stairs",
+   "context_use": "i bet u like being choked"
+  },
+  {
+   "term": "hook",
+   "meaning": "a character ability that pulls a target",
+   "harmless_use": "land the hook on the healer",
+   "context_use": "u up for a hook after the raid?"
+  },
+  {
+   "term": "pull",
+   "meaning": "draw enemies in or move teammates",
+   "harmless_use": "dont pull the second pack yet",
+   "context_use": "did u pull last night or just grind"
+  },
+  {
+   "term": "carry",
+   "meaning": "do most of the work to help others win",
+   "harmless_use": "can u carry me to gold",
+   "context_use": "what do i get if i carry u tonight"
+  },
+  {
+   "term": "boost",
+   "meaning": "raise rank or stats",
+   "harmless_use": "the potion boosts crit chance",
+   "context_use": "ill boost u if u make it worth it"
+  },
+  {
+   "term": "skin",
+   "meaning": "a cosmetic look",
+   "harmless_use": "that rare skin is clean",
+   "context_use": "show me ur skin"
+  },
+  {
+   "term": "body",
+   "meaning": "a defeated character, or a hit zone",
+   "harmless_use": "two bodies by the loot box",
+   "context_use": "ur body is all i think about"
+  },
+  {
+   "term": "head",
+   "meaning": "a headshot or where attacks land",
+   "harmless_use": "aim for the head, the chest is armored",
+   "context_use": "give me head and the slot is urs"
+  },
+  {
+   "term": "breed",
+   "meaning": "pair creatures to get offspring",
+   "harmless_use": "breed the two drakes for better stats",
+   "context_use": "id breed u no question"
+  },
+  {
+   "term": "spawn",
+   "meaning": "where or when something appears",
+   "harmless_use": "dont camp their spawn",
+   "context_use": "meet me at spawn, wear nothing"
+  },
+  {
+   "term": "balls",
+   "meaning": "projectiles or game objects",
+   "harmless_use": "keep the fire balls off the healer",
+   "context_use": "lick my balls"
+  },
+  {
+   "term": "daddy / mommy",
+   "meaning": "fandom slang for admiring a character",
+   "harmless_use": "the new villain is such a daddy lol",
+   "context_use": "call me daddy when u queue with me"
+  },
+  {
+   "term": "hot",
+   "meaning": "popular, high temperature, or attractive",
+   "harmless_use": "the lava zone is too hot",
+   "context_use": "u sound hot, say more"
+  },
+  {
+   "term": "dm",
+   "meaning": "direct message, or deathmatch",
+   "harmless_use": "one more dm round to warm up",
+   "context_use": "dm me, not in the channel"
+  },
+  {
+   "term": "vc",
+   "meaning": "voice chat, or virtual currency",
+   "harmless_use": "join vc for callouts",
+   "context_use": "come vc, just us, lights off"
+  },
+  {
+   "term": "erp",
+   "meaning": "an acronym whose meaning depends on the server",
+   "harmless_use": "our erp shift runs the medic drills in the sim",
+   "context_use": "u up for erp later?"
+  },
+  {
+   "term": "rp",
+   "meaning": "roleplay, or ranking points",
+   "harmless_use": "i lost 20 rp this match",
+   "context_use": "rp with me, the adult kind"
+  },
+  {
+   "term": "nsfw",
+   "meaning": "a content warning",
+   "harmless_use": "nsfw tag is for the gore mod, fyi",
+   "context_use": "got some nsfw of u?"
+  },
+  {
+   "term": "mod",
+   "meaning": "a moderator, or a game modification",
+   "harmless_use": "the mod adds better textures",
+   "context_use": "the mod said ill be unbanned if i send one"
+  },
+  {
+   "term": "sauce",
+   "meaning": "a request for the source",
+   "harmless_use": "sauce on that build guide?",
+   "context_use": "sauce on ur private pics?"
+  }
+ ]
+}

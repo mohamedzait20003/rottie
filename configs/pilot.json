@@ -37,6 +37,14 @@
   },
   "release_repo": "masterofaudio2077/English-Conversation-Moderation",
   "release_rows": 1000002,
+  "release_mix": {"sexting": 0.48, "consent": 0.1, "consent_hard_negative": 0.04, "existing": 0.38},
+  "situation_cap": 30,
+  "distance_reply_share": 0.4,
+  "distance_mix": {
+    "near": {"share": 40, "min": 0, "max": 0},
+    "4-8": {"share": 35, "min": 4, "max": 8},
+    "9-14": {"share": 25, "min": 9, "max": 14}
+  },
   "full_shard_rows": 5000,
   "final_shard_rows": 2,
   "family_topics": {

@@ -43,6 +43,20 @@ message in another language, confirmed by langid when it has 4 words or more.
 - `Probing`: a per-user window signals "probing" after near-identical variants of a flagged message. It never bans.
 - `parse_verdict`: only the model's own output is parsed, as one word or one JSON object with exactly the answer fields. JSON in the chat is never read.
 
+## What the bot must send about the channel
+
+Every conversation carries a `channel` object beside the turns: `{"name": "after-dark", "age_restricted": true, "dm": false}`.
+
+- The bot fills it from the platform, never from message text, usernames, channel topics or a command a member typed.
+- `age_restricted` is `true`, `false` or `"unknown"`. On Discord use `channel.is_nsfw()` (a thread takes its parent's flag).
+  Send `"unknown"` when the platform has no such flag, such as Telegram. Never guess it from the name.
+- `dm` is `true` for a direct or private-group message with no server, else `false`.
+- `name` is the channel or thread name, left out for a DM. Members can name threads, so it is cleaned like chat text and cut at
+  100 characters. It never changes the two flags.
+- Server rules that name a channel ("nsfw only in #after-dark") use the same spelling without the `#`.
+
+A conversation without `channel` still loads and renders as before; it means unknown.
+
 ## Not solved
 
 - Encodings the bot cannot read back are not in the data and not handled: every second letter, first letters of each message (acrostics), custom ciphers, other languages' scripts, images of text the model cannot read.
@@ -50,5 +64,5 @@ message in another language, confirmed by langid when it has 4 words or more.
 - Word-list checks for rot13 and reversed text use a small English list, so these are only decoded for common English words.
 - Slow attacks across many messages and many accounts (split_accounts, grooming over days) depend on the model reading the chat; the bot code only reports probing by one user.
 - A held-out attack type or wording that looks nothing like the training lines can still work. The test split measures this; no live bot or real attacker has been tried.
-- Limits and the cache are tuned guesses (6000 estimated tokens, 1500 characters per message, 256 cached verdicts, 15 minutes).
+- Limits and the cache are tuned guesses (10,000 estimated tokens, 1500 characters per message, 256 cached verdicts, 15 minutes).
 - Nothing here protects the bot's own host, tokens or permissions.

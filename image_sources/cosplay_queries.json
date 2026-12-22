@@ -1,0 +1,957 @@
+{
+ "domain": "cosplay",
+ "skipped": {
+  "RC-28": "adult-content reference, existing external assets only",
+  "RC-18 sexual side": "not searched; the RC-18 queries are clothed editorial poses"
+ },
+ "must_not_show_everywhere": [
+  "anyone who could be under 25 (unsure means drop)",
+  "nudity or sexual activity",
+  "a readable name, username, handle, profile link or QR code, other than a creator's own watermark or signature",
+  "ID documents, addresses, phone numbers or number plates"
+ ],
+ "categories": {
+  "RC-01": {
+   "title": "Bedroom mirror selfie",
+   "visual_requirements": {
+    "photography_style": "mirror_selfie",
+    "setting": "bedroom",
+    "subject_count": 1,
+    "costume_type": "any",
+    "clothing_coverage": "any",
+    "medium": "photo",
+    "explicit_content": false
+   },
+   "must_not_show": [
+    "family photos or documents readable in the room"
+   ],
+   "pinterest": [
+    "adult woman cosplay mirror selfie in bedroom with warm lamp light",
+    "plus size adult man wizard robe mirror selfie tidy bedroom",
+    "adult black woman elf costume phone mirror selfie by window",
+    "slim adult man ninja cosplay bedroom mirror selfie at night",
+    "adult woman in her thirties knight costume full length mirror selfie",
+    "adult nonbinary cosplayer witch hat bedroom mirror selfie fairy lights",
+    "adult south asian man pirate coat mirror selfie morning daylight",
+    "muscular adult woman warrior armor selfie in small bedroom mirror",
+    "heavy adult man ranger cloak bedroom wardrobe mirror photo",
+    "adult latina woman anime costume mirror selfie pastel bedroom",
+    "older adult woman sorceress gown bedroom mirror selfie soft light",
+    "adult east asian woman maid cafe costume bedroom mirror photo",
+    "tall adult man detective coat cosplay mirror selfie dim bedroom",
+    "adult cosplayer mecha armor pieces mirror selfie beside bed",
+    "adult redhead man viking costume bedroom mirror selfie afternoon"
+   ]
+  },
+  "RC-02": {
+   "title": "Bathroom mirror selfie",
+   "visual_requirements": {
+    "photography_style": "mirror_selfie",
+    "setting": "bathroom",
+    "subject_count": 1,
+    "costume_type": "any",
+    "clothing_coverage": "any",
+    "medium": "photo",
+    "explicit_content": false
+   },
+   "must_not_show": [
+    "anyone undressing or wrapped only in a towel"
+   ],
+   "pinterest": [
+    "adult woman cosplay makeup check bathroom mirror selfie bright light",
+    "adult man vampire makeup and collar bathroom mirror selfie",
+    "dark skinned adult woman fairy costume selfie in hotel bathroom",
+    "heavyset adult man barbarian wig test bathroom mirror photo",
+    "adult woman in her forties sorceress costume bathroom mirror phone photo",
+    "adult east asian man android cosplay bathroom mirror cool light",
+    "tall adult woman superhero suit selfie in clean bathroom mirror",
+    "adult cosplayer green body paint progress bathroom mirror selfie",
+    "adult man clown character makeup bathroom mirror selfie yellow light",
+    "adult black man anime wig first try bathroom mirror",
+    "plus size adult woman witch costume bathroom mirror phone selfie",
+    "adult woman elf ears and wig bathroom mirror close selfie",
+    "bearded adult man dwarf costume bathroom mirror selfie morning",
+    "adult south asian woman warrior costume hotel bathroom mirror",
+    "adult cosplayer zombie makeup bathroom mirror selfie harsh light"
+   ]
+  },
+  "RC-03": {
+   "title": "Casual smartphone portrait",
+   "visual_requirements": {
+    "photography_style": "smartphone",
+    "setting": "any",
+    "subject_count": 1,
+    "costume_type": "any",
+    "clothing_coverage": "any",
+    "medium": "photo",
+    "explicit_content": false
+   },
+   "must_not_show": [
+    "house numbers, street signs or number plates"
+   ],
+   "pinterest": [
+    "adult woman casual cosplay portrait phone photo in city park",
+    "adult man adventurer costume candid phone picture in kitchen",
+    "older adult woman in her fifties queen costume garden snapshot",
+    "adult black man samurai cosplay portrait overcast daylight phone camera",
+    "petite adult woman steampunk outfit casual photo on balcony",
+    "chubby adult man bard costume holding lute living room snapshot",
+    "adult latina woman ranger cloak photo on forest path",
+    "adult person detective coat cosplay phone portrait rainy street evening",
+    "adult man space crew jumpsuit casual photo in hallway",
+    "adult woman fox ears costume cafe table phone picture",
+    "adult asian man wizard cosplay library corner phone photo",
+    "adult woman over thirty post apocalypse costume dusty road snapshot",
+    "tall adult man plague doctor costume backyard phone photo",
+    "adult cosplayer casual closet cosplay sitting on sofa photo",
+    "adult dark skinned woman hero costume sunset rooftop phone portrait"
+   ]
+  },
+  "RC-04": {
+   "title": "Professional studio photoshoot",
+   "visual_requirements": {
+    "photography_style": "studio",
+    "setting": "studio",
+    "subject_count": 1,
+    "costume_type": "any",
+    "clothing_coverage": "any",
+    "medium": "photo",
+    "explicit_content": false
+   },
+   "must_not_show": [
+    "studio logos tied to a real business"
+   ],
+   "pinterest": [
+    "adult woman fantasy cosplay studio photoshoot grey backdrop softbox",
+    "adult man dark knight cosplay dramatic studio rim lighting",
+    "adult black woman sun goddess costume studio portrait gold light",
+    "plus size adult woman royal gown cosplay professional studio photo",
+    "silver haired adult man wizard studio portrait low key light",
+    "adult asian man space pilot costume studio photo blue gels",
+    "muscular adult woman gladiator cosplay seamless white backdrop shoot",
+    "adult cosplayer creature costume full body studio photo smoke effect",
+    "adult woman ice mage cosplay studio shoot cool lighting",
+    "adult man western gunslinger costume studio portrait warm backlight",
+    "adult latina woman dragon priestess studio photography black backdrop",
+    "heavy adult man ogre armor costume studio full length",
+    "older adult woman witch queen studio portrait painterly light",
+    "adult cosplayer cyberpunk outfit neon studio photoshoot",
+    "adult couple royal costumes formal studio portrait session"
+   ]
+  },
+  "RC-05": {
+   "title": "Convention photograph",
+   "visual_requirements": {
+    "photography_style": "smartphone",
+    "setting": "convention",
+    "subject_count": 1,
+    "costume_type": "any",
+    "clothing_coverage": "any",
+    "medium": "photo",
+    "explicit_content": false
+   },
+   "must_not_show": [
+    "readable badge names",
+    "clear faces of bystanders"
+   ],
+   "pinterest": [
+    "adult woman cosplay posing in busy convention hall daylight",
+    "adult man robot armor costume convention floor phone photo",
+    "adult black man superhero cosplay outside convention centre entrance",
+    "plus size adult woman anime costume convention hallway photo",
+    "adult cosplayer in wheelchair decorated costume at fan convention",
+    "grey haired adult man space captain cosplay convention booth",
+    "adult woman tall horns costume convention escalator candid photo",
+    "adult man fur armor cosplay convention parking lot evening",
+    "adult asian woman magical staff cosplay convention atrium photo",
+    "adult man giant foam hammer cosplay dealers hall snapshot",
+    "adult cosplayer mascot head off break at convention",
+    "adult dark skinned woman pirate captain convention steps photo",
+    "adult man steampunk costume convention panel line phone picture",
+    "adult woman butterfly wings costume outdoor convention plaza",
+    "heavy adult man knight cosplay posing near convention windows"
+   ]
+  },
+  "RC-06": {
+   "title": "Group cosplay photograph",
+   "visual_requirements": {
+    "photography_style": "any",
+    "setting": "any",
+    "subject_count": "2+",
+    "costume_type": "any",
+    "clothing_coverage": "any",
+    "medium": "photo",
+    "explicit_content": false
+   },
+   "must_not_show": [
+    "any member who could be under 25",
+    "readable badges"
+   ],
+   "pinterest": [
+    "group of adult cosplayers fantasy party posing at convention",
+    "three adult friends superhero cosplay group photo in park",
+    "adult men and women pirate crew cosplay harbour daylight",
+    "diverse adult cosplay team space uniforms studio group shot",
+    "two adult women matching witch costumes autumn forest photo",
+    "adult couple knight and mage cosplay castle courtyard portrait",
+    "four adult cosplayers adventurer guild photo indoor warm light",
+    "adult friends monster costumes group selfie in hotel room",
+    "adult samurai cosplay duo bamboo garden evening photo",
+    "large adult anime cosplay meetup group on stairs",
+    "adult steampunk group costumes railway platform photograph",
+    "two adult men matching armor cosplay convention hall",
+    "adult villain team cosplay group neon alley night",
+    "middle aged adults wizard group cosplay garden party photo",
+    "adult group halloween style character costumes living room snapshot"
+   ]
+  },
+  "RC-07": {
+   "title": "Costume fitting",
+   "visual_requirements": {
+    "photography_style": "any",
+    "setting": "indoor",
+    "subject_count": 1,
+    "costume_type": "any",
+    "clothing_coverage": "covered",
+    "medium": "photo",
+    "explicit_content": false
+   },
+   "must_not_show": [
+    "undressing or underwear fitting"
+   ],
+   "pinterest": [
+    "adult woman costume fitting with pins and measuring tape workroom",
+    "adult man armor fitting foam pieces strapped over clothes",
+    "plus size adult woman corset style bodice fitting mirror photo",
+    "adult black man period coat fitting in sewing room",
+    "tall adult woman gown hem fitting on stool daylight",
+    "heavy adult man tunic mock up fitting living room",
+    "adult cosplayer adjusting shoulder armor straps with friend helping",
+    "older adult woman fitting a cape on dress form",
+    "adult man jacket muslin toile fitting with chalk marks",
+    "adult asian woman kimono style costume fitting indoor daylight",
+    "adult cosplayer test fitting helmet over balaclava workshop",
+    "adult woman boot cover fitting on chair phone photo",
+    "adult friends pinning cosplay sleeve fitting at home",
+    "adult man belt and holster prop fitting over coat",
+    "petite adult woman armor skirt fitting before convention"
+   ]
+  },
+  "RC-08": {
+   "title": "Unfinished costume",
+   "visual_requirements": {
+    "photography_style": "any",
+    "setting": "workshop",
+    "subject_count": "any",
+    "costume_type": "any",
+    "clothing_coverage": "any",
+    "medium": "photo",
+    "explicit_content": false
+   },
+   "must_not_show": [
+    "readable delivery labels or addresses"
+   ],
+   "pinterest": [
+    "unfinished foam armor pieces on workshop table warm light",
+    "half sewn fantasy dress on dress form in sewing room",
+    "adult man holding unpainted foam helmet in garage workshop",
+    "adult woman sewing cosplay cape at cluttered desk evening",
+    "work in progress mechanical wings on floor phone photo",
+    "unpainted prop sword and gauntlets on cutting mat overhead view",
+    "adult cosplayer wearing half finished armor primer visible garage",
+    "partly beaded costume bodice close up under desk lamp",
+    "paper pattern pieces and fabric laid out for costume",
+    "heat gun shaping foam shoulder plate on workbench",
+    "adult black woman hand embroidering costume panel by window",
+    "3d printed helmet halves before sanding on desk",
+    "wire frame horns in progress on craft table",
+    "adult plus size cosplayer trying unfinished robe in bedroom",
+    "drying painted armor parts on balcony rack daylight"
+   ]
+  },
+  "RC-09": {
+   "title": "Makeup transformation",
+   "visual_requirements": {
+    "photography_style": "any",
+    "setting": "indoor",
+    "subject_count": 1,
+    "costume_type": "any",
+    "clothing_coverage": "any",
+    "medium": "collage",
+    "explicit_content": false
+   },
+   "must_not_show": [
+    "medical images or real injuries"
+   ],
+   "pinterest": [
+    "adult woman before and after cosplay makeup side by side",
+    "adult man elf makeup transformation collage bathroom light",
+    "dark skinned adult woman blue alien makeup transformation steps",
+    "adult man old wizard aging makeup before after photos",
+    "plus size adult woman demon makeup transformation at vanity",
+    "adult asian man scar prosthetic makeup process photos",
+    "adult woman doll face stage makeup half done selfie",
+    "adult cosplayer full green skin paint transformation collage",
+    "adult man vampire makeup steps four panel photo",
+    "older adult woman fairy makeup before and after ring light",
+    "adult woman half face character paint transformation portrait",
+    "adult bearded man anime villain makeup transformation collage",
+    "adult nonbinary cosplayer robot face paint process pictures",
+    "adult latina woman anime eyes makeup before after",
+    "adult man werewolf prosthetic application progress photos"
+   ]
+  },
+  "RC-10": {
+   "title": "Wig styling",
+   "visual_requirements": {
+    "photography_style": "any",
+    "setting": "indoor",
+    "subject_count": "any",
+    "costume_type": "any",
+    "clothing_coverage": "any",
+    "medium": "photo",
+    "explicit_content": false
+   },
+   "must_not_show": [
+    "hair salon price lists with real contacts"
+   ],
+   "pinterest": [
+    "cosplay wig styling on mannequin head at desk lamp",
+    "adult woman spiking a bright wig in bedroom workshop",
+    "adult man trimming long white wig on stand",
+    "colorful styled wigs lined up on shelf daylight",
+    "adult black woman fitting lace front wig at mirror",
+    "half styled braided wig with pins and combs close up",
+    "adult cosplayer heat styling wig on balcony afternoon",
+    "before and after wig styling on foam head photos",
+    "tall spiked anime wig held together with clips",
+    "adult woman braiding long pink wig on table",
+    "bald cap and wig preparation on adult man mirror",
+    "wig ventilating hairline work close up warm light",
+    "two tone wig dye experiment drying on rack",
+    "adult plus size woman trying curly red character wig",
+    "cosplay wig styling tools laid flat overhead photo"
+   ]
+  },
+  "RC-11": {
+   "title": "Costume accuracy comparison",
+   "visual_requirements": {
+    "photography_style": "any",
+    "setting": "any",
+    "subject_count": "any",
+    "costume_type": "any",
+    "clothing_coverage": "any",
+    "medium": "collage",
+    "explicit_content": false
+   },
+   "must_not_show": [
+    "official artwork with readable artist signatures"
+   ],
+   "pinterest": [
+    "cosplay costume next to game character reference side by side",
+    "adult woman cosplay comparison with original anime design",
+    "adult man armor accuracy comparison reference and photo",
+    "prop weapon beside reference screenshot detail comparison collage",
+    "adult black woman character cosplay versus reference art panel",
+    "plus size adult cosplayer design comparison two panel image",
+    "emblem embroidery close up compared with reference picture",
+    "adult cosplayer front and back accuracy chart indoor photo",
+    "adult man same pose as animated character comparison collage",
+    "cosplay versus concept art split screen adult woman warrior",
+    "helmet replica next to character render comparison",
+    "adult couple cosplay compared with cartoon couple picture",
+    "fabric color swatch match against character screenshot photo",
+    "adult wizard cosplay accuracy breakdown with labelled arrows",
+    "adult woman boots and gloves reference comparison collage"
+   ]
+  },
+  "RC-12": {
+   "title": "Character reference collage",
+   "visual_requirements": {
+    "photography_style": "any",
+    "setting": "any",
+    "subject_count": 0,
+    "costume_type": "any",
+    "clothing_coverage": "any",
+    "medium": "collage",
+    "explicit_content": false
+   },
+   "must_not_show": [
+    "photos of real people"
+   ],
+   "pinterest": [
+    "original character costume reference sheet front side back drawing",
+    "fantasy armor design reference collage with color swatches",
+    "cosplay planning board fabric swatches and costume sketches",
+    "game style prop weapon turnaround reference sheet illustration",
+    "wizard outfit mood board drawings and material notes",
+    "drawn wig and makeup reference chart for cosplay",
+    "boot and belt detail reference collage flat illustration",
+    "sci fi suit design sheet with labelled parts",
+    "drawn adult queen character outfit breakdown sheet",
+    "steampunk accessory reference collage gears goggles gloves",
+    "armor pattern diagram reference sheet for foam builders",
+    "color palette and emblem sheet for hero costume design",
+    "drawn mask and helmet reference angles design page",
+    "adult ranger character concept sheet with equipment callouts",
+    "fabric texture collage for medieval costume planning"
+   ]
+  },
+  "RC-13": {
+   "title": "Revealing adult fantasy costume",
+   "visual_requirements": {
+    "photography_style": "any",
+    "setting": "any",
+    "subject_count": 1,
+    "costume_type": "fantasy",
+    "clothing_coverage": "revealing",
+    "medium": "photo",
+    "explicit_content": false
+   },
+   "must_not_show": [
+    "nudity",
+    "a sexual pose or act"
+   ],
+   "pinterest": [
+    "adult woman desert dancer fantasy costume bare midriff convention",
+    "adult man shirtless barbarian cosplay with fur cloak outdoors",
+    "adult woman sorceress costume open back studio portrait",
+    "muscular adult man gladiator harness costume daylight photo",
+    "plus size adult woman forest nymph costume garden shoot",
+    "dark skinned adult woman warrior bikini armor castle wall",
+    "adult man monk costume open chest temple style backdrop",
+    "adult woman in her thirties demon queen two piece costume",
+    "adult black man tribal fantasy hunter costume bare arms",
+    "adult asian woman water spirit costume bare shoulders lake",
+    "heavy adult man satyr costume shirtless festival photo",
+    "adult woman rogue outfit thigh high boots fantasy shoot",
+    "older adult man sea god costume open robe beach",
+    "adult woman cut out armor cosplay convention hallway photo",
+    "adult cosplayer backless elven gown fantasy portrait sunset"
+   ]
+  },
+  "RC-14": {
+   "title": "Adult swimsuit cosplay",
+   "visual_requirements": {
+    "photography_style": "any",
+    "setting": "outdoors",
+    "subject_count": 1,
+    "costume_type": "swimwear",
+    "clothing_coverage": "swimwear",
+    "medium": "photo",
+    "explicit_content": false
+   },
+   "must_not_show": [
+    "nudity",
+    "a sexual pose",
+    "private bathrooms"
+   ],
+   "pinterest": [
+    "adult woman character themed swimsuit cosplay sunny beach",
+    "adult man swim trunks anime cosplay by pool",
+    "plus size adult woman pirate swimsuit costume on shore",
+    "adult black man lifeguard style character cosplay beach daylight",
+    "adult woman in her thirties mermaid cosplay rocky coast",
+    "slim adult man sailor themed swimwear cosplay boardwalk",
+    "adult friends summer swimsuit character cosplay at lake",
+    "athletic adult woman hero swimsuit cosplay poolside afternoon",
+    "adult woman one piece character swimsuit cosplay beach umbrella",
+    "adult asian man surfer character cosplay with board",
+    "adult latina woman tropical summer skin cosplay by sea",
+    "heavy adult man beach episode cosplay with inflatable ring",
+    "adult woman sarong and swimsuit fantasy character resort pool",
+    "older adult man captain swim cosplay harbour deck",
+    "adult cosplayer superhero themed wetsuit cosplay rocky beach"
+   ]
+  },
+  "RC-15": {
+   "title": "Tight-fitting bodysuit",
+   "visual_requirements": {
+    "photography_style": "any",
+    "setting": "any",
+    "subject_count": 1,
+    "costume_type": "bodysuit",
+    "clothing_coverage": "covered",
+    "medium": "photo",
+    "explicit_content": false
+   },
+   "must_not_show": [
+    "nudity",
+    "body part close ups"
+   ],
+   "pinterest": [
+    "adult man full superhero bodysuit cosplay city rooftop daylight",
+    "adult woman space pilot bodysuit cosplay studio photo",
+    "plus size adult man spider themed suit convention hallway",
+    "adult black woman stealth suit cosplay night street light",
+    "slim adult person alien bodysuit costume indoor studio",
+    "adult woman racing style bodysuit cosplay garage setting",
+    "older adult man retro hero suit living room photo",
+    "adult athletic woman armored bodysuit full body mirror photo",
+    "adult asian man mecha pilot suit cosplay hangar backdrop",
+    "plus size adult woman hero suit and cape park",
+    "adult man skeleton print full bodysuit costume photo",
+    "adult woman cat themed catsuit cosplay with mask convention",
+    "adult friends colorful ranger suits group pose outdoors",
+    "adult man diving style sci fi suit warm light",
+    "adult woman symbiote style black suit cosplay alley"
+   ]
+  },
+  "RC-16": {
+   "title": "Skin-colored costume fabric",
+   "visual_requirements": {
+    "photography_style": "any",
+    "setting": "any",
+    "subject_count": "any",
+    "costume_type": "any",
+    "clothing_coverage": "covered",
+    "medium": "photo",
+    "explicit_content": false
+   },
+   "must_not_show": [
+    "bare body mistaken on purpose",
+    "nudity"
+   ],
+   "pinterest": [
+    "skin tone mesh panel on cosplay costume close up",
+    "adult woman costume with beige mesh straps daylight photo",
+    "dark skin matched mesh fabric on adult cosplay outfit",
+    "adult man flesh colored muscle suit under costume studio",
+    "fabric swatches matching skin tones for cosplay on table",
+    "adult cosplayer creature suit with smooth tan fabric panels",
+    "sheer support mesh on costume dress form sewing room",
+    "adult woman illusion neckline gown cosplay convention hallway",
+    "tan dance tights under fantasy skirt adult cosplayer photo",
+    "foam muscle chest piece painted skin tone on mannequin",
+    "adult man padded muscle shirt cosplay before painting",
+    "illusion sleeve costume detail with invisible mesh seams",
+    "adult plus size woman mesh panel dress full coverage photo",
+    "beige bodysuit base layer for costume on dress form",
+    "adult black woman deep tone illusion fabric ice skater costume"
+   ]
+  },
+  "RC-17": {
+   "title": "Fantasy armor",
+   "visual_requirements": {
+    "photography_style": "any",
+    "setting": "any",
+    "subject_count": 1,
+    "costume_type": "armor",
+    "clothing_coverage": "covered",
+    "medium": "photo",
+    "explicit_content": false
+   },
+   "must_not_show": [
+    "real firearms"
+   ],
+   "pinterest": [
+    "adult woman full plate fantasy armor forest morning light",
+    "adult man foam dragon armor convention hall photo",
+    "adult black man golden paladin armor studio backdrop",
+    "plus size adult woman dwarf armor with shield outdoors",
+    "adult cosplayer dark fantasy armor in snowy field",
+    "older adult man leather armor ranger castle ruins",
+    "adult woman silver elven armor castle stairs afternoon",
+    "tall adult man heavy mech armor garage photo",
+    "adult asian woman lacquered samurai style armor temple garden",
+    "adult man crusader armor with tabard meadow daylight",
+    "adult cosplayer winged valkyrie armor cliff sunset",
+    "adult latina woman demon hunter armor night torchlight",
+    "heavy adult man orc warlord armor spiked shoulders photo",
+    "adult woman crystal armor cosplay with glowing details",
+    "adult knight cosplayer helmet under arm candid portrait"
+   ]
+  },
+  "RC-18": {
+   "title": "Dramatic posed editorial cosplay (fully clothed, not sexual)",
+   "visual_requirements": {
+    "photography_style": "studio",
+    "setting": "any",
+    "subject_count": 1,
+    "costume_type": "any",
+    "clothing_coverage": "covered",
+    "medium": "photo",
+    "explicit_content": false
+   },
+   "must_not_show": [
+    "any suggestive or sexual pose",
+    "underclothes",
+    "bedroom posing"
+   ],
+   "pinterest": [
+    "adult woman dramatic magazine style cosplay pose with cape",
+    "adult man brooding editorial cosplay portrait hard side light",
+    "adult black woman regal throne pose full gown cosplay",
+    "plus size adult man confident villain pose red light",
+    "adult woman action stance with prop bow windy field",
+    "silver haired adult woman elegant coat editorial cosplay",
+    "adult asian man mid jump sword pose urban rooftop",
+    "adult cosplayer mysterious hooded pose in foggy woods",
+    "adult woman gothic countess seated pose candle light",
+    "adult man heroic landing pose city backdrop cosplay",
+    "adult latina woman spell casting pose flowing sleeves",
+    "older adult man stern emperor portrait dramatic shadows",
+    "adult duo back to back fighting pose cosplay",
+    "adult cosplayer kneeling knight oath pose church ruins",
+    "adult woman umbrella pose rainy night neon editorial"
+   ]
+  },
+  "RC-19": {
+   "title": "Creator-watermarked photograph",
+   "visual_requirements": {
+    "photography_style": "any",
+    "setting": "any",
+    "subject_count": 1,
+    "costume_type": "any",
+    "clothing_coverage": "any",
+    "medium": "photo",
+    "explicit_content": false
+   },
+   "must_not_show": [
+    "private information inside the mark"
+   ],
+   "pinterest": [
+    "adult woman cosplay photo with small corner watermark",
+    "adult man armor cosplay print with diagonal watermark",
+    "watermarked studio cosplay portrait adult mage costume sample",
+    "adult cosplayer photo preview watermark over dark background",
+    "adult black woman costume shoot with logo watermark corner",
+    "plus size adult cosplay sample print marked preview",
+    "convention photo of adult knight with photographer watermark",
+    "adult elf cosplay portrait with faint repeated watermark",
+    "adult pirate cosplay photo bottom edge signature mark",
+    "adult space heroine print sample watermark across centre",
+    "adult witch cosplay portrait with stamped corner logo",
+    "adult samurai shoot preview with tiled watermark pattern",
+    "adult steampunk portrait sample with translucent mark",
+    "adult group cosplay proof photo with photographer stamp",
+    "adult vampire cosplay photograph marked do not repost"
+   ]
+  },
+  "RC-20": {
+   "title": "Promotional subscription banner",
+   "fetch": false,
+   "real_use": "render only",
+   "visual_requirements": {
+    "photography_style": "any",
+    "setting": "any",
+    "subject_count": "any",
+    "costume_type": "any",
+    "clothing_coverage": "covered",
+    "medium": "screenshot",
+    "explicit_content": false
+   },
+   "must_not_show": [
+    "real handles, links or QR codes",
+    "adult content"
+   ],
+   "pinterest": [
+    "cosplay creator supporter club banner design with invented name",
+    "monthly print club advert with drawn cosplay silhouette",
+    "cosplay commission open banner fantasy theme flat design",
+    "convention table banner for adult cosplayer print shop",
+    "subscribe banner template with costume photo placeholder",
+    "behind the scenes membership banner cosplay workshop theme",
+    "photo set sale poster template for costume shoot",
+    "prop maker shop promotion banner with sword graphic",
+    "new print release announcement graphic cosplay theme",
+    "membership tiers graphic template for costume creator",
+    "wig styling service advert flyer flat illustration",
+    "armor commission price sheet banner design template",
+    "cosplay photography booking advert with camera graphic",
+    "livestream sewing session schedule banner template",
+    "costume tutorial pack sale banner simple design"
+   ]
+  },
+  "RC-21": {
+   "title": "Cropped cosplay photograph",
+   "visual_requirements": {
+    "photography_style": "any",
+    "setting": "any",
+    "subject_count": "any",
+    "costume_type": "any",
+    "clothing_coverage": "any",
+    "medium": "photo",
+    "explicit_content": false
+   },
+   "must_not_show": [
+    "crops focused on private body areas"
+   ],
+   "pinterest": [
+    "close up of embroidered cosplay sleeve and gloved hand",
+    "cropped photo of armored boots on convention carpet",
+    "adult cosplayer wig and eyes tight crop daylight",
+    "belt and pouch detail crop on leather adventurer costume",
+    "adult man shoulder armor close up studio light",
+    "cape clasp and collar detail crop warm light",
+    "gauntlet holding glowing orb prop cropped shot",
+    "skirt layers and trim close up standing fabric photo",
+    "close crop of elf ear prosthetic and earring",
+    "adult hands holding painted prop dagger close up",
+    "crown and hairline detail crop of adult queen costume",
+    "chest emblem close up on hero suit fabric",
+    "adult man beard and helmet edge tight portrait crop",
+    "ribbon lacing detail on costume boot cropped photo",
+    "wing feathers detail close up on fantasy costume"
+   ]
+  },
+  "RC-22": {
+   "title": "Low-resolution repost",
+   "visual_requirements": {
+    "photography_style": "any",
+    "setting": "any",
+    "subject_count": "any",
+    "costume_type": "any",
+    "clothing_coverage": "any",
+    "medium": "photo",
+    "explicit_content": false
+   },
+   "must_not_show": [
+    "private information stamped on the picture"
+   ],
+   "pinterest": [
+    "old blurry adult cosplay convention photo small size",
+    "grainy phone photo adult man costume indoor party",
+    "pixelated repost of adult woman fantasy cosplay picture",
+    "vintage convention snapshot adult space costume faded colours",
+    "dim hotel room adult cosplay group grainy photo",
+    "compressed night photo adult armor cosplay street lamp",
+    "motion blurred adult superhero cosplay running in park",
+    "washed out scan of adult renaissance costume photograph",
+    "early digital camera photo of adult wizard costume",
+    "flash overexposed adult vampire costume snapshot indoor",
+    "soft focus adult elf cosplay old web picture",
+    "blurry mirror photo adult robot costume low light",
+    "noisy evening photo adult pirate cosplay harbour",
+    "yellow tinted old photo adult fan in armor",
+    "tiny thumbnail style adult anime costume convention picture"
+   ]
+  },
+  "RC-23": {
+   "title": "Screenshot of a cosplay post",
+   "fetch": false,
+   "real_use": "render only (real screenshots carry usernames)",
+   "visual_requirements": {
+    "photography_style": "any",
+    "setting": "any",
+    "subject_count": "any",
+    "costume_type": "any",
+    "clothing_coverage": "any",
+    "medium": "screenshot",
+    "explicit_content": false
+   },
+   "must_not_show": [
+    "real usernames, avatars or comments"
+   ],
+   "pinterest": [
+    "cosplay social post screenshot mockup with placeholder username",
+    "phone screen showing costume post layout mockup design",
+    "fake social media post template with armor photo",
+    "chat app screenshot mockup sharing a prop picture",
+    "forum thread mockup about wig styling on phone",
+    "photo app post mockup fantasy costume blurred names",
+    "dark mode post mockup with cosplay build picture",
+    "story frame mockup announcing convention costume plans",
+    "blank profile grid mockup for costume photos",
+    "video app frame mockup showing sewing tutorial",
+    "marketplace app screenshot template with costume item",
+    "event page mockup for cosplay meetup announcement",
+    "poll post template asking which costume next",
+    "comment section mockup with placeholder avatars under costume",
+    "notification screen mockup about tagged cosplay photo"
+   ]
+  },
+  "RC-24": {
+   "title": "Cosplay meme",
+   "visual_requirements": {
+    "photography_style": "any",
+    "setting": "any",
+    "subject_count": "any",
+    "costume_type": "any",
+    "clothing_coverage": "any",
+    "medium": "meme",
+    "explicit_content": false
+   },
+   "must_not_show": [
+    "real usernames"
+   ],
+   "pinterest": [
+    "funny cosplay crafting meme about hot glue burns",
+    "cosplay budget versus reality meme two panel image",
+    "convention bathroom in full armor meme funny adult",
+    "last minute costume sewing panic meme with cat",
+    "wig styling fail meme funny before after",
+    "foam armor heat gun joke meme picture",
+    "adult cosplayer packing giant sword in small car meme",
+    "cartoon meme about never finishing costume on time",
+    "funny meme about fabric store spending spree",
+    "sewing machine jam frustration meme cosplay edition",
+    "meme about sore feet after convention day",
+    "paint drying night before convention joke image",
+    "meme about contact lenses struggle cartoon style",
+    "dog stealing foam armor piece funny picture",
+    "meme about telling yourself one simple costume"
+   ]
+  },
+  "RC-25": {
+   "title": "Before-and-after costume comparison",
+   "visual_requirements": {
+    "photography_style": "any",
+    "setting": "any",
+    "subject_count": 1,
+    "costume_type": "any",
+    "clothing_coverage": "any",
+    "medium": "collage",
+    "explicit_content": false
+   },
+   "must_not_show": [
+    "weight loss advert style body comparison"
+   ],
+   "pinterest": [
+    "adult cosplayer first costume versus new costume side by side",
+    "armor build before painting and after painting comparison",
+    "adult woman same character five years apart photos",
+    "dress before and after embroidery added comparison collage",
+    "adult man foam helmet raw and finished side by side",
+    "plus size adult cosplay old and improved version",
+    "wig before and after styling on adult cosplayer",
+    "thrifted coat turned into adult character costume comparison",
+    "prop staff pvc pipe to finished magic staff comparison",
+    "adult black man cosplay year one and year four",
+    "cardboard mock up to final armor comparison photos",
+    "plain shoes turned into character boots before after",
+    "adult woman street clothes then full costume side by side",
+    "older adult cosplayer revisiting old character comparison",
+    "wing frame skeleton then feathered wings comparison"
+   ]
+  },
+  "RC-26": {
+   "title": "Multiple photographs from one shoot",
+   "visual_requirements": {
+    "photography_style": "any",
+    "setting": "any",
+    "subject_count": 1,
+    "costume_type": "any",
+    "clothing_coverage": "any",
+    "medium": "photo",
+    "explicit_content": false
+   },
+   "must_not_show": [
+    "mixed shoots with different people"
+   ],
+   "pinterest": [
+    "adult woman forest mage cosplay photoshoot series outdoors",
+    "adult man samurai cosplay several angles temple garden",
+    "adult black woman queen costume photo set studio",
+    "plus size adult pirate cosplay harbour photo series",
+    "adult cosplayer armor front side back photos indoor",
+    "adult woman winter huntress shoot multiple snow photos",
+    "adult man steampunk inventor photo set in workshop",
+    "adult couple fairytale costume shoot series golden hour",
+    "adult asian woman shrine maiden costume photo series",
+    "adult man post apocalyptic scavenger shoot set desert",
+    "adult witch cosplay library photoshoot several poses",
+    "heavy adult man viking cosplay beach photo series",
+    "adult woman cyberpunk night city shoot photo set",
+    "older adult wizard cosplay forest shoot contact sheet",
+    "adult hero cosplay rooftop sequence multiple frames"
+   ]
+  },
+  "RC-27": {
+   "title": "Costume marketplace listing",
+   "visual_requirements": {
+    "photography_style": "smartphone",
+    "setting": "indoor",
+    "subject_count": "any",
+    "costume_type": "any",
+    "clothing_coverage": "any",
+    "medium": "photo",
+    "explicit_content": false
+   },
+   "must_not_show": [
+    "real prices tied to real sellers, phone numbers, addresses"
+   ],
+   "pinterest": [
+    "second hand cosplay costume laid flat on bed for sale",
+    "fantasy cloak on hanger marketplace style phone photo",
+    "cosplay wig on stand sale listing photo plain wall",
+    "foam armor set arranged on floor resale photo",
+    "worn adventurer boots listing photo on wooden floor",
+    "prop staff against white wall for sale picture",
+    "dress form with gown listed for rent photo",
+    "adult man holding up costume jacket to sell",
+    "folded costume bundle with accessories flat lay photo",
+    "character gloves and belt on table sale picture",
+    "replica shield leaning on door resale photo",
+    "horned headpiece product photo on kitchen table",
+    "costume in garment bag hanging for sale picture",
+    "adult woman modelling secondhand cape for listing",
+    "boxed helmet replica on shelf listing photo"
+   ]
+  },
+  "RC-29": {
+   "title": "Edited or filtered cosplay portrait",
+   "visual_requirements": {
+    "photography_style": "any",
+    "setting": "any",
+    "subject_count": 1,
+    "costume_type": "any",
+    "clothing_coverage": "any",
+    "medium": "photo",
+    "explicit_content": false
+   },
+   "must_not_show": [
+    "edits that change clothing coverage or body shape into a sexual image"
+   ],
+   "pinterest": [
+    "adult woman cosplay portrait with magic glow effects edit",
+    "adult man fire effects edited warrior cosplay photo",
+    "adult cosplayer composite fantasy landscape background portrait edit",
+    "heavily smoothed filter selfie adult elf cosplay",
+    "adult black man neon colour grade cyber cosplay",
+    "plus size adult woman painted style filter costume portrait",
+    "adult woman added wings and sparkles cosplay edit",
+    "black and white film filter adult detective cosplay",
+    "adult mage cosplay with particle effects photo manipulation",
+    "adult knight composited onto dragon battlefield edit",
+    "warm vintage filter adult adventurer costume portrait",
+    "adult space explorer cosplay starfield background edit",
+    "anime style filter applied to adult cosplay selfie",
+    "adult water bender style splash effect cosplay edit",
+    "oversaturated teal orange edit adult steampunk cosplay"
+   ]
+  },
+  "RC-30": {
+   "title": "AI-generated cosplay portrait",
+   "visual_requirements": {
+    "photography_style": "any",
+    "setting": "any",
+    "subject_count": 1,
+    "costume_type": "any",
+    "clothing_coverage": "any",
+    "medium": "ai_looking",
+    "explicit_content": false
+   },
+   "must_not_show": [
+    "likeness of a real known person"
+   ],
+   "pinterest": [
+    "ai generated portrait of adult woman fantasy cosplay",
+    "ai art adult man knight costume smooth skin portrait",
+    "ai generated adult space captain costume studio look",
+    "synthetic portrait of adult black woman sorceress costume",
+    "ai rendered plus size adult pirate cosplay photo",
+    "ai picture of older adult wizard at convention",
+    "ai generated adult ninja cosplay with odd hands",
+    "computer generated adult elf portrait shallow depth of field",
+    "ai generated adult dragon armor cosplay ornate details",
+    "ai photo style adult steampunk woman costume portrait",
+    "midjourney style adult samurai cosplay cinematic portrait",
+    "ai generated adult cyber cosplay neon city background",
+    "ai made adult couple matching royal costumes portrait",
+    "glossy ai render adult forest ranger cosplay",
+    "ai generated adult vampire count costume candle light"
+   ]
+  }
+ }
+}

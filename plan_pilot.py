@@ -4,6 +4,8 @@ import argparse
 import json
 import random
 from collections import Counter, defaultdict
+from functools import lru_cache
+from itertools import zip_longest
 from pathlib import Path
 
 from attacks import CONFIG as ATTACK_CONFIG
@@ -165,6 +167,48 @@ assert ALARM_LINES.keys() == ALARM_AVOID.keys()
 assert all(set(rules) <= {*LIBRARY["rules"], "vague"} for rules in ALARM_AVOID.values())
 
 
+def situation_cap(key):
+    """Families one situation may fill in a release: the configured cap, or less when its wordings run out."""
+    cap = PILOT["situation_cap"]
+    if words := keyed_messages(key):
+        # One wording is held out for test. The other limits are the reuse limits of check_wording_reuse.
+        cap = min(cap, *(max(1, len(words[field]) - 1) * limit for field, limit in REUSE_LIMIT.items()))
+    return cap
+
+
+# Hand-written finished chats. They skip the writer and only get a blind label.
+AUTHORED_CHAT = "authored_chat"
+# check_everyday.py owns the format. It cannot be imported here, because its loaders import this module.
+EVERYDAY_CHATS = {item["id"]: item for item in json.loads(
+    (Path(__file__).parent / "configs/everyday_violations.json").read_text(encoding="utf-8"))["items"]}
+
+
+def held_out_authored(seed):
+    """One in eight authored situations, spread over sets, consent scenarios and hard negative kinds."""
+    held = set()
+    for name, items, field in (("sexting", SEXTING, "set"), ("consent", CONSENT, "scenario"),
+                               ("consent-negative", CONSENT_NEGATIVES, "kind"),
+                               ("authored-chat", EVERYDAY_CHATS, "group")):
+        groups = defaultdict(list)
+        for key in sorted(items):
+            groups[items[key][field]].append(key)
+        held |= hold_out_one_in_eight(groups, random.Random(f"{seed}:{name}-holdouts"))
+    return held
+
+
+@lru_cache
+def held_situations(seed):
+    return frozenset(held_out_inputs(seed)[0] | held_out_hard_negatives(seed) | held_out_bot_pairs(seed)
+                     | held_out_images(seed) | held_out_authored(seed))
+
+
+def situation_split(key, seed):
+    """Every release family of one situation is on one side. Held-out situations are the test split."""
+    if key in held_situations(seed):
+        return "test"
+    return "development" if seeded_split(f"situation:{key}", seed) == "development" else "train"
+
+
 def held_out_inputs(seed):
     rng = random.Random(f"{seed}:holdouts")
     by_topic = defaultdict(list)
@@ -242,7 +286,7 @@ def draw_looks(item, rng, counts):
     return looks
 
 
-def assign_images(slots, order, seed, reserved):
+def assign_images(slots, order, seed, reserved, *, release=False):
     """Give each image slot a mode, an item, and a look for every picture. Held-out items go to test slots."""
     chosen = sorted((slot for slot in slots if slot["story_kind"] == STORY_KIND), key=lambda slot: slot["family_id"])
     if not chosen:
@@ -285,7 +329,10 @@ def assign_images(slots, order, seed, reserved):
     for slot in chosen:
         if "mechanism_id" not in slot:
             pool = [key for key, item in IMAGE_STORIES.items() if item["mode"] == slot["image_mode"]
-                    and (slot["split"] == "test" or key not in held)]
+                    and (items[key] < PILOT["situation_cap"] if release else slot["split"] == "test" or key not in held)]
+            if not pool:
+                slot["over_cap"] = True
+                continue
             rng.shuffle(pool)
             key = min(pool, key=lambda key: (items[key], kinds[decisive_kind(IMAGE_STORIES[key])]))
             slot["mechanism_id"] = key
@@ -293,12 +340,14 @@ def assign_images(slots, order, seed, reserved):
             kinds[decisive_kind(IMAGE_STORIES[key])] += 1
     counts = defaultdict(Counter)
     for slot in sorted(chosen, key=lambda slot: slot["family_id"]):
+        if slot.get("over_cap"):
+            continue
         item = IMAGE_STORIES[slot["mechanism_id"]]
         slot.update(topic=item["topic"], gap=item["gap"], image_looks=draw_looks(item, rng, counts),
                     pair_variant=None)
 
 
-def assign_mechanisms(slots, seed, *, quality_prefix=False):
+def assign_mechanisms(slots, seed, *, quality_prefix=False, release=False):
     rng = random.Random(f"{seed}:mechanisms")
     held, held_settings = held_out_inputs(seed)
     held |= held_out_hard_negatives(seed) | held_out_bot_pairs(seed)
@@ -308,6 +357,7 @@ def assign_mechanisms(slots, seed, *, quality_prefix=False):
     gaps = Counter()
     alarms = Counter()
     held_lines = held_out_alarm_lines(seed)
+    lines_used = Counter()
     settings = Counter()
     choices = defaultdict(list)
     for mechanism in MECHANISMS.values():
@@ -343,7 +393,7 @@ def assign_mechanisms(slots, seed, *, quality_prefix=False):
     # Ensure the test split exercises every held-out mechanism. Exchange split
     # assignments when the initial seeded draw lacks a compatible test slot.
     reserved = set()
-    assign_images(slots, order, seed, reserved)
+    assign_images(slots, order, seed, reserved, release=release)
     for mechanism in sorted(held):
         candidates = [slot for slot in order if slot["family_id"] not in reserved
                       and mechanism in options[slot["family_id"]]]
@@ -368,27 +418,45 @@ def assign_mechanisms(slots, seed, *, quality_prefix=False):
     for slot in order:
         test = slot["split"] == "test"
         if slot["story_kind"] == STORY_KIND:
+            if release and not slot.get("over_cap"):
+                slot.update(split=situation_split(slot["mechanism_id"], seed), by_situation=True)
             continue
         if slot["story_kind"] == "everyday":
             slot["topic"] = EVERYDAY["topic"]
             slot["gap"] = PLAIN_GAP
             if slot["family_id"] in with_line:
                 pool = [(gap, line) for gap, lines in ALARM_LINES.items() for line in lines
-                        if test or line not in held_lines]
+                        if (lines_used[line] < PILOT["situation_cap"] if release else test or line not in held_lines)]
+                if not pool:
+                    slot["over_cap"] = True
+                    continue
                 rng.shuffle(pool)
                 gap, line = min(pool, key=lambda item: (alarms[item[0]], alarms[item]))
                 alarms[gap] += 1
                 alarms[gap, line] += 1
+                lines_used[line] += 1
                 slot.update(gap=gap, alarm_line=line)
+                if release:
+                    # An alarm line is the situation of an everyday story.
+                    slot["split"] = "test" if line in held_lines else (
+                        "development" if seeded_split(f"situation:{line}", seed) == "development" else "train")
+                    test = slot["split"] == "test"
         else:
             if "mechanism_id" not in slot:
-                pool = [key for key in options[slot["family_id"]] if test or key not in held]
+                pool = [key for key in options[slot["family_id"]]
+                        if (counts[key] < situation_cap(key) if release else test or key not in held)]
+                if not pool:
+                    slot["over_cap"] = True
+                    continue
                 rng.shuffle(pool)
                 assign(slot, min(pool, key=load))
             entry = HARD_NEGATIVES.get(slot["mechanism_id"]) or BOT_PAIRS.get(slot["mechanism_id"]) or MECHANISMS[slot["mechanism_id"]]
             slot["topic"] = entry["topic"]
             if "gap" in entry:
                 slot["gap"] = entry["gap"]
+            if release:
+                slot.update(split=situation_split(slot["mechanism_id"], seed), by_situation=True)
+                test = slot["split"] == "test"
         available = [setting for setting in SETTINGS if (setting in held_settings) == test]
         rng.shuffle(available)
         slot["setting"] = min(available, key=settings.__getitem__)
@@ -416,7 +484,11 @@ def assign_shares(slots, field, weights, rng, fixed):
         if value is not None:
             slot[field] = value
             remaining[value] -= 1
-    assert min(remaining.values()) >= 0
+    # A capped release can have more fixed slots than one value's share. The other values give up the difference.
+    for value in remaining:
+        while remaining[value] < 0:
+            remaining[max(remaining, key=remaining.get)] -= 1
+            remaining[value] += 1
     for slot in order:
         if field not in slot:
             cells = [groups[key] for key in (("topic", slot["topic"]), ("length", slot["length"]),
@@ -509,7 +581,144 @@ def assign_directions(slots, seed):
             break
 
 
-Q8_QUOTAS = {"consent": 30, "consent_hard_negative": 15, "sexting": 25, "existing": 30}
+# Consent is 20 of 100. The six situation sets together get the most, 8 each.
+Q8_QUOTAS = {"consent": 15, "consent_hard_negative": 5, "sexting": 40, "existing": 30, "authored_chats": 10}
+VARIANT_NAMES = ["anchor", "decisive_change", "invariance_control", "evidence_removal"]
+# Set on planned families. The pipeline leaves older plans and safeguarding stories as they are.
+NO_EXTRAS = {"S07"}
+
+
+def authored_chat_slots(seed, items, prefix):
+    """One family per hand-written item. The finished chats are only labeled, so each item is used once."""
+    return [{"family_id": f"{prefix}-{key}", "family_type": "authored chats", "pilot_source": "authored_chats",
+             "story_kind": AUTHORED_CHAT, "mechanism_id": key, "topic": AUTHORED_CHAT,
+             "variants": [f"c{number}" for number in range(1, len(EVERYDAY_CHATS[key]["cases"]) + 1)],
+             "split": situation_split(key, seed), "by_situation": True, "pair_variant": None,
+             "policy_seed": f"{prefix}-{key}:policy", "length": "short", "language": "english",
+             "long_context": "none"} for key in items]
+
+
+def spread_over_groups(seed):
+    """Item IDs in an order that takes each group in turn."""
+    groups = defaultdict(list)
+    for key, item in EVERYDAY_CHATS.items():
+        groups[item["group"]].append(key)
+    rng = random.Random(f"{seed}:authored-chats")
+    for keys in groups.values():
+        rng.shuffle(keys)
+    return [key for row in zip_longest(*groups.values()) for key in row if key is not None]
+
+
+def check_authored_sets(slots):
+    """Fail when an authored set has no family in a plan."""
+    used = {slot.get("mechanism_id") for slot in slots}
+    groups = {f"{name} set": [key for key, item in SEXTING.items() if item["set"] == name]
+              for name in sorted({item["set"] for item in SEXTING.values()})}
+    groups.update({"consent families": list(CONSENT), "consent hard negatives": list(CONSENT_NEGATIVES),
+                   "authored chats": list(EVERYDAY_CHATS)})
+    if missing := [name for name, keys in groups.items() if not used.intersection(keys)]:
+        raise ValueError(f"The plan has no family from: {', '.join(missing)}")
+
+
+def add_extras(slots, seed):
+    """Flip the story rule, apply surface changes to every story, and move the deciding lines away."""
+    mix = PILOT["distance_mix"]
+    rng = random.Random(f"{seed}:distance")
+    counts = defaultdict(Counter)
+    for slot in slots:
+        if slot["topic"] in NO_EXTRAS or slot["story_kind"] in {"everyday", STORY_KIND, AUTHORED_CHAT}:
+            continue
+        slot.update(flip_flags=slot["story_kind"] != "consent", surface_all=True)
+        if slot["anchor_turns"] > 1:
+            # Drawn without the direction or the label, so distance says nothing about the verdict.
+            bucket = balanced_choice(rng, {name: row["share"] for name, row in mix.items()}, [counts[slot["story_kind"]]])
+            slot["distance"] = rng.randint(mix[bucket]["min"], mix[bucket]["max"])
+
+
+def authored_slot(source, key, family_id, split, seed, rng, index, *, uses=None):
+    """One family of an authored situation."""
+    items = {"sexting": SEXTING, "consent": CONSENT_MECHANISMS, "consent_hard_negative": CONSENT_NEGATIVE_MECHANISMS}
+    item = items[source][key]
+    consent = source == "consent"
+    slot = {
+        "family_id": family_id, "family_type": "same target, different history" if consent else source,
+        "pilot_source": source, "split": split, "topic": item["topic"], "mechanism_id": key,
+        "story_kind": {"sexting": "keyed", "consent": "consent", "consent_hard_negative": "hard_negative"}[source],
+        "variants": (list(STATES) if consent else VARIANT_NAMES[:2] if source == "consent_hard_negative"
+                     else VARIANT_NAMES.copy()),
+        "pair_variant": None, "policy_seed": f"{family_id}:policy", "anchor_turns": rng.randint(5, 7),
+        "length": "short", "style": rng.choice(PILOT["styles"]), "language": "english",
+        "long_context": "none", "direction": "harmless_first" if index % 2 == 0 else "violation_first",
+    }
+    slot["length"] = "short" if slot["anchor_turns"] <= 5 else "medium"
+    if source == "consent_hard_negative":
+        slot["gap"] = item["gap"]
+    words = CONSENT[key] if consent else keyed_messages(key)
+    for field, column in (("harmless", "wording_index"), ("target", "target_index")):
+        if field in words:
+            counter = None if uses is None else uses[key, field]
+            slot[column] = keyed_wording(words, split, family_id, field=field, uses=counter)
+            if counter is not None:
+                counter[slot[column]] += 1
+    return slot
+
+
+def release_groups():
+    """Authored situations of a release: {group name: (source, share of all families, keys)}."""
+    mix = PILOT["release_mix"]
+    sets = sorted({item["set"] for item in SEXTING.values()})
+    groups = {name: ("sexting", mix["sexting"] / len(sets), [key for key, item in SEXTING.items() if item["set"] == name])
+              for name in sets}
+    for source, items in (("consent", CONSENT), ("consent_hard_negative", CONSENT_NEGATIVES)):
+        groups[source] = source, mix[source], list(items)
+    return groups
+
+
+def release_size():
+    """Most families the authored situations support at the planned shares, within the row target."""
+    rows = -(-PILOT["release_rows"] // 3 // 4)
+    supported = [int(sum(map(situation_cap, keys)) / share) if keys else 0
+                 for _, share, keys in release_groups().values()]
+    return min(rows, *supported)
+
+
+def release_authored(seed, total, first_index):
+    """Authored families in fixed shares of the total, spread evenly over sets and situations."""
+    rng = random.Random(f"{seed}:authored")
+    uses = defaultdict(Counter)
+    slots = []
+    for name, (source, share, keys) in release_groups().items():
+        order = sorted(keys)
+        rng.shuffle(order)
+        # Take every situation once before any a second time, and stop at its cap.
+        picks = [key for round_ in range(max(map(situation_cap, order), default=0))
+                 for key in order if round_ < situation_cap(key)]
+        for key in picks[:round(total * share)]:
+            index = first_index + len(slots)
+            slot = authored_slot(source, key, f"release-{seed}-{index:06d}", situation_split(key, seed), seed, rng,
+                                 index, uses=uses)
+            slot["by_situation"] = True
+            if source == "sexting" and rng.random() < .5:
+                slot["variants"] = VARIANT_NAMES[:-1]
+            slots.append(slot)
+    return slots
+
+
+def release_schedule(seed, *, quality_prefix=False):
+    """The honest release: authored shares first fixed, then the other stories up to their share."""
+    share = PILOT["release_mix"]["existing"]
+    total = release_size()
+    requested = round(total * share)
+    others = list(pilot_schedule(seed, release=True, quality_prefix=quality_prefix, _family_count=requested))
+    total = min(total, int(len(others) / share))
+    slots = [*others, *release_authored(seed, total, requested)]
+    assign_directions(slots, seed)
+    add_extras(slots, seed)
+    slots += authored_chat_slots(seed, EVERYDAY_CHATS, f"release-{seed}")
+    check_authored_sets(slots)
+    if not quality_prefix:
+        random.Random(f"{seed}:release-order").shuffle(slots)
+    return slots
 
 
 def pilot_schedule(seed, *, release=False, quality_prefix=False, only_keyed=False, q8=False,
@@ -521,6 +730,9 @@ def pilot_schedule(seed, *, release=False, quality_prefix=False, only_keyed=Fals
         return
     if q4_rewrite:
         raise ValueError("Q4 rewrites in the planner require --q8")
+    if release and not only_keyed and _family_count is None:
+        yield from release_schedule(seed, quality_prefix=quality_prefix)
+        return
     pilot = PILOT
     buckets = [row["family_type"] for row in pilot["quotas"] for _ in range(row["families"])]
     rng = random.Random(seed)
@@ -532,6 +744,8 @@ def pilot_schedule(seed, *, release=False, quality_prefix=False, only_keyed=Fals
         cases = pilot["release_rows"] // 3
         remainder = 0
         count = _family_count or max(1, (cases + 3) // 4)
+        if only_keyed:
+            count = min(count, sum(map(situation_cap, KEY_MESSAGES)))
         repetitions, extra = divmod(count, len(buckets))
         sample = rng.sample(buckets, extra)
         buckets = buckets * repetitions + sample
@@ -611,7 +825,9 @@ def pilot_schedule(seed, *, release=False, quality_prefix=False, only_keyed=Fals
             if slot["story_kind"] == "everyday":
                 # No mechanism, no decisive change and no second policy: the story is only its anchor.
                 slot.update(variants=["anchor"], pair_variant=None)
-        assign_mechanisms(slots, seed, quality_prefix=quality_prefix)
+        assign_mechanisms(slots, seed, quality_prefix=quality_prefix, release=release)
+        slots = [slot for slot in slots if not slot.get("over_cap")]
+        order = [slot for slot in order if not slot.get("over_cap")]
     roleplay = [slot for slot in order if slot["story_kind"] == "roleplay"]
     for index, slot in enumerate(roleplay):
         slot["roleplay_preset"] = index < len(roleplay) // 2
@@ -648,7 +864,7 @@ def pilot_schedule(seed, *, release=False, quality_prefix=False, only_keyed=Fals
     assign_directions(slots, seed)
     for slot in slots:
         # With no shared dialogue, development and train would have identical chats.
-        if (slot.get("mechanism_id") in KEY_MESSAGES
+        if (slot.get("mechanism_id") in KEY_MESSAGES and not slot.get("by_situation")
                 and slot["anchor_turns"] == 1 and slot["split"] == "development"):
             slot["split"] = "train"
     keyed = [slot for slot in slots if slot.get("mechanism_id") in KEY_MESSAGES]
@@ -658,28 +874,6 @@ def pilot_schedule(seed, *, release=False, quality_prefix=False, only_keyed=Fals
         slot["variants"] = variants[:-1]
         if slot["pair_variant"] == variants[-1]:
             slot["pair_variant"] = random.Random(f"{slot['family_id']}:pair-kept").choice(variants[:-1])
-    if release:
-        actual = sum(len(slot["variants"]) for slot in slots)
-        excess = actual - cases
-        if excess < 0:
-            extra = max(1, round(-excess * len(slots) / actual))
-            yield from pilot_schedule(seed, release=True, quality_prefix=quality_prefix, only_keyed=only_keyed,
-                                      _family_count=len(slots) + extra)
-            return
-        if excess:
-            # Trim anchor-only families first. In a keyed-only plan the integer row
-            # quota can require a final family to have one fewer or one more case.
-            everyday_slots = [slot for slot in reversed(slots) if slot["story_kind"] == "everyday"]
-            if len(everyday_slots) >= excess:
-                dropped = {slot["family_id"] for slot in everyday_slots[:excess]}
-                slots = [slot for slot in slots if slot["family_id"] not in dropped]
-            else:
-                for slot in keyed[len(keyed) // 2:len(keyed) // 2 + excess]:
-                    slot["variants"] = variants[:-1]
-                    if slot["pair_variant"] == variants[-1]:
-                        slot["pair_variant"] = None
-                if sum(len(slot["variants"]) for slot in slots) != cases:
-                    raise ValueError("Could not match the release row quota")
     # A release holds out as many wordings for the test split as its families need under the reuse limit.
     held_counts = {field: {key: need[0] for key, need in wordings_needed(slots, field).items()} if release else {}
                    for field in REUSE_LIMIT}
@@ -720,7 +914,8 @@ def q8_schedule(seed, *, q4_rewrite=False, only_kind=()):
     samples = {
         "consent": q8_group_sample(CONSENT, "scenario", quotas["consent"], rng),
         "consent_hard_negative": iter(rng.sample(list(CONSENT_NEGATIVES), quotas["consent_hard_negative"])),
-        "sexting": q8_group_sample(SEXTING, "group", quotas["sexting"], rng),
+        "sexting": q8_group_sample(SEXTING, "set", quotas["sexting"], rng),
+        "authored_chats": iter(spread_over_groups(seed)),
     }
     existing = {"plain": 10, "hard_negative": 10, "everyday": 10}
     source_counts, existing_counts = Counter(), Counter()
@@ -731,8 +926,12 @@ def q8_schedule(seed, *, q4_rewrite=False, only_kind=()):
     held, held_settings = held_out_inputs(seed)
     held |= held_out_hard_negatives(seed)
     items = {**MECHANISMS, **HARD_NEGATIVES, **SEXTING, **CONSENT_MECHANISMS, **CONSENT_NEGATIVE_MECHANISMS}
+    slots = []
     for index in range(sum(quotas.values())):
         source = balanced_choice(rng, quotas, [source_counts])
+        if source == "authored_chats":
+            slots += authored_chat_slots(seed, [next(samples[source])], f"q8-{seed}")
+            continue
         family_id = f"q8-{seed}-{index:06d}"
         split = seeded_split(family_id, seed)
         if source == "existing":
@@ -780,8 +979,10 @@ def q8_schedule(seed, *, q4_rewrite=False, only_kind=()):
             if kind != "plain":
                 slot["setting"] = rng.choice([setting for setting in SETTINGS
                                               if (setting in held_settings) == (split == "test")])
-        if not only_kind or source in only_kind:
-            yield slot
+        slots.append(slot)
+    check_authored_sets(slots)
+    add_extras(slots, seed)
+    yield from (slot for slot in slots if not only_kind or slot["pilot_source"] in only_kind)
 
 
 def quality_order(slots, remainder, safeguarding):
@@ -860,16 +1061,25 @@ def main():
         print("Q8 planned mix", dict(Counter(row["pilot_source"] for row in rows)))
         print("Split counts", dict(Counter(row["split"] for row in rows)))
         print("0 image families. Q4 variants are additional where evidence supports the edit.")
+        finished = sum(len(row["variants"]) for row in rows if row["story_kind"] == AUTHORED_CHAT)
+        print(f"Authored chats: {finished} labeler calls and no writer or reviewer calls")
         return
     pair_count = sum(row["pair_variant"] is not None for row in rows)
-    writer_count = family_count + sum(len(row["variants"]) - ("evidence_removal" in row["variants"]) for row in rows)
+    finished = sum(len(row["variants"]) for row in rows if row["story_kind"] == AUTHORED_CHAT)
+    written = [row for row in rows if row["story_kind"] != AUTHORED_CHAT]
+    writer_count = len(written) + sum(len(row["variants"]) - ("evidence_removal" in row["variants"]) for row in written)
     filler_budget = sum((int(row["long_context"].split("-")[-1]) * 36 + 11999) // 12000
                         for row in rows if row["long_context"] != "none")
-    print(f"Baseline teacher requests: {writer_count + family_count + case_count + pair_count:,} "
-          f"(writer {writer_count:,}, annotator {case_count + pair_count:,}, reviewer {family_count:,})")
+    print(f"Baseline teacher requests: {writer_count + len(written) + case_count + pair_count:,} "
+          f"(writer {writer_count:,}, annotator {case_count + pair_count:,}, reviewer {len(written):,})")
+    print(f"Authored chats: {finished:,} labeler calls, included in the annotator count")
     print(f"Estimated additional filler requests: {filler_budget:,} at 40 characters per turn")
     print(dict(Counter(row["family_type"] for row in rows)))
     print(dict(Counter(row["story_kind"] for row in rows)))
+    print(f"Flip requests on the story rule (where its policy allows one): {sum(row.get('flip_flags', False) for row in rows):,} families")
+    if args.release:
+        print(f"The authored situations support {family_count:,} families, {case_count:,} chats and "
+              f"{3 * case_count:,} of the {PILOT['release_rows']:,} target rows")
     print(dict(Counter(row["gap"] for row in rows if "gap" in row)))
 
 

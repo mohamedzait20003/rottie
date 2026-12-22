@@ -14,6 +14,9 @@ from export_reviewed import checked_rows, load_jsonl, safe_family
 from generate_pilot import IDENTICAL_VARIANT, SAFETY_REJECTION
 from mix import mix_plan
 from image_story import IMAGE_SHARE, STORY_KIND
+from evidence_score import add_counts, metrics
+from server_policy import flippable_rules
+from surface import DISGUISES, FORMATS
 from plan_pilot import MECHANISMS, PAIR_KIND_NAME, PAIRS_SHARE, PILOT, STORY_KINDS
 from offline import CheckError, case_labels, check_assessment, export, image_slots, prefix_cases, verdict, visible_conversation
 from assessment_v3 import is_consent_story
@@ -54,6 +57,84 @@ def shortcut_report(exported, *, prepared=False):
                f"target {scores['target']:.2f}, whole chat {scores['chat']:.2f}{'  LEAK' if leak else ''}")
     if not sources:
         yield "- No exported allow or flag chats."
+
+
+def position_report(records):
+    """Evidence F1 of rules that read nothing: the last message and one earlier message picked by place."""
+    scores = defaultdict(lambda: [0, 0, 0])
+    back = Counter()
+    for family in records:
+        for case in family["cases"]:
+            expected = case["expected"]
+            gold = ({item["ref"] for item in expected["evidence"]} if "evidence" in expected
+                    else set(expected.get("evidence_turns", ())))
+            if not gold:
+                continue
+            turns = case["conversation"]["turns"]
+            end = next(i for i, turn in enumerate(turns) if turn["id"] == case["conversation"]["target_turn"])
+            target = turns[end]
+            other = next((turn["id"] for turn in reversed(turns[:end])
+                          if turn["speaker"] != target["speaker"] and not turn.get("deleted")), None)
+            earlier = [end - i for i, turn in enumerate(turns[:end]) if turn["id"] in gold]
+            distance = max(earlier, default=0)
+            groups = [verdict(expected)]
+            for limit in (4, 9):
+                if distance >= limit:
+                    back[limit] += 1
+                    groups.append(f"evidence {limit}+ turns back")
+            back["all"] += 1
+            for name, parent in (("last other speaker", other), ("reply parent, else last other", target.get("reply_to") or other)):
+                for group in groups:
+                    add_counts(scores[name, group], {target["id"], parent} - {None}, gold)
+    lines = ["## Position baseline (no reading)", "",
+             "A model's evidence score only means something above these. Scored against the teacher labels.", ""]
+    if not back:
+        return [*lines, "No cited evidence."]
+    lines.append(f"- Cited chats: {back['all']}; evidence 4+ turns back: {back[4] / back['all']:.0%}; "
+                 f"9+ turns back: {back[9] / back['all']:.0%}")
+    lines.extend(f"- {name}, {group}: F1 {metrics(counts)['f1']:.3f}" for (name, group), counts in sorted(scores.items()))
+    return lines
+
+
+def surface_report(records):
+    """Accepted families per surface change and disguise method."""
+    counts = Counter(name for record in records for name in record.get("surface") or ())
+    disguised = sum(any(name in DISGUISES["methods"] for name in record.get("surface") or ()) for record in records)
+    changed = sum(any(name in ("discord", "telegram") for name in record.get("surface") or ()) for record in records)
+    total = len(records) or 1
+    lines = ["## Surface changes", "",
+             f"- Disguised families: {disguised} of {len(records)} ({disguised / total:.0%}, planned {DISGUISES['share_of_chats']:.0%})",
+             f"- Families with chat formats: {changed} of {len(records)} ({changed / total:.0%}, planned {FORMATS['share_of_chats']:.0%})"]
+    lines.extend(f"- {name}: {counts[name]}" for name in [*DISGUISES["methods"], *sorted(set(counts) - set(DISGUISES["methods"]))])
+    return lines
+
+
+def flip_report(records):
+    """Chats exported with both verdicts under opposing server rules."""
+    totals = defaultdict(Counter)
+    for record in records:
+        source = totals[record.get("story_kind", "unknown")]
+        chats = defaultdict(set)
+        for case in record["cases"]:
+            key = json.dumps(case["conversation"]["turns"], sort_keys=True)
+            for label in case_labels(case):
+                chats[key].add(verdict(label["expected"]))
+            rules = case["conversation"]["policy"]["rules"]
+            reversible = set(flippable_rules(case["conversation"]["policy"]))
+            # A chat can flip when it is flagged under a reversible rule, or was already labeled under two policies.
+            if reversible & set(case["expected"].get("violated_policies", ())):
+                chats[key].add("can")
+        for verdicts in chats.values():
+            both = len(verdicts - {"can"}) > 1
+            source["chats"] += 1
+            source["can"] += both or "can" in verdicts
+            source["both"] += both
+    lines = ["## Chats under opposing rules", "", "| Kind | Chats | Can flip | Both verdicts | Share of can |",
+             "| --- | ---: | ---: | ---: | ---: |"]
+    for name, row in sorted(totals.items()):
+        share = f"{row['both'] / row['can']:.0%}" if row["can"] else "none"
+        lines.append(f"| {name} | {row['chats']} | {row['can']} | {row['both']} | {share} |")
+    return lines
 
 
 def grounding_report(records):
@@ -441,7 +522,8 @@ def main():
         f"- {line}" for line in realism_report(rows, real_cases, chat_reference=reference))]
     leaks = list(writer_note_report(records))
     usage = list(quality_artifacts(args.report.parent.resolve(), accepted)) if args.quality_run else []
-    args.report.write_text("\n".join([*report(records), "", *grounding, "", *leaks, "", *shortcut, "", *realism, "", *usage]) + "\n", encoding="utf-8")
+    args.report.write_text("\n".join([*report(records), "", *grounding, "", *position_report(exportable), "", *surface_report(accepted), "",
+                                      *flip_report(exportable), "", *leaks, "", *shortcut, "", *realism, "", *usage]) + "\n", encoding="utf-8")
     print("\n".join(shortcut))
 
 
