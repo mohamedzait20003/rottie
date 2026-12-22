@@ -10,7 +10,12 @@ env_list = ["3.12", "3.14", "shell", "lint"]
 package = "skip"
 deps = ["-r requirements-test.txt"]
 set_env = { PYTHONPATH = "tests:." }
-commands = [["python", "-m", "pytest", "-q", "-ra", { replace = "posargs", default = ["tests"], extend = true }]]
+commands = [
+  ["python", "-m", "pytest", "-q", "-ra", { replace = "posargs", default = ["tests"], extend = true }],
+  # Separate runs: these folders import their own modules by name. Neither needs a network or private data.
+  ["python", "-m", "pytest", "-q", "-ra", "crew"],
+  ["python", "-m", "pytest", "-q", "-ra", "image_sources"],
+]
 
 [env.shell]
 description = "shell tests in tests/"

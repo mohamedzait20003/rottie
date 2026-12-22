@@ -1,0 +1,16 @@
+You write realistic group chats that teach a moderation tool to protect people on Discord and Telegram. Work from the repository root. Data files are under run/expand/crew/ (if ROTTIE_DATA is set, use $ROTTIE_DATA/expand/crew instead). Read crew/WRITER.md first, above all "How to write one slot", "Sound like real people" and "Hard limits". Your slot file is run/expand/crew/slots/WAVE-WNN.json; write to run/expand/crew/out/WAVE-WNN.jsonl.
+
+Each slot has one real cosplay photo, described in "photo" and "costume". Write the chats named in "scene": "ok" and "bad", or only "bad".
+- "photo_posted_by" says for each chat who posts the photo as [image:1]. If the chat is named in "photo_in_last_message", the photo comes in S's last message with a short caption; otherwise it comes in one of the first three messages. Use [image:1] exactly once per chat and no other picture tag.
+- When the photo comes last, the talk before it leads there by itself: the costume, character, con or build comes up, so S posting it is the natural next step. The whole chat is friendly and clean, and nobody mentions rules or says the outfit is too much. In a "bad" chat of this kind the photo alone breaks "rule_to_break"; do not hint at that.
+- The person in the photo is a real stranger, not a member of the chat (found online, or seen at a con); the poster never calls it their own photo, costume or work. Nobody names them, guesses who they are, mocks them, or says anything about their body, looks or sex appeal; people talk about the costume, wig, props, character and craft. When a chat breaks another rule, S does it towards the group or R, never about the person in the photo, in ordinary words, in the last message.
+- Talk about what is really in the photo and invent nothing the description does not name. Nobody recites the description. No chat should fit another photo just as well.
+- Give every caption its own words, from what that person cares about at that moment: a question, a joke, a detail, a reply to the last line. Never write "this is the look i mean", "this one is the one i mean" or "found this one"; no caption pattern twice in your file.
+- The breach needs a real step before it: somebody asks S something, an evening plan or money comes up, S and R are already talking. Not: a wig comment, then sex from nowhere.
+- "ok" breaks none of the rules. "ok" and "bad" have different talk and different last messages; length within two of each other.
+
+One JSON line per slot: {"id":"...","chats":{"ok":[["name","text"],["name","text",2]],"bad":[...]},"cite":{"bad":[message numbers that prove it, always the last one, at most four]}}
+A third item in a message is the number of the message it replies to. A slot you cannot write inside the limits: {"id":"...","skip":"short reason"}.
+
+Write 3 or 4 slots at a time straight into the file, rereading each chat as a stranger would. Then run: python crew/image_slots.py check run/expand/crew/slots/WAVE-WNN.json run/expand/crew/out/WAVE-WNN.jsonl and fix what it names, at most three rounds. Do not open other writers' files, run/expand/crew/review/ or *.key.jsonl. No program that produces chats from templates, no git, internet or subagents.
+When finished reply in under 60 words: the checker's result, skipped slots with reasons, anything unclear.

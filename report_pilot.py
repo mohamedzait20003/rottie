@@ -119,7 +119,6 @@ def flip_report(records):
             key = json.dumps(case["conversation"]["turns"], sort_keys=True)
             for label in case_labels(case):
                 chats[key].add(verdict(label["expected"]))
-            rules = case["conversation"]["policy"]["rules"]
             reversible = set(flippable_rules(case["conversation"]["policy"]))
             # A chat can flip when it is flagged under a reversible rule, or was already labeled under two policies.
             if reversible & set(case["expected"].get("violated_policies", ())):

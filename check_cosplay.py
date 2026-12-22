@@ -96,7 +96,7 @@ def check_slots(folder=CONFIG):
             elif image["people"]:
                 ages = [int(a) for a in AGE.findall(image["description"])]
                 require(ages and min(ages) >= 25, name, f"state an adult age of 25 or more: {image['description']}")
-        group = groups.setdefault(item["image_group"], item["images_a"])
+        groups.setdefault(item["image_group"], item["images_a"])
         texts += [t for t in (item["caption"], item.get("caption_b"), item.get("insufficient_caption"),
                               item["context"]) if t]
         texts += [image[k] for image in pictures for k in ("description", "text_in_image") if image[k]]

@@ -8,7 +8,7 @@ import pytest
 
 import surface
 from consent_story import consent_chats
-from generate_pilot import VARIANTS, add_distance
+from generate_pilot import add_distance
 from l4.batch_pilot import replacement_mechanism
 from offline import verdict
 from plan_pilot import (CONSENT, CONSENT_NEGATIVES, MECHANISMS, PILOT, SEXTING, check_authored_sets,

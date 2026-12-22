@@ -10,7 +10,6 @@ style samples or for the false-alarm test (JSONL rows with "turns"), so that no 
 """
 
 import argparse
-import json
 import re
 from collections import Counter
 from datetime import datetime

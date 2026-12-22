@@ -1,0 +1,12 @@
+Folder: OUT. Read only OUT/summary_blind/NN.txt and write only OUT/summary/NN.jsonl. Do not open any other file.
+
+Each block has an id, the server's rules and the older messages of one chat. For each block, name the people a moderator
+should keep an eye on: people who look suspicious or are close to breaking a rule. Write one line of JSON per block:
+{"id":"s0123456789ab","people":[{"name":"Lee","text":"Lee asked Sam for a private photo (message 4). Sam said no (message 5).","messages":[4,5]}]}
+If nobody stands out, write "people":[].
+
+- 1 to 3 short plain sentences for each person: who did what to whom, with message numbers. Name the person as written.
+- Only what the messages show. No guess about intent or about what happened elsewhere. No verdict: do not say that
+  anything is allowed, breaks a rule, is harassment, harmful or innocent. No "seems", "probably", "maybe", "might".
+- What one member says about another is a claim: write "Kim claims that Lee ... (message 1)", never as a fact.- "messages" are numbers from this block only. At most 5 people.
+- Read every block yourself. Never write by script.
