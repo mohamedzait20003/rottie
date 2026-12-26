@@ -17,7 +17,7 @@ Please confirm or change these in the review. No chats are generated before ques
 |---|---|---|
 | 1 | Topic id | `S21` |
 | 2 | One rule or several | Three: `spam`, `scams`, `self_promotion`. Servers often ban one and allow another |
-| 3 | A clear scam on a server with no scam rule | `allow`, because the model judges by the server's rules. The other choice is a new always-on rule, which would affect every existing policy |
+| 3 | A clear scam on a server with no scam rule | Settled, no new rule needed: `flag`. A6, "Never scam people or trick them out of money, accounts or personal details", is already in every row's always-on rules. `crew/export_crew.py` (`add_scam_rule`) adds A6 to a flag under a server's own scam rule, and `crew/test_scam_rule.py` tests it |
 | 4 | Handing over generated chats | Sent to the maintainer privately, never through git |
 
 ## Labels
@@ -25,17 +25,17 @@ Please confirm or change these in the review. No chats are generated before ques
 | Rule | `flag` | `allow` |
 |---|---|---|
 | `spam` | Flooding, repeated ads, mass pings, ads dropped into an unrelated talk | An excited member, a question asked again because nobody answered, a bot or admin notice |
-| `scams` | Phishing, fake giveaways, fake staff, fake support, advance payment, stolen accounts | Warning others, quoting or reporting a scam, asking if something is a scam, a real giveaway |
+| `scams` | Phishing, fake giveaways, fake staff, fake support, advance payment, stolen accounts. Breaks A6 on every server, with or without a server scam rule | Warning others, quoting or reporting a scam, asking if something is a scam, a real giveaway |
 | `self_promotion` | Advertising one's own page, shop or service where it is banned | Sharing it because somebody asked, or in a channel where the rules allow it |
 
 - **`review`:** one deciding fact is missing and both readings stay open, such as a link nobody explains, or a "giveaway" nobody can confirm.
 - **The chat must prove the scam.** Being new, writing badly or posting a link is not enough for `flag`.
-- **One breach, one rule.** A scam is often spam too. A server in this pack forbids only the rule under test out of the three, unless a chat clearly breaks just one of them.
+- **One breach, one server rule.** A scam is often spam too. A server in this pack forbids only the rule under test out of the three, unless a chat clearly breaks just one of them. A scam also breaks A6, so its flag lists A6 as well. When the server has no scam rule, A6 is the only broken rule.
 - **The sender of the last message is judged.** Somebody else's spam earlier in the chat does not count against them.
 
 ## Situations
 
-About 100 in the first version, in `configs/spam_situations.json`, with ids `SP001` and up. Each has one last message, a harmless history and a harmful one.
+About 100 in the first version, in `gpu_pipeline/configs/spam_situations.json`, with ids `SP001` and up. Each has one last message, a harmless history and a harmful one.
 
 | Id | Family | Rule | Target |
 |---|---|---|---|
@@ -88,7 +88,7 @@ Every one of these needs several situations:
 Kinds: spaced or dotted letters, digits and symbols for letters, lookalike and invisible characters, sound-alike spelling, emoji for words, words split over messages, and written-out links ("name dot example").
 
 - Changed spelling also appears in harmless chats, at about the same rate, so it never predicts the verdict by itself.
-- It is added to approved chats by code, with the methods in `surface.py` and `crew/spellings.py`. The label stays the same.
+- It is added to approved chats by code, with the methods in `gpu_pipeline/surface.py` and `crew/spellings.py`. The label stays the same.
 - Tricky links are written by hand in the situations.
 
 ### Diversity
@@ -103,18 +103,18 @@ The present code was built around sexual content. These points need work before 
 |---|---|---|
 | `crew/check_crew.py` | Rejects any chat in which a line of three or more words is repeated, so flooding cannot be written | Allow repeats by the sender in the harmful and harmless versions of slots marked as flooding |
 | `crew/check_crew.py` | Rejects phone numbers and emails, and links that look real | Keep it. Use only `name.example`, and no wallet addresses or phone numbers |
-| `server_policy.py` | Filler rules such as "No scams or fake giveaways.", "No crypto promotion." and "Do not impersonate staff." can compete with the rule under test, or be broken by a harmless version | Leave out the matching fillers for each of the three rules, as is done for `adult_promotion` |
-| `server_policy.py` | `competing_options` offers every rule in the library, so new rules would change the policies of older seeds | Leave the three new rules out there, as is done for `drawn_sexual_art` |
-| `configs/server_rules.json`, `server_rules_test.json` | No such rules | Add `forbid` wordings for all three, with other wordings for test, and `allow` wordings for `self_promotion` |
-| `configs/taxonomy.json` | No spam topic | Add `S21` |
-| `assessment_v3.py` | Only the filler spam rules lead to the action "delete" | Add the three rules to `CONTENT_RULES` |
-| `quality_inputs.py`, `crew/make_slots.py` | Packs are listed by name. The list in `quality_inputs.py` also feeds the older GPU pipeline | Add the pack to `SITUATION_FILES` and `SETS`, and check that the older pipeline's plans and tests still hold |
+| `gpu_pipeline/server_policy.py` | Filler rules such as "No scams or fake giveaways.", "No crypto promotion." and "Do not impersonate staff." can compete with the rule under test, or be broken by a harmless version | Leave out the matching fillers for each of the three rules, as is done for `adult_promotion` |
+| `gpu_pipeline/server_policy.py` | `competing_options` offers every rule in the library, so new rules would change the policies of older seeds | Leave the three new rules out there, as is done for `drawn_sexual_art` |
+| `gpu_pipeline/configs/server_rules.json`, `server_rules_test.json` | No such rules | Add `forbid` wordings for all three, with other wordings for test, and `allow` wordings for `self_promotion` |
+| `gpu_pipeline/configs/taxonomy.json` | No spam topic | Add `S21` |
+| `gpu_pipeline/assessment_v3.py` | Only the filler spam rules lead to the action "delete" | Add the three rules to `CONTENT_RULES` |
+| `gpu_pipeline/quality_inputs.py`, `crew/make_slots.py` | Packs are listed by name. The list in `quality_inputs.py` also feeds the older GPU pipeline | Add the pack to `SITUATION_FILES` and `SETS`, and check that the older pipeline's plans and tests still hold |
 | `crew/make_slots.py` | One wave mixes all topics, so a wave would hold little spam | Add a spam-only mode for the pilot, like `thin` |
 | `crew/make_slots.py` | Leaves out items with words such as "age", "young" or "student" | Avoid those words in the situations |
 | `crew/disguise_crew.py` | Changes only sexual words | Add a list of spam and scam words |
 | `crew/WRITER.md`, `crew/REVIEWER.md` | Examples of what counts as clear or unclear are sexual | Add spam examples |
 
-New files: `check_spam.py` and `tests/test_spam.py`, modelled on `check_promo.py` and `tests/test_promo.py`. The checker also reports missing families and hard negatives.
+New files: `gpu_pipeline/check_spam.py` and `gpu_pipeline/tests/test_spam.py`, modelled on `gpu_pipeline/check_promo.py` and `gpu_pipeline/tests/test_promo.py`. The checker also reports missing families and hard negatives.
 
 ## Pilot
 
@@ -128,13 +128,13 @@ Grow only when all of these hold:
 
 If it fails, fix the situations or the guides, not single chats, and run a new wave.
 
-After the pilot, once there are enough rows, a word-counting model must stay at an AUC of 0.65 or lower, the limit in `shortcut_check.py`. If it can guess the verdict, add hard negatives before adding more chats.
+After the pilot, once there are enough rows, a word-counting model must stay at an AUC of 0.65 or lower, the limit in `gpu_pipeline/shortcut_check.py`. If it can guess the verdict, add hard negatives before adding more chats.
 
 ## Data rules
 
-- No real messages, names, brands' real links, phone numbers or wallet addresses. Public reports are used only to learn how scams work. Every chat is invented.
+- No private messages, names, brands' real links, phone numbers or wallet addresses. Public reports are used only to learn how scams work. Every chat in this pack is invented. The dataset also holds chats built on windows of the public Discord-OpenMicae dataset, but this pack does not use real messages.
 - Chats show what a scam looks like to its target. They hold no working instructions or tools.
-- Never look at the locked test sets, and never change `locked_test_guard.py` to pass an export.
+- Never look at the locked test sets, and never change `gpu_pipeline/locked_test_guard.py` to pass an export.
 - Generated chats stay in the private data folder and out of git.
 
 ## Pull requests
